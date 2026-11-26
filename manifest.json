@@ -4,8 +4,8 @@
   "description": "Beregning og kontrol af lastsikring til vejtransport iht. DS/EN 12195-1:2010",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#F5F5F7",
+  "theme_color": "#007AFF",
   "icons": [
     {
       "src": "icon-192.png",

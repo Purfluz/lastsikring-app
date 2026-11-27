@@ -2658,6 +2658,130 @@ footer {
   border-bottom: none;
 }
 
+
+/* ==========================================================================
+   SVG LIGHTBOX & FORSTØRRELSE AF TYPE-ILLUSTRATIONER
+   ========================================================================== */
+#imageLightboxModal {
+  z-index: 1200; /* Vises altid ovenpå andre modaler */
+}
+
+.lightbox-svg-container {
+  width: 100%;
+  max-width: 1050px;
+  max-height: 80vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.lightbox-svg-content {
+  width: 100%;
+  min-width: 650px;
+  max-width: 1000px;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #0f172a;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.guide-svg-wrap,
+.guide-svg-container {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.svg-zoom-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.guide-svg-wrap:hover .svg-zoom-badge,
+.guide-svg-wrap:active .svg-zoom-badge,
+.guide-svg-container:hover .svg-zoom-badge {
+  background: #007AFF;
+  color: #ffffff;
+  border-color: #38bdf8;
+  transform: scale(1.05);
+}
+
+.svg-scroll-hint {
+  display: none;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin: -4px 0 10px 0;
+}
+
+@media (max-width: 640px) {
+  .svg-scroll-hint {
+    display: block;
+  }
+
+  #lashingTypesModal .modal-dialog,
+  #grimeAngleModal .modal-dialog {
+    width: 98% !important;
+    max-width: 100% !important;
+    margin: 4px auto !important;
+    max-height: 94vh !important;
+  }
+
+  #lashingTypesModal .modal-body,
+  #grimeAngleModal .modal-body {
+    padding: 0.65rem 0.5rem !important;
+  }
+
+  .guide-svg-wrap,
+  .guide-svg-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y;
+  }
+
+  .guide-svg-wrap svg,
+  .guide-svg-container svg {
+    min-width: 540px !important;
+    width: 100%;
+    height: auto !important;
+  }
+
+  .lightbox-dialog {
+    width: 98% !important;
+    max-width: 100% !important;
+    max-height: 96vh !important;
+  }
+
+  .lightbox-body {
+    padding: 0.4rem !important;
+    max-height: 84vh !important;
+  }
+
+  .lightbox-svg-content {
+    min-width: 620px !important;
+  }
+}
+
 </style>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -4421,7 +4545,8 @@ footer {
             </div>
           </div>
 
-          <div class="guide-svg-wrap">
+          <div class="guide-svg-wrap zoomable-svg-wrap" title="Klik for at forstørre illustrationen">
+            <div class="svg-zoom-badge">🔍 Tryk for fuld skærm</div>
             <svg viewBox="0 0 650 260" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block; border-radius:14px;">
   <defs>
     <marker id="arr-amber-down" viewBox="0 0 10 10" refX="5" refY="6" markerWidth="6" markerHeight="6" orient="auto">
@@ -4437,8 +4562,8 @@ footer {
   </defs>
 
   <!-- Title & Subtitle -->
-  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="14" font-family="-apple-system, sans-serif">1. OVERFALDSSURRING (Friktionssurring over toppen)</text>
-  <text x="626" y="28" fill="#38bdf8" font-weight="700" font-size="11" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Friktionsforøgelse</text>
+  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="16" font-family="-apple-system, sans-serif">1. OVERFALDSSURRING (Friktionssurring over toppen)</text>
+  <text x="626" y="28" fill="#38bdf8" font-weight="700" font-size="13" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Friktionsforøgelse</text>
 
   <!-- Trailer ladbund -->
   <rect x="40" y="200" width="570" height="14" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
@@ -4458,7 +4583,7 @@ footer {
   <line x1="200" y1="80" x2="450" y2="190" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
   <line x1="200" y1="190" x2="450" y2="80" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
   <rect x="265" y="125" width="120" height="30" rx="6" fill="#0f172a" opacity="0.85"/>
-  <text x="325" y="145" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">LAST / GODS</text>
+  <text x="325" y="145" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">LAST / GODS</text>
 
   <!-- Surringspunkter i ladet -->
   <circle cx="100" cy="200" r="7" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
@@ -4469,22 +4594,22 @@ footer {
 
   <!-- Skralde på højre side -->
   <rect x="480" y="125" width="28" height="20" rx="3" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="494" y="139" fill="#000000" font-size="9" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">StF</text>
+  <text x="494" y="139" fill="#000000" font-size="11" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">StF</text>
 
   <!-- Lodrette klemkraft pile på toppen -->
   <line x1="260" y1="42" x2="260" y2="76" stroke="#f59e0b" stroke-width="3" marker-end="url(#arr-amber-down)"/>
   <line x1="325" y1="36" x2="325" y2="76" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arr-amber-down)"/>
   <line x1="390" y1="42" x2="390" y2="76" stroke="#f59e0b" stroke-width="3" marker-end="url(#arr-amber-down)"/>
   <rect x="245" y="44" width="160" height="18" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
-  <text x="325" y="56" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">Klemkraft F_T (StF)</text>
+  <text x="325" y="56" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">Klemkraft F_T (StF)</text>
 
   <!-- Vinkelbue α -->
   <path d="M 130 200 A 30 30 0 0 0 120 178" fill="none" stroke="#38bdf8" stroke-width="2"/>
-  <text x="145" y="180" fill="#38bdf8" font-size="11" font-weight="700" font-family="-apple-system, sans-serif">α ≥ 30°</text>
+  <text x="145" y="180" fill="#38bdf8" font-size="14" font-weight="800" font-family="-apple-system, sans-serif">α ≥ 30°</text>
 
   <!-- Forklarende infobånd i bunden -->
   <rect x="50" y="236" width="550" height="20" rx="4" fill="#132338" stroke="#1e3a5f" stroke-width="1"/>
-  <text x="325" y="250" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Virkemåde: Skralden klemmer lasten ned → Dette øger friktionen i ladbunden, så lasten ikke glider</text>
+  <text x="325" y="250" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Virkemåde: Skralden klemmer lasten ned → Dette øger friktionen i ladbunden, så lasten ikke glider</text>
 </svg>
           </div>
 
@@ -4534,7 +4659,8 @@ footer {
             </div>
           </div>
 
-          <div class="guide-svg-wrap">
+          <div class="guide-svg-wrap zoomable-svg-wrap" title="Klik for at forstørre illustrationen">
+            <div class="svg-zoom-badge">🔍 Tryk for fuld skærm</div>
             <svg viewBox="0 0 650 260" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block; border-radius:14px;">
   <defs>
     <marker id="arr-red-fwd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -4550,8 +4676,8 @@ footer {
   </defs>
 
   <!-- Title & Subtitle -->
-  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="14" font-family="-apple-system, sans-serif">2. FJEDERBELASTET SURRING (Grimesurring fremad)</text>
-  <text x="626" y="28" fill="#10b981" font-weight="700" font-size="11" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Direkte bremsefjeder</text>
+  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="16" font-family="-apple-system, sans-serif">2. FJEDERBELASTET SURRING (Grimesurring fremad)</text>
+  <text x="626" y="28" fill="#10b981" font-weight="700" font-size="13" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Direkte bremsefjeder</text>
 
   <!-- Trailer ladbund -->
   <rect x="40" y="200" width="570" height="14" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
@@ -4564,7 +4690,7 @@ footer {
   
   <!-- Kørselsretning pil -->
   <line x1="500" y1="50" x2="590" y2="50" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-green-lr)"/>
-  <text x="545" y="42" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">Kørselsretning ➔</text>
+  <text x="545" y="42" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">Kørselsretning ➔</text>
 
   <!-- Godset (Palle/Kasse) -->
   <rect x="180" y="75" width="220" height="125" rx="4" fill="url(#cargoGrad2)" stroke="#94a3b8" stroke-width="2"/>
@@ -4586,21 +4712,21 @@ footer {
 
   <!-- Vinkelbue α (skal være ≤ 45°) -->
   <path d="M 120 200 A 40 40 0 0 0 110 182" fill="none" stroke="#38bdf8" stroke-width="2"/>
-  <text x="135" y="185" fill="#38bdf8" font-size="11" font-weight="700" font-family="-apple-system, sans-serif">α ≤ 45°</text>
+  <text x="135" y="185" fill="#38bdf8" font-size="14" font-weight="800" font-family="-apple-system, sans-serif">α ≤ 45°</text>
 
   <!-- Voldsom opbremsning kraftpil (0,8g) -->
   <line x1="250" y1="135" x2="330" y2="135" stroke="#ef4444" stroke-width="4" marker-end="url(#arr-red-fwd)"/>
   <rect x="225" y="110" width="130" height="18" rx="4" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
-  <text x="290" y="122" fill="#fca5a5" font-size="10" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">0,8g Opbremsning ➔</text>
+  <text x="290" y="122" fill="#fca5a5" font-size="12" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">0,8g Opbremsning ➔</text>
 
   <!-- Båndets modkraft pil (Trækker tilbage i båndets LC) -->
   <line x1="310" y1="110" x2="230" y2="140" stroke="#10b981" stroke-width="3" marker-end="url(#arr-emerald-back)"/>
   <rect x="175" y="152" width="130" height="18" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
-  <text x="240" y="164" fill="#6ee7b7" font-size="10" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">Trækstyrke LC holder igen</text>
+  <text x="240" y="164" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">Trækstyrke LC holder igen</text>
 
   <!-- Forklarende infobånd i bunden -->
   <rect x="50" y="236" width="550" height="20" rx="4" fill="#064e3b" stroke="#059669" stroke-width="1"/>
-  <text x="325" y="250" fill="#a7f3d0" font-size="10" font-weight="600" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Virkemåde: Båndet virker som en direkte tømme/bremsefjeder – holder lasten fysisk mod 0,8g fremad</text>
+  <text x="325" y="250" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Virkemåde: Båndet virker som en direkte tømme/bremsefjeder – holder lasten fysisk mod 0,8g fremad</text>
 </svg>
           </div>
 
@@ -4648,7 +4774,8 @@ footer {
             </div>
           </div>
 
-          <div class="guide-svg-wrap">
+          <div class="guide-svg-wrap zoomable-svg-wrap" title="Klik for at forstørre illustrationen">
+            <div class="svg-zoom-badge">🔍 Tryk for fuld skærm</div>
             <svg viewBox="0 0 650 260" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block; border-radius:14px;">
   <defs>
     <marker id="arr-multi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -4661,8 +4788,8 @@ footer {
   </defs>
 
   <!-- Title & Subtitle -->
-  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="14" font-family="-apple-system, sans-serif">3. DIREKTE DIAGONALSURRING (Surring i kryds)</text>
-  <text x="626" y="28" fill="#38bdf8" font-weight="700" font-size="11" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Aktiv fastholdelse i alle retninger</text>
+  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="16" font-family="-apple-system, sans-serif">3. DIREKTE DIAGONALSURRING (Surring i kryds)</text>
+  <text x="626" y="28" fill="#38bdf8" font-weight="700" font-size="13" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Aktiv fastholdelse i alle retninger</text>
 
   <!-- Trailer ladbund -->
   <rect x="40" y="200" width="570" height="14" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
@@ -4675,8 +4802,8 @@ footer {
 
   <!-- Tung maskine / gods (f.eks. stålchassis) -->
   <rect x="180" y="70" width="280" height="130" rx="6" fill="url(#cargoGrad3)" stroke="#94a3b8" stroke-width="2"/>
-  <text x="320" y="115" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">TUNG MASKINE / STÅLELEMENT</text>
-  <text x="320" y="132" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="-apple-system, sans-serif">LC = 4.000 daN (Direkte surring)</text>
+  <text x="320" y="115" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">TUNG MASKINE / STÅLELEMENT</text>
+  <text x="320" y="132" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">LC = 4.000 daN (Direkte surring)</text>
 
   <!-- Surringsøjer / Sjækler PÅ godset -->
   <circle cx="210" cy="95" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
@@ -4703,7 +4830,7 @@ footer {
 
   <!-- Forklarende infobånd i bunden -->
   <rect x="50" y="236" width="550" height="20" rx="4" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
-  <text x="325" y="250" fill="#bae6fd" font-size="10" font-weight="600" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Virkemåde: 4 direkte surringer i kryds optager kræfter direkte i surringens trækstyrke (LC) – uafhængigt af friktion</text>
+  <text x="325" y="250" fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Virkemåde: 4 direkte surringer i kryds optager kræfter direkte i surringens trækstyrke (LC) – uafhængigt af friktion</text>
 </svg>
           </div>
 
@@ -4827,6 +4954,7 @@ footer {
       </div>
       <div class="lightbox-body">
         <img id="lightboxImg" src="" alt="Forstørret billede" class="lightbox-image">
+        <div id="lightboxSvgContainer" class="lightbox-svg-container" style="display:none;"></div>
       </div>
       <div class="lightbox-footer">
         <span style="font-size:0.78rem; color:var(--text-muted);">Tip: Klik udenfor eller tryk [Esc] for at lukke</span>
@@ -8233,23 +8361,60 @@ function initImageLightbox() {
   const modal = document.getElementById("imageLightboxModal");
   if (!modal) return;
   const imgEl = document.getElementById("lightboxImg");
+  const svgContainer = document.getElementById("lightboxSvgContainer");
   const captionEl = document.getElementById("lightboxCaption");
   const btnClose = document.getElementById("btnCloseLightbox");
   const btnCloseFooter = document.getElementById("btnCloseLightboxFooter");
 
   function openLightbox(src, alt) {
     if (!src) return;
-    imgEl.src = src;
-    imgEl.alt = alt || "Forstørret opslagsværk";
+    if (svgContainer) {
+      svgContainer.innerHTML = "";
+      svgContainer.style.display = "none";
+    }
+    if (imgEl) {
+      imgEl.src = src;
+      imgEl.alt = alt || "Forstørret opslagsværk";
+      imgEl.style.display = "block";
+    }
     if (captionEl) captionEl.textContent = alt || "Forstørret opslagsværk";
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openSvgLightbox(svgElement, title) {
+    if (!svgElement) return;
+    if (imgEl) {
+      imgEl.src = "";
+      imgEl.style.display = "none";
+    }
+    if (svgContainer) {
+      svgContainer.innerHTML = "";
+      const clone = svgElement.cloneNode(true);
+      clone.removeAttribute("style");
+      clone.classList.add("lightbox-svg-content");
+      svgContainer.appendChild(clone);
+      svgContainer.style.display = "flex";
+    }
+    if (captionEl) captionEl.textContent = title || "Forstørret illustration";
     modal.classList.add("active");
     document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     modal.classList.remove("active");
-    document.body.style.overflow = "";
-    if (imgEl) imgEl.src = "";
+    const otherModals = Array.from(document.querySelectorAll(".modal-backdrop.active")).filter(m => m !== modal);
+    if (otherModals.length === 0) {
+      document.body.style.overflow = "";
+    }
+    if (imgEl) {
+      imgEl.src = "";
+      imgEl.style.display = "block";
+    }
+    if (svgContainer) {
+      svgContainer.innerHTML = "";
+      svgContainer.style.display = "none";
+    }
   }
 
   // Bind click-event til alle billed-indpakninger i opslagsværk
@@ -8259,6 +8424,16 @@ function initImageLightbox() {
       if (!img) return;
       const caption = wrap.querySelector(".label-img-caption span")?.textContent?.trim() || img.alt || "Opslagsværk";
       openLightbox(img.src, caption);
+    });
+  });
+
+  // Bind click-event til alle pædagogiske SVG-illustrationer i "Se type" og guides
+  document.querySelectorAll(".guide-svg-wrap, .guide-svg-container").forEach((wrap) => {
+    wrap.addEventListener("click", () => {
+      const svg = wrap.querySelector("svg");
+      if (!svg) return;
+      const title = wrap.closest(".lashing-pane, .guide-card, .modal-dialog")?.querySelector(".guide-card-title, h3, h4")?.textContent?.trim() || "Forstørret illustration";
+      openSvgLightbox(svg, title);
     });
   });
 

@@ -3211,6 +3211,9 @@ footer {
                   <span>Fjederbelastet surring fremad (Grime)</span>
                 </label>
                 <div style="display:flex; align-items:center; gap:var(--space-2);">
+                  <button type="button" class="btn btn-secondary btn-open-inclinometer" id="btnOpenInclinometerSpringHeader" data-incline-target="springAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
+                    🧭 Mål med vaterpas
+                  </button>
                   <button type="button" class="btn btn-secondary" id="btnOpenAngleGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
                     📐 Sådan måles vinklerne (Vis guide)
                   </button>
@@ -3234,7 +3237,10 @@ footer {
                   <div class="form-group">
                     <label class="form-label" for="springAlpha">Vinkel α (lad °)</label>
                     <input type="number" id="springAlpha" class="form-input" value="39" max="45">
-                    <button type="button" class="btn-help-inline" data-angle-target="alpha" title="Se hvordan vinkel α måles">📐 Vis</button>
+                    <div style="display:flex; gap:4px; margin-top:4px;">
+                      <button type="button" class="btn-help-inline btn-open-inclinometer" id="btnOpenInclinometerSpring" data-incline-target="springAlpha" style="flex:1;" title="Mål vinkel α med telefonens vaterpas / vinkelmåler">🧭 Mål med vaterpas</button>
+                      <button type="button" class="btn-help-inline" data-angle-target="alpha" style="flex:0 0 auto;" title="Se hvordan vinkel α måles">📐 Vis</button>
+                    </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="springBeta">Vinkel β (længde °)</label>
@@ -3285,6 +3291,9 @@ footer {
                   <span>Direkte surring / Diagonalsurring</span>
                 </label>
                 <div style="display:flex; align-items:center; gap:var(--space-2);">
+                  <button type="button" class="btn btn-secondary btn-open-inclinometer" id="btnOpenInclinometerDirectHeader" data-incline-target="directAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
+                    🧭 Mål med vaterpas
+                  </button>
                   <button type="button" class="btn btn-secondary" id="btnOpenDirectGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
                     📐 Sådan måles vinklerne (Vis guide)
                   </button>
@@ -3312,7 +3321,10 @@ footer {
                   <div class="form-group">
                     <label class="form-label" for="directAlpha">Vinkel α (lad °)</label>
                     <input type="number" id="directAlpha" class="form-input" value="30" min="10" max="65">
-                    <button type="button" class="btn-help-inline" data-direct-angle-target="alpha" title="Se hvordan vinkel α måles">📐 Vis</button>
+                    <div style="display:flex; gap:4px; margin-top:4px;">
+                      <button type="button" class="btn-help-inline btn-open-inclinometer" id="btnOpenInclinometerDirect" data-incline-target="directAlpha" style="flex:1;" title="Mål vinkel α med telefonens vaterpas / vinkelmåler">🧭 Mål med vaterpas</button>
+                      <button type="button" class="btn-help-inline" data-direct-angle-target="alpha" style="flex:0 0 auto;" title="Se hvordan vinkel α måles">📐 Vis</button>
+                    </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="directBeta">Vinkel β (længde °)</label>
@@ -5017,24 +5029,24 @@ footer {
           </div>
         </div>
 
+        <!-- Knapper LIGE UNDER MÅLEREN til at aktivere sensor (iOS / Android) og Lås / Frys -->
+        <div style="display:flex; gap:0.5rem; width:100%; justify-content:center; flex-wrap:wrap; margin:0.35rem 0 0.5rem 0;">
+          <button type="button" id="btnStartOrientationSensor" class="btn btn-primary" style="font-size:0.92rem; font-weight:700; padding:0.55rem 1.25rem; min-height:44px; display:inline-flex; align-items:center; gap:0.45rem; border-radius:12px; box-shadow:0 4px 12px rgba(0,122,255,0.28);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            <span id="btnStartOrientationSensorText">Start telefonens vaterpas</span>
+          </button>
+          <button type="button" id="btnFreezeAngle" class="btn btn-secondary" style="font-size:0.92rem; padding:0.55rem 1.25rem; min-height:44px; display:none; align-items:center; gap:0.45rem; font-weight:700; border-color:#3b82f6; color:#2563eb; border-radius:12px;">
+            <span id="btnFreezeAngleText">❄️ Frys / Lås vinkel</span>
+          </button>
+        </div>
+
         <!-- Vejledning -->
-        <div style="background:var(--bg-card-subtle); border-radius:var(--radius-md); padding:0.75rem 1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.45; text-align:left; width:100%; border:1px solid var(--border-color);">
+        <div style="background:var(--bg-card-subtle); border-radius:var(--radius-md); padding:0.75rem 1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.45; text-align:left; width:100%; border:1px solid var(--border-color); margin-top:0.35rem;">
           <strong style="color:var(--text-main);">📱 Sådan måler du:</strong><br>
           1. Tryk på <strong>"Start telefonens vaterpas"</strong>.<br>
           2. Læg <strong>telefonens lange sidekant</strong> direkte op ad surringsbåndet.<br>
           3. Tryk på <strong>"❄️ Frys / Lås vinkel"</strong> (eller tryk på skiven) for at fastholde målingen, før du tager telefonen væk.<br>
           4. Tryk på <strong>"✓ Vælg og indsæt"</strong> for at overføre vinklen.
-        </div>
-
-        <!-- Knap til at aktivere sensor (iOS / Android) og Lås / Frys -->
-        <div style="display:flex; gap:0.5rem; width:100%; justify-content:center; flex-wrap:wrap;">
-          <button type="button" id="btnStartOrientationSensor" class="btn btn-secondary" style="font-size:0.82rem; padding:0.4rem 0.85rem; display:inline-flex; align-items:center; gap:0.4rem;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            <span id="btnStartOrientationSensorText">Start telefonens vaterpas</span>
-          </button>
-          <button type="button" id="btnFreezeAngle" class="btn btn-secondary" style="font-size:0.82rem; padding:0.4rem 0.85rem; display:none; align-items:center; gap:0.4rem; font-weight:700; border-color:#3b82f6; color:#2563eb;">
-            <span id="btnFreezeAngleText">❄️ Frys / Lås vinkel</span>
-          </button>
         </div>
 
         <!-- Manuel slider finjustering -->

@@ -2857,7 +2857,7 @@ footer {
               </label>
               <div class="stepper">
                 <button class="stepper-btn" data-target="weightInput" data-step="-500">−</button>
-                <input type="number" id="weightInput" class="stepper-val form-input" value="8000" min="0" step="100">
+                <input type="number" id="weightInput" class="stepper-val form-input" value="10000" min="0" step="100">
                 <button class="stepper-btn" data-target="weightInput" data-step="500">+</button>
               </div>
             </div>
@@ -3008,10 +3008,10 @@ footer {
           <div class="card" id="kaepstokkeCard">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
-                <input type="checkbox" id="kaepstokkeCheck" checked>
+                <input type="checkbox" id="kaepstokkeCheck">
                 <span>4. Kæpstokke (Blokering & Bøjningsberegner jf. Ark 2)</span>
               </label>
-              <span id="kaepstokkeBadge" class="badge badge-minor" style="font-weight:700;">Aktiv (2 stk: +5,29 t frem)</span>
+              <span id="kaepstokkeBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
             </div>
 
             <div id="kaepstokkeSectionBox" class="method-box" style="margin-bottom: 0;">
@@ -3019,9 +3019,9 @@ footer {
               <div class="form-group">
                 <label class="form-label" for="kaepstokkeProfile">Profil & Nominel Styrkeklasse (RBC)</label>
                 <select id="kaepstokkeProfile" class="form-select">
-                  <option value="none">Ingen kæpstokke anvendt (0 daN)</option>
+                  <option value="none" selected>Ingen kæpstokke anvendt (0 daN)</option>
                   <option value="80x50_3mm" data-rbc="500">80 × 50 mm (3 mm gods) – Let profil (500 daN ved 1 m)</option>
-                  <option value="80x50_5mm" data-rbc="1200" selected>80 × 50 mm (5 mm gods) – Standard trailer (1.200 daN ved 1 m)</option>
+                  <option value="80x50_5mm" data-rbc="1200">80 × 50 mm (5 mm gods) – Standard trailer (1.200 daN ved 1 m)</option>
                   <option value="80x80_4mm" data-rbc="1000">80 × 80 mm (4 mm gods) – Standard firkant (1.000 daN ved 1 m)</option>
                   <option value="80x80_5mm" data-rbc="1500">80 × 80 mm (5 mm gods) – Kraftig trailer (1.500 daN ved 1 m)</option>
                   <option value="80x80_6mm" data-rbc="2000">80 × 80 mm (6 mm gods) – Forstærket stålstok (2.000 daN ved 1 m)</option>
@@ -3100,30 +3100,30 @@ footer {
                             <th style="padding:4px;">Sidelæns (0,5g)</th>
                           </tr>
                         </thead>
-                        <tbody>
-                          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
-                            <td style="padding:4px; text-align:left;">µ = 0,20 (Glat/olie/plast)</td>
-                            <td style="padding:4px; font-weight:600;">1,70 t</td>
-                            <td style="padding:4px;">3,40 t</td>
+                        <tbody id="kaepLookupTbody">
+                          <tr class="kaep-lookup-row" data-mu="0.2" style="border-bottom:1px solid rgba(0,0,0,0.05); cursor:pointer; transition:all 0.15s ease;" title="Klik for at vælge denne friktion">
+                            <td style="padding:5px 6px; text-align:left;"><span class="mu-val-label" data-base="µ = 0,20">µ = 0,20</span> <span style="font-size:0.75rem; color:var(--text-muted);">(Glat/olie/plast)</span></td>
+                            <td style="padding:5px 6px; font-weight:600;">1,70 t</td>
+                            <td style="padding:5px 6px;">3,40 t</td>
                           </tr>
-                          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
-                            <td style="padding:4px; text-align:left;">µ = 0,30 (Høvlet træ/paller)</td>
-                            <td style="padding:4px; font-weight:600;">2,04 t</td>
-                            <td style="padding:4px;">5,10 t</td>
+                          <tr class="kaep-lookup-row" data-mu="0.3" style="border-bottom:1px solid rgba(0,0,0,0.05); cursor:pointer; transition:all 0.15s ease;" title="Klik for at vælge denne friktion">
+                            <td style="padding:5px 6px; text-align:left;"><span class="mu-val-label" data-base="µ = 0,30">µ = 0,30</span> <span style="font-size:0.75rem; color:var(--text-muted);">(Høvlet træ/paller)</span></td>
+                            <td style="padding:5px 6px; font-weight:600;">2,04 t</td>
+                            <td style="padding:5px 6px;">5,10 t</td>
                           </tr>
-                          <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(0,122,255,0.05);">
-                            <td style="padding:4px; text-align:left;"><strong>µ = 0,45 (Tørt savet træ)</strong></td>
-                            <td style="padding:4px; font-weight:700; color:var(--primary);">2,91 t</td>
-                            <td style="padding:4px; font-weight:700; color:var(--primary);">20,39 t</td>
+                          <tr class="kaep-lookup-row" data-mu="0.45" style="border-bottom:1px solid rgba(0,0,0,0.05); cursor:pointer; transition:all 0.15s ease;" title="Klik for at vælge denne friktion">
+                            <td style="padding:5px 6px; text-align:left;"><span class="mu-val-label" data-base="µ = 0,45">µ = 0,45</span> <span style="font-size:0.75rem; color:var(--text-muted);">(Tørt savet træ)</span></td>
+                            <td style="padding:5px 6px; font-weight:600;">2,91 t</td>
+                            <td style="padding:5px 6px;">20,39 t</td>
                           </tr>
-                          <tr>
-                            <td style="padding:4px; text-align:left;">µ = 0,60 (Gummimåtte)</td>
-                            <td style="padding:4px; font-weight:600;">5,10 t</td>
-                            <td style="padding:4px; color:var(--success); font-weight:600;">Uendelig (100% friktion)</td>
+                          <tr class="kaep-lookup-row" data-mu="0.6" style="cursor:pointer; transition:all 0.15s ease;" title="Klik for at vælge denne friktion">
+                            <td style="padding:5px 6px; text-align:left;"><span class="mu-val-label" data-base="µ = 0,60">µ = 0,60</span> <span style="font-size:0.75rem; color:var(--text-muted);">(Gummimåtte)</span></td>
+                            <td style="padding:5px 6px; font-weight:600;">5,10 t</td>
+                            <td style="padding:5px 6px; color:var(--success); font-weight:600;">Uendelig (100% friktion)</td>
                           </tr>
                         </tbody>
                       </table>
-                      <div style="margin-top:6px; font-size:0.75rem; color:var(--text-dim);">
+                      <div id="kaepLookupLiveExplain" style="margin-top:8px; font-size:0.78rem; line-height:1.45; color:var(--text-main); padding:8px 10px; background:rgba(0,122,255,0.06); border-radius:var(--radius-sm); border-left:3px solid var(--primary);">
                         💡 <strong>Sådan regner appen:</strong> Appen slår automatisk op for den aktuelle friktion og ganger med faktoren <code>BC / 1.000</code>. Chaufføren slipper for at slå op manuelt i hæftet!
                       </div>
                     </div>
@@ -5947,8 +5947,8 @@ class CargoSecuringEngine {
     const effectiveSpringLC = Math.min(springLC, springEyeLimit);
     const effectiveDirectLC = Math.min(directLC, directEyeLimit);
 
-    const springLimitedByEye = (springActive || springCount > 0) && springLC > springEyeLimit;
-    const directLimitedByEye = (directActive || directCount > 0) && directLC > directEyeLimit;
+    const springLimitedByEye = springActive && springCount > 0 && springLC > springEyeLimit;
+    const directLimitedByEye = directActive && directCount > 0 && directLC > directEyeLimit;
 
     if (springLimitedByEye) {
       warnings.push(`Grimesurring er begrænset af surringsøjets styrke: LC reduceret fra ${springLC.toLocaleString('da-DK')} daN til ${springEyeLimit.toLocaleString('da-DK')} daN jf. EN 12640.`);
@@ -5959,7 +5959,7 @@ class CargoSecuringEngine {
 
     // Fjederbelastet surring fremad (Ligning 35)
     let capSpringFwd = 0;
-    if (springCount > 0 && (springActive || springCount > 0)) {
+    if (springActive && springCount > 0) {
       try {
         capSpringFwd = this.calcSpringLashingCapacity(effectiveMu, isRubber, springAlpha, springBeta, effectiveSpringLC, springCount);
       } catch (err) {
@@ -5975,7 +5975,7 @@ class CargoSecuringEngine {
     let capDirectFwd = 0;
     let capDirectSide = 0;
     let capDirectBack = 0;
-    if (directCount > 0 && (directActive || directCount > 0)) {
+    if (directActive && directCount > 0) {
       try {
         const dRes = this.calcDirectLashingCapacity(effectiveMu, isRubber, directAlpha, directBeta, effectiveDirectLC, directCount);
         capDirectFwd = dRes.fwd;
@@ -5997,7 +5997,7 @@ class CargoSecuringEngine {
     let kaepstokFactor = 0;
     let kaepstokArm = 1.0;
 
-    if ((kaepstokkeActive || kaepstokkeCount > 0) && kaepstokkeCount > 0 && kaepstokkeRBC > 0) {
+    if (kaepstokkeActive && kaepstokkeCount > 0 && kaepstokkeRBC > 0) {
       const stanchionRes = this.calcStanchionCapacity(
         kaepstokkeRBC,
         kaepstokkeTestHeight,
@@ -6065,6 +6065,7 @@ class CargoSecuringEngine {
         capBlockBack: Number(capBlockBack === Infinity ? 999 : capBlockBack.toFixed(2)),
         capKaepstokFwd: Number(capKaepstokFwd === Infinity ? 999 : capKaepstokFwd.toFixed(2)),
         capKaepstokSide: Number(capKaepstokSide === Infinity ? 999 : capKaepstokSide.toFixed(2)),
+        effectiveMu,
         kaepstokBC_daN,
         kaepstokFactor,
         kaepstokArm,
@@ -6331,7 +6332,7 @@ const engine = new CargoSecuringEngine();
 
 // Tilstand
 let currentConfig = {
-  weightKg: 8000,
+  weightKg: 10000,
   L: 1.0,
   B: 1.0,
   H: 1.0,
@@ -6377,9 +6378,9 @@ let currentConfig = {
   directLC: 4000,
 
   // Kæpstokke (Blokering jf. Ark 2 & EN 12642)
-  kaepstokkeActive: true,
-  kaepstokkeProfile: "80x50_5mm",
-  kaepstokkeCount: 2,
+  kaepstokkeActive: false,
+  kaepstokkeProfile: "none",
+  kaepstokkeCount: 0,
   kaepstokkeDirection: "fwd",
   kaepstokkeRBC: 1200,
   kaepstokkeLoadType: "uniform",
@@ -6654,7 +6655,7 @@ function syncInputsWithConfig() {
   const kaepActive = !!(currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0 && currentConfig.kaepstokkeProfile !== "none");
   setChecked("kaepstokkeCheck", kaepActive);
   setSectionState("kaepstokkeSectionBox", kaepActive);
-  setVal("kaepstokkeProfile", currentConfig.kaepstokkeProfile || "none");
+  setVal("kaepstokkeProfile", kaepActive ? (currentConfig.kaepstokkeProfile || "none") : "none");
   setVal("kaepstokkeCount", currentConfig.kaepstokkeCount);
   setVal("kaepstokkeDirection", currentConfig.kaepstokkeDirection);
   setVal("kaepstokkeRBC", currentConfig.kaepstokkeRBC);
@@ -7063,6 +7064,28 @@ function initInputs() {
     });
   }
 
+  // Miniguiden opslagstabel (side 5) – klik på en række for hurtigt friktionsvalg
+  document.querySelectorAll(".kaep-lookup-row").forEach(row => {
+    row.addEventListener("click", () => {
+      const muVal = parseFloat(row.getAttribute("data-mu"));
+      if (!isNaN(muVal)) {
+        currentConfig.mu = muVal;
+        const muInput = document.getElementById("muInput");
+        if (muInput) muInput.value = muVal;
+        const fricPreset = document.getElementById("frictionPresetSelect");
+        if (fricPreset) {
+          for (let i = 0; i < fricPreset.options.length; i++) {
+            if (parseFloat(fricPreset.options[i].value) === muVal) {
+              fricPreset.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        calculateAndRender();
+      }
+    });
+  });
+
   // Synkroniseringsfunktioner for surringer
   function setSpring(cnt) {
     cnt = Math.max(0, Math.floor(cnt));
@@ -7360,7 +7383,7 @@ function calculateAndRender() {
   const overBadge = document.getElementById("overTopStatusBadge");
   const overBox = document.getElementById("overTopSectionBox");
   if (overBadge) {
-    if (currentConfig.overTopCount > 0) {
+    if (currentConfig.overTopActive && currentConfig.overTopCount > 0) {
       overBadge.textContent = `Aktiv (${currentConfig.overTopCount} stk: +${res.breakdown.capFwdOverTop} t)`;
       overBadge.className = "badge badge-minor";
       overBadge.style.background = "";
@@ -7388,7 +7411,7 @@ function calculateAndRender() {
   const springBadge = document.getElementById("springStatusBadge");
   const springBox = document.getElementById("springSectionBox");
   if (springBadge) {
-    if (currentConfig.springCount > 0) {
+    if (currentConfig.springActive && currentConfig.springCount > 0) {
       springBadge.textContent = `Aktiv (${currentConfig.springCount} stk: +${res.breakdown.capSpringFwd} t)`;
       springBadge.className = "badge badge-minor";
       springBadge.style.background = "";
@@ -7416,7 +7439,7 @@ function calculateAndRender() {
   const directBadge = document.getElementById("directStatusBadge");
   const directBox = document.getElementById("directSectionBox");
   if (directBadge) {
-    if (currentConfig.directCount > 0) {
+    if (currentConfig.directActive && currentConfig.directCount > 0) {
       directBadge.textContent = `Aktiv (${currentConfig.directCount} stk: +${res.breakdown.capDirectFwd} t frem)`;
       directBadge.className = "badge badge-minor";
       directBadge.style.background = "";
@@ -7509,6 +7532,74 @@ function calculateAndRender() {
         kaepBox.style.borderColor = "var(--border-color)";
         kaepBox.style.background = "var(--bg-card-subtle)";
       }
+      if (kaepBCDisp) kaepBCDisp.textContent = "0 daN";
+      if (kaepArmDisp) kaepArmDisp.textContent = `${((currentConfig.H || 1.0) / 2.0).toFixed(2)}`;
+      if (kaepFactorDisp) kaepFactorDisp.textContent = "0,0";
+      if (kaepCapSumm) kaepCapSumm.textContent = "+0,0 t sikret";
+    }
+  }
+
+  // Opdater dynamisk opslagstabel fra Miniguiden (side 5)
+  const activeMu = (res.breakdown && typeof res.breakdown.effectiveMu === 'number') ? res.breakdown.effectiveMu : (currentConfig.mu || 0.45);
+  const lookupRows = document.querySelectorAll(".kaep-lookup-row");
+  let matchedRow = null;
+  let minMuDiff = Infinity;
+
+  lookupRows.forEach(row => {
+    const rowMu = parseFloat(row.getAttribute("data-mu"));
+    const diff = Math.abs(rowMu - activeMu);
+    if (diff < minMuDiff) {
+      minMuDiff = diff;
+      matchedRow = row;
+    }
+  });
+
+  lookupRows.forEach(row => {
+    const isCurrent = (row === matchedRow);
+    const labelSpan = row.querySelector(".mu-val-label");
+    const baseText = labelSpan ? (labelSpan.getAttribute("data-base") || labelSpan.textContent.replace(" Aktiv", "").trim()) : "";
+
+    if (isCurrent) {
+      row.style.background = "rgba(0, 122, 255, 0.15)";
+      row.style.boxShadow = "inset 3px 0 0 var(--primary)";
+      row.style.fontWeight = "700";
+      if (labelSpan) {
+        labelSpan.innerHTML = `<strong>${baseText}</strong> <span style="display:inline-block; font-size:0.68rem; padding:1px 5px; background:var(--primary); color:#fff; border-radius:3px; vertical-align:middle; margin-left:3px; font-weight:700;">Aktiv</span>`;
+      }
+    } else {
+      row.style.background = "transparent";
+      row.style.boxShadow = "none";
+      row.style.fontWeight = "normal";
+      if (labelSpan) {
+        labelSpan.textContent = baseText;
+      }
+    }
+  });
+
+  const explainBox = document.getElementById("kaepLookupLiveExplain");
+  if (explainBox) {
+    const isSide = currentConfig.kaepstokkeDirection === "side";
+    const dirTxt = isSide ? "sidelæns (0,5g)" : "fremad (0,8g)";
+    const bcDaN = res.breakdown ? (res.breakdown.kaepstokBC_daN || 0) : 0;
+    const factor = res.breakdown ? (res.breakdown.kaepstokFactor || 0) : 0;
+    const capTon = isSide ? (res.breakdown ? res.breakdown.capKaepstokSide : 0) : (res.breakdown ? res.breakdown.capKaepstokFwd : 0);
+
+    const acc = isSide ? 0.5 : 0.8;
+    const netDecel = 9.81 * (acc - activeMu);
+    let base1000Str = "";
+    if (netDecel <= 0) {
+      base1000Str = "∞ (100% friktion)";
+    } else {
+      base1000Str = (10.0 / netDecel).toFixed(2).replace(".", ",") + " t";
+    }
+
+    if (currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0 && bcDaN > 0) {
+      explainBox.innerHTML = `💡 <strong>Aktivt opslag ved din friktion (µ = ${activeMu.toFixed(2).replace(".", ",")}):</strong><br>` +
+        `• Grundtabel: 1.000 daN blokering fastholder <strong>${base1000Str}</strong> ${dirTxt}.<br>` +
+        `• Din bøjningsstyrke: <strong>${bcDaN.toLocaleString('da-DK')} daN</strong> (Omregningsfaktor = <code>${factor.toFixed(2).replace(".", ",")}</code>).<br>` +
+        `• <strong>Facit:</strong> ${base1000Str} × ${factor.toFixed(2).replace(".", ",")} = <strong style="color:var(--primary); font-size:0.85rem;">+${capTon === 999 ? 'Fuld' : (capTon + '').replace(".", ",") + ' t'} sikret</strong> ${isSide ? 'til siden' : 'fremad'}!`;
+    } else {
+      explainBox.innerHTML = `💡 <strong>Sådan regner appen:</strong> Ved din aktuelle friktion (<strong>µ = ${activeMu.toFixed(2).replace(".", ",")}</strong>) fastholder 1.000 daN blokering <strong>${base1000Str}</strong> ${dirTxt}. Når kæpstokke slås til, ganges tabellens tal automatisk med din faktor <code>BC / 1.000</code>.`;
     }
   }
 
@@ -7518,18 +7609,18 @@ function calculateAndRender() {
     const name = currentConfig.frontWallType === 'custom' ? `${currentConfig.frontWallCustomDaN} daN` : `forsmæk ${currentConfig.frontWallType}`;
     fwdParts.push(`<strong>${res.breakdown.capBlockFwd === 999 ? 'Fuld' : res.breakdown.capBlockFwd + ' t'}</strong> (${name})`);
   }
-  if (res.breakdown.capKaepstokFwd > 0) {
+  if (res.breakdown.capKaepstokFwd > 0 && currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0) {
     const kCount = currentConfig.kaepstokkeCount || 2;
     fwdParts.push(`<span style="color:#6366f1; font-weight:700;">+${res.breakdown.capKaepstokFwd} t (${kCount} kæpstokke, BC: ${res.breakdown.kaepstokBC_daN} daN)</span>`);
   }
-  if (res.breakdown.capFwdOverTop > 0 && currentConfig.overTopCount > 0) {
+  if (res.breakdown.capFwdOverTop > 0 && currentConfig.overTopActive && currentConfig.overTopCount > 0) {
     fwdParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capFwdOverTop} t (${currentConfig.overTopCount} overfald)</span>`);
   }
-  if (res.breakdown.capSpringFwd > 0 && currentConfig.springCount > 0) {
+  if (res.breakdown.capSpringFwd > 0 && currentConfig.springActive && currentConfig.springCount > 0) {
     const eyeNote = res.breakdown.springLimitedByEye ? ` (låst til ${res.breakdown.springLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
     fwdParts.push(`<span style="color:var(--primary-light); font-weight:700;">+${res.breakdown.capSpringFwd} t (${currentConfig.springCount} grime${eyeNote})</span>`);
   }
-  if (res.breakdown.capDirectFwd > 0 && currentConfig.directCount > 0) {
+  if (res.breakdown.capDirectFwd > 0 && currentConfig.directActive && currentConfig.directCount > 0) {
     const eyeNote = res.breakdown.directLimitedByEye ? ` (låst til ${res.breakdown.directLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
     fwdParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectFwd} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
   }
@@ -7544,11 +7635,11 @@ function calculateAndRender() {
     const name = currentConfig.sideWallType === 'custom' ? `${currentConfig.sideWallCustomDaN} daN` : `sidevæg ${currentConfig.sideWallType}`;
     sideParts.push(`<strong>${res.breakdown.capBlockSide === 999 ? 'Fuld' : res.breakdown.capBlockSide + ' t'}</strong> (${name})`);
   }
-  if (res.breakdown.capKaepstokSide > 0) {
+  if (res.breakdown.capKaepstokSide > 0 && currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0) {
     const kCount = currentConfig.kaepstokkeCount || 2;
     sideParts.push(`<span style="color:#6366f1; font-weight:700;">+${res.breakdown.capKaepstokSide} t (${kCount} kæpstokke, BC: ${res.breakdown.kaepstokBC_daN} daN)</span>`);
   }
-  if (currentConfig.overTopCount > 0) {
+  if (currentConfig.overTopActive && currentConfig.overTopCount > 0) {
     const isTippingGoverning = res.breakdown.capTipSideOverTop < res.breakdown.capSideOverTop;
     if (isTippingGoverning) {
       sideParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capTipSideOverTop} t (${currentConfig.overTopCount} overfald mod tipning)</span>`);
@@ -7556,7 +7647,7 @@ function calculateAndRender() {
       sideParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capSideOverTop} t (${currentConfig.overTopCount} overfald mod glidning)</span>`);
     }
   }
-  if (res.breakdown.capDirectSide > 0 && currentConfig.directCount > 0) {
+  if (res.breakdown.capDirectSide > 0 && currentConfig.directActive && currentConfig.directCount > 0) {
     const eyeNote = res.breakdown.directLimitedByEye ? ` (låst til ${res.breakdown.directLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
     sideParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectSide} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
   }
@@ -7570,10 +7661,10 @@ function calculateAndRender() {
     const name = currentConfig.rearWallType === 'custom' ? `${currentConfig.rearWallCustomDaN} daN` : `bagvæg ${currentConfig.rearWallType}`;
     backParts.push(`<strong>${res.breakdown.capBlockBack === 999 ? 'Fuld' : res.breakdown.capBlockBack + ' t'}</strong> (${name})`);
   }
-  if (res.breakdown.capBackOverTop > 0 && currentConfig.overTopCount > 0) {
+  if (res.breakdown.capBackOverTop > 0 && currentConfig.overTopActive && currentConfig.overTopCount > 0) {
     backParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capBackOverTop} t (${currentConfig.overTopCount} overfald)</span>`);
   }
-  if (res.breakdown.capDirectBack > 0 && currentConfig.directCount > 0) {
+  if (res.breakdown.capDirectBack > 0 && currentConfig.directActive && currentConfig.directCount > 0) {
     const eyeNote = res.breakdown.directLimitedByEye ? ` (låst til ${res.breakdown.directLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
     backParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectBack} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
   }

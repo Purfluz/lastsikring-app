@@ -2,30 +2,20 @@
  * Lastsikring Pro – Service Worker (Offline Support)
  */
 
-const CACHE_NAME = 'lastsikring-pro-v54';
+const CACHE_NAME = 'lastsikring-pro-v55';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png',
-  './css/styles.css?v=54',
-  './js/constants.js',
-  './js/tables.js',
-  './js/engine.js',
-  './js/report.js',
-  './js/app.js',
-  './js/app.bundle.js?v=54',
-  './assets/en12195_2_strap_label.jpg?v=30',
-  './assets/en12195_3_chain_tag.jpg?v=30',
-  './assets/en12195_3_chain_table.jpg'
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
     })
   );
   self.skipWaiting();

@@ -2,7 +2,7 @@
  * Lastsikring Pro – Service Worker (Offline Support)
  */
 
-const CACHE_NAME = 'lastsikring-pro-v55';
+const CACHE_NAME = 'jdw-lastsikring-pro-v56';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

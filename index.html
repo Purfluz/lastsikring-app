@@ -2819,37 +2819,6 @@ footer {
   }
 }
 
-/* Store touch-knapper for godsets placering fremadrettet */
-.btn-cargo-pos {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-  min-height: 56px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border-color);
-  background: var(--surface-card);
-  color: var(--text);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.btn-cargo-pos:active {
-  transform: scale(0.985);
-}
-.btn-cargo-pos.active {
-  border: 2px solid var(--primary);
-  background: rgba(37, 99, 235, 0.08);
-  color: var(--text);
-}
-[data-theme="dark"] .btn-cargo-pos.active {
-  background: rgba(59, 130, 246, 0.18);
-  border-color: #60a5fa;
-}
-
 </style>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3001,51 +2970,6 @@ footer {
                 <input type="number" id="payloadInput" class="form-input" value="24000" min="1000" step="1000">
                 <div class="help-text">
                   Bruges til beregning af procentuel vægstyrke jf. EN 12642 (side 15-18).
-                </div>
-              </div>
-
-              <!-- STOR CHAUFFØR-VÆLGER: GODSETS PLACERING FREMADRETTET -->
-              <div id="cargoPosCard" style="background:var(--surface); border:2px solid var(--border-color); border-radius:var(--radius-lg); padding:12px; margin-bottom:var(--space-3);">
-                <div style="font-size:0.84rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-main); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-                  <span>📍 Hvor er godset placeret fremadrettet?</span>
-                </div>
-                <div style="display:grid; grid-template-columns:1fr; gap:8px;">
-                  
-                  <!-- Knap 1: Helt fremme mod forsmæk -->
-                  <button type="button" id="btnPosFront" class="btn-cargo-pos active">
-                    <span style="font-size:1.5rem; line-height:1;">📦</span>
-                    <div style="flex:1;">
-                      <div style="font-weight:700; font-size:0.92rem; line-height:1.2;">Helt fremme mod forsmæk</div>
-                      <div style="font-size:0.75rem; color:var(--text-dim); font-weight:500;">Godset står mod forsmækken (hulrum ≤ 15 cm)</div>
-                    </div>
-                    <span id="checkPosFront" style="font-size:1.2rem; font-weight:800; color:var(--primary);">✓</span>
-                  </button>
-
-                  <!-- Knap 2: Midt på ladet mod kæpstokke -->
-                  <button type="button" id="btnPosKaepstok" class="btn-cargo-pos">
-                    <span style="font-size:1.5rem; line-height:1;">🪵</span>
-                    <div style="flex:1;">
-                      <div style="font-weight:700; font-size:0.92rem; line-height:1.2;">Midt på ladet mod kæpstokke</div>
-                      <div style="font-size:0.75rem; color:var(--text-dim); font-weight:500;">Forsmæk slås automatisk fra (0 t) — kun kæpstokke tæller fremad</div>
-                    </div>
-                    <span id="checkPosKaepstok" style="display:none; font-size:1.2rem; font-weight:800; color:#6366f1;">✓</span>
-                  </button>
-
-                  <!-- Knap 3: Fritstående gods uden blokering -->
-                  <button type="button" id="btnPosFree" class="btn-cargo-pos">
-                    <span style="font-size:1.5rem; line-height:1;">🚚</span>
-                    <div style="flex:1;">
-                      <div style="font-weight:700; font-size:0.92rem; line-height:1.2;">Frit på ladet (ingen blokering fremad)</div>
-                      <div style="font-size:0.75rem; color:var(--text-dim); font-weight:500;">Luft til forsmæk og kæpstokke — kræver fuld surring</div>
-                    </div>
-                    <span id="checkPosFree" style="display:none; font-size:1.2rem; font-weight:800; color:#f59e0b;">✓</span>
-                  </button>
-
-                </div>
-
-                <!-- Dynamisk status-banner -->
-                <div id="cargoPosInfoBanner" style="margin-top:10px; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:600; line-height:1.4; background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.25); color:var(--primary);">
-                  ℹ️ <strong>Forsmæk er aktiv:</strong> Godset står helt fremme mod forsmækken (hulrum ≤ 15 cm). Forsmækkens styrke modregnes fremad.
                 </div>
               </div>
 
@@ -6325,7 +6249,7 @@ function generateReportHTML(config, evalResult, metadata = {}) {
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; color: #64748b;">Dimensioner (LxBxH):</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;">${config.L} x ${config.B} x ${config.H} m</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; color: #64748b;">Forsmæk blokering:</td>
-            <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;">${config.cargoFwdPos === 'kaepstokke' ? 'Inaktiv (Gods midt på ladet mod kæpstokke - 0 t)' : (config.cargoFwdPos === 'free' || config.frontWallGapUnder15 === false ? 'Inaktiv (Hulrum > 15 cm - 0 t)' : `${blockFwdStr} (${evalResult.breakdown.capBlockFwd === 999 ? 'Fuld' : evalResult.breakdown.capBlockFwd + ' t'})`)}</td>
+            <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;">${blockFwdStr} (${evalResult.breakdown.capBlockFwd === 999 ? 'Fuld' : evalResult.breakdown.capBlockFwd + ' t'})</td>
           </tr>
           <tr>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; color: #64748b;">Køretøjets nyttelast P:</td>
@@ -6383,7 +6307,7 @@ function generateReportHTML(config, evalResult, metadata = {}) {
           <tr>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;">Fremad (0,8g)</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">
-              ${config.cargoFwdPos === 'kaepstokke' ? '<span style="color:#6366f1; font-weight:600;">Forsmæk: 0,0 t (Gods midt på ladet mod kæpstokke — deaktiveret)</span><br>' : (config.cargoFwdPos === 'free' || config.frontWallGapUnder15 === false ? '<span style="color:#dc2626; font-weight:600;">Forsmæk: 0,0 t (Hulrum > 15 cm)</span><br>' : `Blokering (${blockFwdStr}): ${evalResult.breakdown.capBlockFwd === 999 ? 'Fuld' : evalResult.breakdown.capBlockFwd + ' t'}<br>`)}
+              Blokering (${blockFwdStr}): ${evalResult.breakdown.capBlockFwd === 999 ? 'Fuld' : evalResult.breakdown.capBlockFwd + ' t'}<br>
               ${evalResult.breakdown.capKaepstokFwd > 0 ? `Kæpstokke (${evalResult.breakdown.kaepstokBC_daN} daN): ${evalResult.breakdown.capKaepstokFwd} t<br>` : ''}
               ${(config.overTopActive || config.overTopCount > 0) ? `Overfald (Lig. 10): ${evalResult.breakdown.capFwdOverTop} t<br>` : ''}
               ${(config.springActive || config.springCount > 0) ? `Fjeder/Grime (Lig. 35): ${evalResult.breakdown.capSpringFwd} t<br>` : ''}
@@ -6502,7 +6426,6 @@ let currentConfig = {
   payloadKg: 24000,
 
   // Blokering iht. EN 12642
-  cargoFwdPos: "front",
   frontWallGapUnder15: true,
   kaepstokkeGapUnder15: true,
   frontWallType: "none",
@@ -6557,7 +6480,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initFrictionSelect();
   initInputs();
-  initCargoPositionButtons();
   initPresets();
   initGrimeModal();
   initDirectModal();
@@ -6569,127 +6491,6 @@ document.addEventListener("DOMContentLoaded", () => {
   syncInputsWithConfig();
   calculateAndRender();
 });
-
-// Håndtering af store touch-knapper for godsets fremadrettede placering
-function initCargoPositionButtons() {
-  const btnFront = document.getElementById("btnPosFront");
-  const btnKaep = document.getElementById("btnPosKaepstok");
-  const btnFree = document.getElementById("btnPosFree");
-
-  if (btnFront) btnFront.addEventListener("click", () => setCargoPos("front"));
-  if (btnKaep) btnKaep.addEventListener("click", () => setCargoPos("kaepstokke"));
-  if (btnFree) btnFree.addEventListener("click", () => setCargoPos("free"));
-}
-
-function updateCargoPosButtons() {
-  const pos = currentConfig.cargoFwdPos || "front";
-  const btnFront = document.getElementById("btnPosFront");
-  const btnKaep = document.getElementById("btnPosKaepstok");
-  const btnFree = document.getElementById("btnPosFree");
-  const checkFront = document.getElementById("checkPosFront");
-  const checkKaep = document.getElementById("checkPosKaepstok");
-  const checkFree = document.getElementById("checkPosFree");
-  const banner = document.getElementById("cargoPosInfoBanner");
-  const frontGapWarn = document.getElementById("frontWallGapWarning");
-  const kaepGapWarn = document.getElementById("kaepstokkeGapWarning");
-  const frontCheck = document.getElementById("frontWallGapCheck");
-  const kaepCheck = document.getElementById("kaepstokkeGapCheck");
-
-  if (!btnFront) return;
-
-  [btnFront, btnKaep, btnFree].forEach(b => {
-    if (b) {
-      b.classList.remove("active");
-      b.style.borderColor = "var(--border-color)";
-      b.style.background = "var(--surface-card)";
-    }
-  });
-  if (checkFront) checkFront.style.display = "none";
-  if (checkKaep) checkKaep.style.display = "none";
-  if (checkFree) checkFree.style.display = "none";
-
-  if (pos === "front") {
-    btnFront.classList.add("active");
-    btnFront.style.borderColor = "var(--primary)";
-    btnFront.style.background = "rgba(37,99,235,0.08)";
-    if (checkFront) checkFront.style.display = "inline";
-    if (banner) {
-      banner.style.display = "block";
-      banner.style.background = "rgba(37,99,235,0.08)";
-      banner.style.borderColor = "rgba(37,99,235,0.25)";
-      banner.style.color = "var(--primary)";
-      banner.innerHTML = "ℹ️ <strong>Forsmæk er aktiv:</strong> Godset står helt fremme mod forsmækken (hulrum ≤ 15 cm). Forsmækkens styrke modregnes fremad.";
-    }
-    if (frontGapWarn) frontGapWarn.style.display = "none";
-    if (frontCheck) frontCheck.checked = true;
-    if (kaepCheck) kaepCheck.checked = true;
-  } else if (pos === "kaepstokke") {
-    btnKaep.classList.add("active");
-    btnKaep.style.borderColor = "#6366f1";
-    btnKaep.style.background = "rgba(99,102,241,0.1)";
-    if (checkKaep) checkKaep.style.display = "inline";
-    if (banner) {
-      banner.style.display = "block";
-      banner.style.background = "rgba(99,102,241,0.1)";
-      banner.style.borderColor = "rgba(99,102,241,0.3)";
-      banner.style.color = "#4f46e5";
-      banner.innerHTML = "🪵 <strong>Midt på ladet mod kæpstokke:</strong> Forsmæk er automatisk sat til 0,0 t. Det er <u>udelukkende</u> kæpstokkene, der sikrer godset fremad mod hård opbremsning!";
-    }
-    if (frontGapWarn) {
-      frontGapWarn.style.display = "block";
-      frontGapWarn.innerHTML = "🪵 <strong>Godset står midt på ladet mod kæpstokke:</strong> Forsmækken modregnes ikke (0,0 t) jf. DS/EN 12195-1.";
-    }
-    if (frontCheck) frontCheck.checked = false;
-    if (kaepCheck) kaepCheck.checked = true;
-  } else if (pos === "free") {
-    btnFree.classList.add("active");
-    btnFree.style.borderColor = "#f59e0b";
-    btnFree.style.background = "rgba(245,158,11,0.1)";
-    if (checkFree) checkFree.style.display = "inline";
-    if (banner) {
-      banner.style.display = "block";
-      banner.style.background = "rgba(245,158,11,0.1)";
-      banner.style.borderColor = "rgba(245,158,11,0.3)";
-      banner.style.color = "#b45309";
-      banner.innerHTML = "⚠️ <strong>Fritstående gods:</strong> Hverken forsmæk eller kæpstokke modregnes fremad (0,0 t blokering). Lasten skal sikres 100% med surring!";
-    }
-    if (frontGapWarn) {
-      frontGapWarn.style.display = "block";
-      frontGapWarn.innerHTML = "⚠️ <strong>Fritstående gods:</strong> Forsmækken er ikke i berøring med godset (0,0 t).";
-    }
-    if (frontCheck) frontCheck.checked = false;
-    if (kaepCheck) kaepCheck.checked = false;
-  }
-}
-
-function setCargoPos(pos) {
-  currentConfig.cargoFwdPos = pos;
-  if (pos === "front") {
-    currentConfig.frontWallGapUnder15 = true;
-    currentConfig.kaepstokkeGapUnder15 = true;
-    if (!currentConfig.frontWallType || currentConfig.frontWallType === "none") {
-      currentConfig.frontWallType = "L";
-    }
-  } else if (pos === "kaepstokke") {
-    currentConfig.frontWallGapUnder15 = false; // Forsmæk = 0 t!
-    currentConfig.kaepstokkeGapUnder15 = true;
-    currentConfig.kaepstokkeActive = true;
-    currentConfig.kaepstokkeDirection = "fwd";
-    if (!currentConfig.kaepstokkeCount || currentConfig.kaepstokkeCount < 2) {
-      currentConfig.kaepstokkeCount = 2;
-    }
-    if (!currentConfig.kaepstokkeProfile || currentConfig.kaepstokkeProfile === "none") {
-      currentConfig.kaepstokkeProfile = "st80_80_5";
-      currentConfig.kaepstokkeRBC = 3100;
-    }
-  } else if (pos === "free") {
-    currentConfig.frontWallGapUnder15 = false;
-    currentConfig.kaepstokkeGapUnder15 = false;
-  }
-  syncInputsWithConfig();
-  updateCargoPosButtons();
-  calculateAndRender();
-}
 
 // Ny beregning (Nulstil alle felter til standard)
 function initResetCalculation() {
@@ -6709,7 +6510,6 @@ function initResetCalculation() {
       payloadKg: 24000,
 
       // Blokering iht. EN 12642
-      cargoFwdPos: "front",
       frontWallGapUnder15: true,
       kaepstokkeGapUnder15: true,
       frontWallType: "none",
@@ -7032,8 +6832,6 @@ function syncInputsWithConfig() {
   setChecked("kaepstokkeGapCheck", currentConfig.kaepstokkeGapUnder15 !== false);
   const kaepGapWarn = document.getElementById("kaepstokkeGapWarning");
   if (kaepGapWarn) kaepGapWarn.style.display = (currentConfig.kaepstokkeGapUnder15 !== false) ? "none" : "block";
-
-  updateCargoPosButtons();
 
   const frontActive = currentConfig.frontWallType && currentConfig.frontWallType !== "none";
   setChecked("frontWallCheck", frontActive);
@@ -7767,8 +7565,6 @@ function calculateAndRender() {
 
   // Opdater blokering badges
   const bFwd = (currentConfig.frontWallType === "none" || !currentConfig.frontWallType) ? "0,0 t" :
-               (currentConfig.cargoFwdPos === "kaepstokke") ? "0,0 t (Midt på ladet)" :
-               (currentConfig.cargoFwdPos === "free") ? "0,0 t (Fritstående)" :
                (currentConfig.frontWallGapUnder15 === false) ? "0,0 t (Hulrum > 15 cm)" :
                (res.breakdown.capBlockFwd === 999 ? '∞ (Fuld)' : `${res.breakdown.capBlockFwd} t`);
   const bSide = res.breakdown.capBlockSide === 999 ? '∞ (Fuld)' : `${res.breakdown.capBlockSide} t`;
@@ -7922,6 +7718,7 @@ function calculateAndRender() {
   if (kaepBadge) {
     if (currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0 && res.breakdown.kaepstokBC_daN > 0) {
       const isSide = currentConfig.kaepstokkeDirection === "side";
+      const dirTxt = isSide ? "side" : "frem";
       const capTon = isSide ? res.breakdown.capKaepstokSide : res.breakdown.capKaepstokFwd;
       const capStr = capTon === 999 ? 'Fuld' : `+${capTon} t`;
       if (currentConfig.kaepstokkeGapUnder15 === false) {
@@ -7930,7 +7727,6 @@ function calculateAndRender() {
         kaepBadge.style.background = "rgba(239, 68, 68, 0.15)";
         kaepBadge.style.color = "#dc2626";
       } else {
-        const dirTxt = isSide ? "side" : "frem";
         kaepBadge.textContent = `Aktiv (${currentConfig.kaepstokkeCount} stk: ${capStr} ${dirTxt})`;
         kaepBadge.className = "badge badge-minor";
         kaepBadge.style.background = "";
@@ -8033,11 +7829,7 @@ function calculateAndRender() {
   // Det Samlede Regnestykke (Fremad, Siden og Bagud)
   const fwdParts = [];
   if (currentConfig.frontWallType && currentConfig.frontWallType !== "none") {
-    if (currentConfig.cargoFwdPos === "kaepstokke") {
-      fwdParts.push(`<span style="color:#6366f1; font-weight:700;">Forsmæk: 0,00 t (Gods midt på ladet — modregnes ikke)</span>`);
-    } else if (currentConfig.cargoFwdPos === "free") {
-      fwdParts.push(`<span style="color:#ef4444; font-weight:600;">Forsmæk: 0,00 t (Fritstående gods — modregnes ikke)</span>`);
-    } else if (currentConfig.frontWallGapUnder15 === false) {
+    if (currentConfig.frontWallGapUnder15 === false) {
       fwdParts.push(`<span style="color:#ef4444; font-weight:600;">Forsmæk: 0,00 t (Hulrum > 15 cm jf. EN 12195-1)</span>`);
     } else if (res.breakdown.capBlockFwd > 0) {
       const name = currentConfig.frontWallType === 'custom' ? `${currentConfig.frontWallCustomDaN} daN` : `forsmæk ${currentConfig.frontWallType}`;
@@ -8045,9 +7837,7 @@ function calculateAndRender() {
     }
   }
   if (currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0 && currentConfig.kaepstokkeProfile !== "none") {
-    if (currentConfig.cargoFwdPos === "free" && currentConfig.kaepstokkeDirection === "fwd") {
-      fwdParts.push(`<span style="color:#ef4444; font-weight:600;">Kæpstokke: 0,00 t (Fritstående gods — modregnes ikke)</span>`);
-    } else if (currentConfig.kaepstokkeGapUnder15 === false) {
+    if (currentConfig.kaepstokkeGapUnder15 === false) {
       fwdParts.push(`<span style="color:#ef4444; font-weight:600;">Kæpstokke: 0,00 t (Hulrum > 15 cm jf. EN 12195-1)</span>`);
     } else if (res.breakdown.capKaepstokFwd > 0) {
       const kCount = currentConfig.kaepstokkeCount || 2;
@@ -9338,7 +9128,7 @@ function initInclinometer() {
   <script>
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=57').then(reg => {
+        navigator.serviceWorker.register('sw.js?v=58').then(reg => {
           reg.update();
         }).catch(err => {
           console.log('SW registration note:', err);

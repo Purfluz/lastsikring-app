@@ -298,6 +298,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
+  overflow: hidden;
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -308,7 +309,27 @@ header {
   background: rgba(15, 23, 42, 0.88);
 }
 
+.header-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  font-size: clamp(1.35rem, 6vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: rgba(0, 122, 255, 0.11);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
 .header-container {
+  position: relative;
+  z-index: 1;
   max-width: 1300px;
   margin: 0 auto;
   display: flex;
@@ -2899,6 +2920,7 @@ footer {
 
   <!-- HEADER -->
   <header>
+    <div class="header-watermark" aria-hidden="true">EN-12195</div>
     <div class="header-container">
       <div class="brand">
         <div class="brand-icon">
@@ -2910,7 +2932,6 @@ footer {
         </div>
         <div class="brand-info">
           <h1>JDW Lastsikring Pro</h1>
-          <span class="brand-badge">EN 12195-1</span>
         </div>
       </div>
 
@@ -3320,7 +3341,7 @@ footer {
           <div class="card">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <div class="card-title">
-                <span class="step-num-badge">6</span><span>Øvrige surringer (Grime &amp; Direkte)</span>
+                <span class="step-num-badge">6</span><span>Grimesurring og direkte surring</span>
               </div>
               <div style="display:flex; align-items:center; gap:var(--space-2);">
                 <a href="#resultSectionBox" class="btn btn-secondary" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600; color:var(--text-muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;" title="Hop direkte ned til det samlede resultat">
@@ -7364,11 +7385,7 @@ function calculateAndRender() {
             ${res.isApproved ? `Bæreevnen (${res.maxAllowedCargoTon} t) er tilstrækkelig mod glidning, men for` : `For`} ${res.actualWeightTon.toFixed(2)} t last bør der anvendes mindst ${res.minOverTopRequiredBy4TonRule} overfaldssurringer mod vibrationer (du har tastet ${currentConfig.overTopCount}).
           </span>
         </div>
-      ` : `
-        <div class="status-callout status-callout-info" style="font-size:0.8rem;">
-          ℹ️ <strong>Side 71 (Tillæg 2):</strong> 4-tons anbefalingen mod vibrationer er opfyldt (mindst 1 rem pr. 4 ton last ➔ ${currentConfig.overTopCount} ud af anbefalede ${res.minOverTopRequiredBy4TonRule} surringer på plads).
-        </div>
-      `}
+      ` : ''}
     </div>
 
     <!-- 3-vejs statusoversigt for hele køretøjet -->

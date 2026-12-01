@@ -818,7 +818,6 @@ main {
    SURRINGSMETODE BOKSE (SEKTION 4, 5, 6)
    ========================================================================== */
 .method-box,
-#overTopSectionBox,
 #springSectionBox,
 #directSectionBox {
   background: #F8FAFC;
@@ -917,7 +916,7 @@ main {
 }
 
 .method-toggle input[type="checkbox"]:checked {
-  background: #34C759;
+  background: #007AFF;
 }
 
 .method-toggle input[type="checkbox"]:checked::after {
@@ -946,7 +945,8 @@ main {
   border-bottom: none !important;
 }
 
-.method-box.is-collapsed .method-header button {
+.method-box.is-collapsed .method-header button,
+.card.is-collapsed .method-header button {
   display: none !important;
 }
 
@@ -2349,7 +2349,6 @@ footer {
   }
 
   .method-box,
-  #overTopSectionBox,
   #springSectionBox,
   #directSectionBox {
     padding: 0.95rem 0.9rem;
@@ -3020,12 +3019,61 @@ footer {
             </div>
           </div>
 
+          <!-- 3. OVERFALDSSURRING (FLYTTET OP OVER EN 12642) -->
+          <div class="card" id="overTopSectionBox">
+            <div class="card-header method-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
+              <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
+                <input type="checkbox" id="overTopCheck" checked>
+                <span class="step-num-badge">3</span><span>Overfaldssurring (Surring over toppen)</span>
+              </label>
+              <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="btnOpenInclinometerOverTopHeader" data-incline-target="overTopAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
+                  🧭 Mål med vaterpas
+                </button>
+                <button type="button" class="btn btn-secondary" data-lashing-guide-open="overtop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af overfaldssurring">
+                  🖼️ Se type
+                </button>
+                <span id="overTopStatusBadge" class="badge badge-minor" style="font-weight:700;">Aktiv (2 stk)</span>
+              </div>
+            </div>
+
+            <div id="overTopFieldsContainer">
+              <div class="input-row">
+                <div class="form-group">
+                  <label class="form-label" for="overTopCount">Antal surringer</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-target="overTopCount" data-step="-1" title="Træk 1 fra">−</button>
+                    <input type="number" id="overTopCount" class="stepper-val" value="2" min="0" max="50" step="1">
+                    <button type="button" class="stepper-btn" data-target="overTopCount" data-step="1" title="Læg 1 til">+</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="overTopAlpha">Vinkel α (°)</label>
+                  <input type="number" id="overTopAlpha" class="form-input" value="75" min="30" max="90">
+                  <button type="button" class="btn-help-inline" id="btnOpenInclinometerOverTop" data-incline-target="overTopAlpha" title="Mål vinkel med telefonens vaterpas / vinkelmåler">🧭 Mål med vaterpas</button>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="overTopSTF">S_TF (daN)</label>
+                  <input type="number" id="overTopSTF" class="form-input" value="400" step="50">
+                </div>
+              </div>
+              <div class="help-text">
+                Vinkel α under 30° afvises. 30°-75° reducerer kapaciteten jf. Tillæg 2.
+              </div>
+
+              <!-- 4-tons anbefaling mod vibrationer -->
+              <div class="info-callout">
+                <em>»Selv om der hverken er risiko for, at lasten glider eller tipper, anbefales det altid at anvende mindst én surring over toppen pr. 4 tons last eller en lignende anordning for at undgå, at ikkeblokeret last vandrer på grund af vibrationer.«</em>
+              </div>
+            </div>
+          </div>
+
           <!-- BLOKERING IHT. EN 12642 -->
           <div class="card" id="blockingCard">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
                 <input type="checkbox" id="blockMasterCheck">
-                <span class="step-num-badge">3</span><span>EN 12642 L &amp; XL Trailer</span>
+                <span class="step-num-badge">4</span><span>EN 12642 L &amp; XL Trailer</span>
               </label>
               <span id="blockMasterBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 daN)</span>
             </div>
@@ -3127,7 +3175,7 @@ footer {
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
                 <input type="checkbox" id="kaepstokkeCheck">
-                <span class="step-num-badge">4</span><span>Kæpstokke (Blokering &amp; Bøjningsberegner)</span>
+                <span class="step-num-badge">5</span><span>Kæpstokke (Blokering &amp; Bøjningsberegner)</span>
               </label>
               <span id="kaepstokkeBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
             </div>
@@ -3272,62 +3320,12 @@ footer {
           <div class="card">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <div class="card-title">
-                <span class="step-num-badge">5</span><span>Surringsmetoder &amp; Udstyr</span>
+                <span class="step-num-badge">6</span><span>Øvrige surringer (Grime &amp; Direkte)</span>
               </div>
               <div style="display:flex; align-items:center; gap:var(--space-2);">
                 <a href="#resultSectionBox" class="btn btn-secondary" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600; color:var(--text-muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;" title="Hop direkte ned til det samlede resultat">
                   ↓ Til resultat
                 </a>
-              </div>
-            </div>
-
-
-            <!-- Overfaldssurring -->
-            <div id="overTopSectionBox" class="method-box">
-              <div class="method-header">
-                <label class="method-toggle">
-                  <input type="checkbox" id="overTopCheck" checked>
-                  <span>Overfaldssurring (Surring over toppen)</span>
-                </label>
-                <div style="display:flex; align-items:center; gap:var(--space-2);">
-                  <button type="button" class="btn btn-secondary" id="btnOpenInclinometerOverTopHeader" data-incline-target="overTopAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
-                    🧭 Mål med vaterpas
-                  </button>
-                  <button type="button" class="btn btn-secondary" data-lashing-guide-open="overtop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af overfaldssurring">
-                    🖼️ Se type
-                  </button>
-                  <span id="overTopStatusBadge" class="badge badge-minor" style="font-weight:700;">Aktiv (2 stk)</span>
-                </div>
-              </div>
-
-              <div id="overTopFieldsContainer">
-                <div class="input-row">
-                  <div class="form-group">
-                    <label class="form-label" for="overTopCount">Antal surringer</label>
-                    <div class="stepper">
-                      <button type="button" class="stepper-btn" data-target="overTopCount" data-step="-1" title="Træk 1 fra">−</button>
-                      <input type="number" id="overTopCount" class="stepper-val" value="2" min="0" max="50" step="1">
-                      <button type="button" class="stepper-btn" data-target="overTopCount" data-step="1" title="Læg 1 til">+</button>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="overTopAlpha">Vinkel α (°)</label>
-                    <input type="number" id="overTopAlpha" class="form-input" value="75" min="30" max="90">
-                    <button type="button" class="btn-help-inline" id="btnOpenInclinometerOverTop" data-incline-target="overTopAlpha" title="Mål vinkel med telefonens vaterpas / vinkelmåler">🧭 Mål med vaterpas</button>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="overTopSTF">S_TF (daN)</label>
-                    <input type="number" id="overTopSTF" class="form-input" value="400" step="50">
-                  </div>
-                </div>
-                <div class="help-text">
-                  Vinkel α under 30° afvises. 30°-75° reducerer kapaciteten jf. Tillæg 2.
-                </div>
-
-                <!-- 4-tons anbefaling mod vibrationer -->
-                <div class="info-callout">
-                  <em>»Selv om der hverken er risiko for, at lasten glider eller tipper, anbefales det altid at anvende mindst én surring over toppen pr. 4 tons last eller en lignende anordning for at undgå, at ikkeblokeret last vandrer på grund af vibrationer.«</em>
-                </div>
               </div>
             </div>
 
@@ -3490,7 +3488,7 @@ footer {
         <div id="resultSectionBox" class="result-section">
           <div class="card-header" style="padding:0 0 var(--space-2) 0; margin-bottom:var(--space-2); border-bottom:none;">
             <div class="card-title" style="font-size:1.1rem;">
-              <span class="step-num-badge">6</span><span>Samlet Resultat &amp; Vurdering</span>
+              <span class="step-num-badge">7</span><span>Samlet Resultat &amp; Vurdering</span>
             </div>
           </div>
 
@@ -7489,9 +7487,9 @@ function calculateAndRender() {
       overBadge.style.color = "";
       overBadge.style.borderColor = "";
       if (overBox) {
-        overBox.style.border = "1px solid rgba(0, 122, 255, 0.25)";
-        overBox.style.background = "#FFFFFF";
-        overBox.style.boxShadow = "0 2px 8px rgba(0, 122, 255, 0.05)";
+        overBox.style.border = "";
+        overBox.style.background = "";
+        overBox.style.boxShadow = "";
       }
     } else {
       overBadge.textContent = "Inaktiv (0 stk)";
@@ -7500,9 +7498,9 @@ function calculateAndRender() {
       overBadge.style.color = "var(--text-dim)";
       overBadge.style.borderColor = "transparent";
       if (overBox) {
-        overBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
-        overBox.style.background = "#F8FAFC";
-        overBox.style.boxShadow = "none";
+        overBox.style.border = "";
+        overBox.style.background = "";
+        overBox.style.boxShadow = "";
       }
     }
   }

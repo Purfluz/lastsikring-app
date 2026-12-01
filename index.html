@@ -872,14 +872,30 @@ main {
   cursor: pointer;
 }
 
-/* Inaktiv / mørktonet tilstand for bokse og undermenuer */
+/* Inaktive sektioner skjules helt indtil de krydses af (sparer scroll på mobil) */
 .section-disabled {
-  opacity: 0.38 !important;
-  filter: grayscale(45%) contrast(85%) !important;
-  pointer-events: none !important;
-  transition: opacity 0.25s ease, filter 0.25s ease !important;
-  user-select: none !important;
-  cursor: not-allowed !important;
+  display: none !important;
+}
+
+.card.is-collapsed .card-header {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.method-box.is-collapsed {
+  padding-top: var(--space-3) !important;
+  padding-bottom: var(--space-3) !important;
+}
+
+.method-box.is-collapsed .method-header {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.method-box.is-collapsed .method-header button {
+  display: none !important;
 }
 
 .box-inactive {
@@ -2940,17 +2956,11 @@ footer {
               <select id="frictionSelect" class="form-select"></select>
             </div>
 
-            <div class="input-row">
-              <div class="form-group">
-                <label class="form-label">Friktionsfaktor µ</label>
-                <input type="number" id="muInput" class="form-input" value="0.45" step="0.05" min="0.05" max="1.0">
-              </div>
-              <div class="form-group" style="display:flex; flex-direction:column; justify-content:center;">
-                <label style="display:flex; align-items:center; gap:var(--space-2); cursor:pointer; font-size:0.875rem;">
-                  <input type="checkbox" id="cleanCheck" checked style="width:20px; height:20px; accent-color:var(--primary); cursor:pointer;">
-                  <span>Ren/tør kontaktflade (µ ≤ 0,2 ved is/olie)</span>
-                </label>
-              </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:var(--space-2); cursor:pointer; font-size:0.875rem;">
+                <input type="checkbox" id="cleanCheck" checked style="width:20px; height:20px; accent-color:var(--primary); cursor:pointer;">
+                <span>Ren/tør kontaktflade (µ ≤ 0,2 ved is/olie)</span>
+              </label>
             </div>
 
             <div class="form-group">
@@ -6487,8 +6497,7 @@ function initFrictionSelect() {
     if (selected) {
       currentConfig.mu = selected.mu_dry;
       currentConfig.isRubber = !!selected.isRubber;
-      const customInput = document.getElementById("muInput");
-      if (customInput) customInput.value = selected.mu_dry;
+      setChecked("rubberCheck", currentConfig.isRubber);
       calculateAndRender();
     }
   });
@@ -6624,9 +6633,11 @@ function setSectionState(containerId, isActive) {
   if (isActive) {
     el.classList.remove("section-disabled");
     el.classList.remove("box-inactive");
+    if (el.parentElement) el.parentElement.classList.remove("is-collapsed");
   } else {
     el.classList.add("section-disabled");
     el.classList.add("box-inactive");
+    if (el.parentElement) el.parentElement.classList.add("is-collapsed");
   }
 }
 
@@ -6749,7 +6760,6 @@ function initInputs() {
     { id: "dimL", key: "L", isNum: true },
     { id: "dimB", key: "B", isNum: true },
     { id: "dimH", key: "H", isNum: true },
-    { id: "muInput", key: "mu", isNum: true },
     { id: "payloadInput", key: "payloadKg", isNum: true },
     { id: "cleanCheck", key: "isClean", isCheck: true },
     { id: "rubberCheck", key: "isRubber", isCheck: true },

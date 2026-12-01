@@ -3074,6 +3074,17 @@ footer {
             </div>
 
             <div id="kaepstokkeSectionBox" class="method-box" style="margin-bottom: 0;">
+              <!-- 15 cm Hulrum Checkbox & Advarsel for Kæpstokke (øverst) -->
+              <div style="margin-bottom: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px dashed var(--border-color);">
+                <label class="checkbox-label" style="font-size: 0.88rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none;">
+                  <input type="checkbox" id="kaepstokkeGapCheck" checked style="margin-top: 2px;">
+                  <span>Hulrum mindre end 15 cm</span>
+                </label>
+                <div id="kaepstokkeGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
+                  ⚠️ Afstand overstiger 15 cm: Kæpstokkene må jf. DS/EN 12195-1 IKKE medregnes som blokering, medmindre der anvendes træudfyldning. Kæpstokkenes kapacitet er sat til 0 t.
+                </div>
+              </div>
+
               <!-- Profil & Styrkeklasse Dropdown -->
               <div class="form-group">
                 <label class="form-label" for="kaepstokkeProfile">Profil & Nominel Styrkeklasse (RBC)</label>
@@ -3189,17 +3200,6 @@ footer {
                       </div>
                     </div>
                   </details>
-                </div>
-              </div>
-
-              <!-- 15 cm Hulrum Checkbox & Advarsel for Kæpstokke -->
-              <div style="margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px dashed var(--border-color);">
-                <label class="checkbox-label" style="font-size: 0.84rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none;">
-                  <input type="checkbox" id="kaepstokkeGapCheck" checked style="margin-top: 2px;">
-                  <span>Hulrum mindre end 15 cm</span>
-                </label>
-                <div id="kaepstokkeGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
-                  ⚠️ Afstand overstiger 15 cm: Kæpstokkene må jf. DS/EN 12195-1 IKKE medregnes som blokering, medmindre der anvendes træudfyldning. Kæpstokkenes kapacitet er sat til 0 t.
                 </div>
               </div>
 

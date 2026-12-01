@@ -533,8 +533,7 @@ main {
    ========================================================================== */
 .card {
   background: var(--bg-card);
-  border: 1.5px solid var(--border-color);
-  border-top: 5px solid #007AFF; /* 5 mm markant sektions-bjælke i toppen */
+  border: 6px solid #007AFF; /* Markant fed blå ramme hele vejen rundt */
   border-radius: var(--radius-xl);
   padding: 1.6rem 1.7rem;
   margin-bottom: 24px;
@@ -825,7 +824,7 @@ main {
   background: var(--bg-card-subtle);
   padding: 1.25rem 1.35rem;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
+  border: 3px solid #007AFF;
   margin-bottom: var(--space-4);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
@@ -2279,8 +2278,7 @@ footer {
     padding: 1.25rem 1.15rem;
     border-radius: 20px;
     margin-bottom: 24px; /* Tydelig ~6 mm adskillelse mellem hver sektion */
-    border: 1.5px solid rgba(60, 60, 67, 0.16);
-    border-top: 5px solid #007AFF; /* 5 mm markant sektions-bjælke i toppen */
+    border: 6px solid #007AFF; /* Markant fed blå ramme hele vejen rundt */
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     background: #FFFFFF;
   }
@@ -2304,8 +2302,7 @@ footer {
     padding: 1.15rem 1rem;
     border-radius: 16px;
     margin-bottom: 22px;
-    border: 1.5px solid rgba(60, 60, 67, 0.16);
-    border-left: 5px solid #007AFF; /* 5 mm markant blå indikatorbjælke på venstre side */
+    border: 3px solid #007AFF; /* Blå ramme hele vejen rundt om metodekasserne */
     background: #f8fafc;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   }
@@ -2563,8 +2560,7 @@ footer {
   }
   .card {
   background: var(--bg-card);
-  border: 1.5px solid var(--border-color);
-  border-top: 5px solid #007AFF; /* 5 mm markant sektions-bjælke i toppen */
+  border: 6px solid #007AFF; /* Markant fed blå ramme hele vejen rundt */
   border-radius: var(--radius-xl);
   padding: 1.6rem 1.7rem;
   margin-bottom: 24px;
@@ -7440,8 +7436,7 @@ function calculateAndRender() {
       overBadge.style.color = "";
       overBadge.style.borderColor = "";
       if (overBox) {
-        overBox.style.borderLeft = "4px solid var(--primary)";
-        overBox.style.borderColor = "var(--border-color)";
+        overBox.style.border = "3px solid #007AFF";
         overBox.style.background = "var(--bg-card-subtle)";
       }
     } else {
@@ -7451,8 +7446,7 @@ function calculateAndRender() {
       overBadge.style.color = "var(--text-dim)";
       overBadge.style.borderColor = "transparent";
       if (overBox) {
-        overBox.style.borderLeft = "4px solid var(--border-color)";
-        overBox.style.borderColor = "var(--border-color)";
+        overBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
         overBox.style.background = "var(--bg-card-subtle)";
       }
     }
@@ -7468,8 +7462,7 @@ function calculateAndRender() {
       springBadge.style.color = "";
       springBadge.style.borderColor = "";
       if (springBox) {
-        springBox.style.borderLeft = "4px solid var(--primary)";
-        springBox.style.borderColor = "var(--border-color)";
+        springBox.style.border = "3px solid #007AFF";
         springBox.style.background = "var(--bg-card-subtle)";
       }
     } else {
@@ -7479,8 +7472,7 @@ function calculateAndRender() {
       springBadge.style.color = "var(--text-dim)";
       springBadge.style.borderColor = "transparent";
       if (springBox) {
-        springBox.style.borderLeft = "4px solid var(--border-color)";
-        springBox.style.borderColor = "var(--border-color)";
+        springBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
         springBox.style.background = "var(--bg-card-subtle)";
       }
     }
@@ -7496,8 +7488,7 @@ function calculateAndRender() {
       directBadge.style.color = "";
       directBadge.style.borderColor = "";
       if (directBox) {
-        directBox.style.borderLeft = "4px solid var(--primary)";
-        directBox.style.borderColor = "var(--border-color)";
+        directBox.style.border = "3px solid #007AFF";
         directBox.style.background = "var(--bg-card-subtle)";
       }
     } else {
@@ -7507,8 +7498,7 @@ function calculateAndRender() {
       directBadge.style.color = "var(--text-dim)";
       directBadge.style.borderColor = "transparent";
       if (directBox) {
-        directBox.style.borderLeft = "4px solid var(--border-color)";
-        directBox.style.borderColor = "var(--border-color)";
+        directBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
         directBox.style.background = "var(--bg-card-subtle)";
       }
     }
@@ -7569,8 +7559,7 @@ function calculateAndRender() {
       kaepBadge.style.borderColor = "";
       setChecked("kaepstokkeCheck", true);
       if (kaepBox) {
-        kaepBox.style.borderLeft = "4px solid var(--primary)";
-        kaepBox.style.borderColor = "var(--border-color)";
+        kaepBox.style.border = "3px solid #007AFF";
         kaepBox.style.background = "var(--bg-card-subtle)";
       }
       if (kaepBCDisp) kaepBCDisp.textContent = `${res.breakdown.kaepstokBC_daN.toLocaleString('da-DK')} daN`;
@@ -7585,8 +7574,7 @@ function calculateAndRender() {
       kaepBadge.style.borderColor = "transparent";
       setChecked("kaepstokkeCheck", false);
       if (kaepBox) {
-        kaepBox.style.borderLeft = "4px solid var(--border-color)";
-        kaepBox.style.borderColor = "var(--border-color)";
+        kaepBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
         kaepBox.style.background = "var(--bg-card-subtle)";
       }
       if (kaepBCDisp) kaepBCDisp.textContent = "0 daN";

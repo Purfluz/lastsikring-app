@@ -2996,7 +2996,7 @@ footer {
                   <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
                     <label class="checkbox-label" style="font-size: 0.84rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none;">
                       <input type="checkbox" id="frontWallGapCheck" checked style="margin-top: 2px;">
-                      <span>Godset står mod forsmæk (hulrum ≤ 15 cm)</span>
+                      <span>Hulrum mindre end 15 cm</span>
                     </label>
                     <div id="frontWallGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
                       ⚠️ Afstand overstiger 15 cm: Forsmækken må jf. DS/EN 12195-1 IKKE medregnes som blokering (lasten kan få fart på ved opbremsning). Forsmækkens kapacitet er sat til 0 t.
@@ -3189,7 +3189,7 @@ footer {
               <div style="margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px dashed var(--border-color);">
                 <label class="checkbox-label" style="font-size: 0.84rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none;">
                   <input type="checkbox" id="kaepstokkeGapCheck" checked style="margin-top: 2px;">
-                  <span>Godset står mod kæpstokkene (hulrum ≤ 15 cm)</span>
+                  <span>Hulrum mindre end 15 cm</span>
                 </label>
                 <div id="kaepstokkeGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
                   ⚠️ Afstand overstiger 15 cm: Kæpstokkene må jf. DS/EN 12195-1 IKKE medregnes som blokering, medmindre der anvendes træudfyldning. Kæpstokkenes kapacitet er sat til 0 t.
@@ -4202,40 +4202,7 @@ footer {
           <div class="guide-explanation">
             <strong>Hvor måles den?</strong> Mellem surringsremmen og den <em>vandrette ladbund</em>.<br>
             <strong>Hvorfor maks 45°?</strong> Hvis vinklen overstiger 45°, trækker remmen for meget lodret ned i bunden i stedet for at holde godset tilbage fremadrettet (EN 12195-1 Tillæg 2).<br>
-            💡 <em>Tommelfingerregel:</em> Sørg for, at afstanden bagud til surringsøjet (<strong>L</strong>) er <u>mindst lige så stor</u> som højden op til grimen (<strong>H</strong>). Så er vinklen automatisk under 45°!
-          </div>
-
-          <!-- HURTIG BEREGNER UNDER BILLEDE 1 (VINKEL ALFA) -->
-          <div class="tape-calc-box" style="margin-top:var(--space-3);">
-            <div class="tape-calc-title">
-              <span>📏</span> Beregn Vinkel α med målebånd
-            </div>
-            <div class="tape-calc-desc">
-              Mål de 2 afstande vist med stiplede linjer på tegningen ovenfor:
-            </div>
-            <div class="tape-calc-row" style="grid-template-columns: 1fr 1fr;">
-              <div class="form-group">
-                <label class="form-label" for="tapeAlphaH">H: Højde op til grimen (cm)</label>
-                <input type="number" id="tapeAlphaH" class="form-input" value="100" min="10" max="300" step="5">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="tapeAlphaL">L: Afstand bagud på ladet (cm)</label>
-                <input type="number" id="tapeAlphaL" class="form-input" value="125" min="10" max="500" step="5">
-              </div>
-            </div>
-            <div class="tape-calc-result">
-              <div>
-                <div class="tape-calc-result-text">
-                  Beregnet: <strong>Vinkel α = <span id="tapeResAlpha">39</span>°</strong>
-                </div>
-                <div id="tapeAlphaStatus" style="font-size:0.8rem; font-weight:700; color:#007AFF; margin-top:0.25rem;">
-                  ✓ Lovlig vinkel (maks 45° jf. EN 12195-1 Ligning 35)
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary" id="btnApplyTapeAlpha" style="font-size:0.85rem; padding:0.5rem 1rem; font-weight:700;">
-                ✓ Indsæt vinkel α (<span id="tapeBtnAlphaVal">39</span>°)
-              </button>
-            </div>
+            🧭 <em>Tip:</em> Brug knappen <strong>»🧭 Mål med vaterpas«</strong> for at måle vinkel α direkte med telefonen.
           </div>
         </div>
 
@@ -4249,51 +4216,80 @@ footer {
           </div>
 
           <div class="guide-svg-container">
-            <svg viewBox="0 0 650 250" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block;">
+            <svg viewBox="0 0 650 280" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block;">
               <defs>
                 <marker id="arr-cyan-2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 2 L 8 5 L 0 8 z" fill="#38bdf8"/>
                 </marker>
+                <marker id="arr-pink-b1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 2 L 8 5 L 0 8 z" fill="#fb7185"/>
+                </marker>
+                <marker id="arr-green-l1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 2 L 8 5 L 0 8 z" fill="#34d399"/>
+                </marker>
               </defs>
 
-              <rect x="0" y="0" width="650" height="250" fill="#0f172a"/>
-              <text x="24" y="24" fill="#f8fafc" font-weight="700" font-size="13" font-family="Inter, sans-serif">PLAN (Set ovenfra / Fugleperspektiv)</text>
-              <text x="626" y="24" fill="#38bdf8" font-weight="700" font-size="12" text-anchor="end" font-family="Inter, sans-serif">Kørselsretning: ➔ Fremad</text>
+              <rect x="0" y="0" width="650" height="280" fill="#0f172a"/>
+              <text x="24" y="22" fill="#f8fafc" font-weight="700" font-size="13" font-family="Inter, sans-serif">PLAN (Set ovenfra / Fugleperspektiv)</text>
+              <text x="626" y="22" fill="#38bdf8" font-weight="700" font-size="12" text-anchor="end" font-family="Inter, sans-serif">Kørselsretning: ➔ Fremad</text>
 
               <!-- Kantprofiler (Trailerens bredde 2,48 m) -->
-              <line x1="30" y1="40" x2="620" y2="40" stroke="#475569" stroke-width="3"/>
-              <line x1="30" y1="210" x2="620" y2="210" stroke="#475569" stroke-width="3"/>
-              <text x="35" y="32" fill="#64748b" font-size="10" font-family="Inter, sans-serif">Venstre kantprofil</text>
-              <text x="35" y="228" fill="#64748b" font-size="10" font-family="Inter, sans-serif">Højre kantprofil</text>
+              <line x1="30" y1="46" x2="620" y2="46" stroke="#475569" stroke-width="3"/>
+              <line x1="30" y1="214" x2="620" y2="214" stroke="#475569" stroke-width="3"/>
+              <text x="35" y="38" fill="#64748b" font-size="10" font-family="Inter, sans-serif">Venstre kantprofil</text>
+              <text x="615" y="229" fill="#64748b" font-size="10" text-anchor="end" font-family="Inter, sans-serif">Højre kantprofil</text>
 
               <!-- Centerlinje (kørselsretning / længdeakse) -->
-              <line x1="30" y1="125" x2="620" y2="125" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <text x="590" y="118" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="end" font-family="Inter, sans-serif">Længdeakse (0° reference)</text>
+              <line x1="30" y1="130" x2="620" y2="130" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="615" y="123" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="end" font-family="Inter, sans-serif">Længdeakse (0°)</text>
 
               <!-- Kasse (Gods) -->
-              <rect x="220" y="70" width="340" height="110" fill="#1e293b" stroke="#475569" stroke-width="2" rx="4"/>
-              <text x="390" y="130" fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">GODS (Kasse)</text>
+              <rect x="220" y="76" width="340" height="108" fill="#1e293b" stroke="#475569" stroke-width="2" rx="4"/>
+              <text x="390" y="135" fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">GODS (Kasse)</text>
 
               <!-- Grime monteret foran på kassen -->
-              <rect x="202" y="65" width="18" height="120" fill="#0284c7" stroke="#38bdf8" stroke-width="2" rx="2"/>
+              <rect x="202" y="70" width="18" height="120" fill="#0284c7" stroke="#38bdf8" stroke-width="2" rx="2"/>
 
-              <!-- Surringsøjer i kantprofilerne (bagud) -->
-              <circle cx="390" cy="40" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
-              <circle cx="390" cy="210" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
-
-              <!-- Rem 1 (venstre side) -->
-              <line x1="211" y1="75" x2="390" y2="40" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-              <!-- Rem 2 (højre side) -->
-              <line x1="211" y1="175" x2="390" y2="210" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <!-- Markeret måletrekant for B og L (nederste rem) -->
+              <polygon points="211,178 390,178 390,214" fill="rgba(52,211,153,0.10)"/>
+              <polyline points="381,178 381,187 390,187" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
 
               <!-- Stiplede længdelinjer fra grimens hjørner -->
-              <line x1="211" y1="75" x2="390" y2="75" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <line x1="211" y1="175" x2="390" y2="175" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="211" y1="82" x2="390" y2="82" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="211" y1="178" x2="390" y2="178" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <!-- B-linje ud til kantprofil -->
+              <line x1="390" y1="178" x2="390" y2="214" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+              <!-- Rem 1 (venstre side) -->
+              <line x1="211" y1="82" x2="390" y2="46" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <!-- Rem 2 (højre side) -->
+              <line x1="211" y1="178" x2="390" y2="214" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Surringsøjer i kantprofilerne (bagud) -->
+              <circle cx="390" cy="46" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+              <circle cx="390" cy="214" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+              <!-- Grime hjørnepunkter -->
+              <circle cx="211" cy="82" r="4" fill="#38bdf8"/>
+              <circle cx="211" cy="178" r="4" fill="#34d399"/>
 
               <!-- Vinkelbue Beta (β) for øverste rem -->
-              <path d="M 330 75 A 60 60 0 0 1 334 51" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-cyan-2)"/>
-              <rect x="270" y="48" width="62" height="22" fill="#0c4a6e" rx="4" stroke="#38bdf8" stroke-width="1"/>
-              <text x="301" y="63" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">Vinkel β</text>
+              <path d="M 311 82 A 100 100 0 0 0 309 62" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-cyan-2)"/>
+              <rect x="320" y="54" width="62" height="22" fill="#0c4a6e" rx="4" stroke="#38bdf8" stroke-width="1"/>
+              <text x="351" y="69" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">Vinkel β</text>
+
+              <!-- MÅL B: Afstand ud til kantprofil (Pink/Koral) -->
+              <line x1="395" y1="178" x2="420" y2="178" stroke="#fb7185" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="398" y1="214" x2="420" y2="214" stroke="#fb7185" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="414" y1="181" x2="414" y2="211" stroke="#fb7185" stroke-width="2.2" marker-start="url(#arr-pink-b1)" marker-end="url(#arr-pink-b1)"/>
+              <rect x="424" y="184" width="176" height="24" fill="#4c0519" rx="4" stroke="#fb7185" stroke-width="1.2"/>
+              <text x="512" y="200" fill="#fda4af" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">B: Afstand ud til kantprofil</text>
+
+              <!-- MÅL L: Længde bagud langs ladet (Grøn) -->
+              <line x1="211" y1="184" x2="211" y2="246" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <line x1="390" y1="222" x2="390" y2="246" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <line x1="215" y1="238" x2="386" y2="238" stroke="#34d399" stroke-width="2.5" marker-start="url(#arr-green-l1)" marker-end="url(#arr-green-l1)"/>
+              <rect x="196" y="248" width="210" height="24" fill="#064e3b" rx="4" stroke="#34d399" stroke-width="1.2"/>
+              <text x="301" y="264" fill="#6ee7b7" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">L: Længde bagud langs ladet</text>
             </svg>
           </div>
 
@@ -4314,15 +4310,15 @@ footer {
               <span>📏</span> Beregn Vinkel β med målebånd
             </div>
             <div class="tape-calc-desc">
-              Mål de 2 afstande fra grimens hjørne til surringsøjet i ladkanten:
+              Mål de 2 afstande markeret med <strong style="color:#e11d48;">B</strong> og <strong style="color:#059669;">L</strong> på tegningen ovenfor:
             </div>
             <div class="tape-calc-row" style="grid-template-columns: 1fr 1fr;">
               <div class="form-group">
-                <label class="form-label" for="tapeBetaB">B: Afstand ud til kantprofil (cm)</label>
+                <label class="form-label" for="tapeBetaB"><span style="color:#e11d48; font-weight:800;">● B:</span> Afstand ud til kantprofil (cm)</label>
                 <input type="number" id="tapeBetaB" class="form-input" value="60" min="0" max="200" step="5">
               </div>
               <div class="form-group">
-                <label class="form-label" for="tapeBetaL">L: Længde bagud langs ladet (cm)</label>
+                <label class="form-label" for="tapeBetaL"><span style="color:#059669; font-weight:800;">● L:</span> Længde bagud langs ladet (cm)</label>
                 <input type="number" id="tapeBetaL" class="form-input" value="125" min="10" max="500" step="5">
               </div>
             </div>
@@ -4435,48 +4431,12 @@ footer {
 
           <div class="guide-explanation">
             <strong>Hvorfor er 30° opad det optimale kompromis?</strong> 
-            Måles mellem kæden og ladbunden set fra siden. Ved <strong>α = 30°</strong> opnås den perfekte balance: <strong>87%</strong> af surringens LC overføres direkte til vandret modhold mod glidning (\(\cos 30^\circ = 0,866\)), samtidig med at <strong>50%</strong> presser godset nedad i ladet (\(\sin 30^\circ = 0,500\)), hvilket skaber massiv ekstra friktion mod ladbunden uden at overbelaste ladets surringsøjer (jf. retningslinjernes kap. 5.5.1 og Tillæg 2).
+            Måles mellem kæden og ladbunden set fra siden. Ved <strong>α = 30°</strong> opnås den perfekte balance: <strong>87%</strong> af surringens LC overføres direkte til vandret modhold mod glidning (cos 30° = 0,866), samtidig med at <strong>50%</strong> presser godset nedad i ladet (sin 30° = 0,500), hvilket skaber massiv ekstra friktion mod ladbunden uden at overbelaste ladets surringsøjer (jf. retningslinjernes kap. 5.5.1 og Tillæg 2).<br>
+            🧭 <em>Tip:</em> Brug knappen <strong>»🧭 Mål med vaterpas«</strong> for at måle vinkel α direkte med telefonen.
             <div class="guide-badge-box">
               <span class="badge" class="badge badge-success" style="font-size:0.72rem;">α = 20° – 35°: Optimal fastholdelse (sweet spot = 30°)</span>
               <span class="badge" class="badge badge-warning" style="font-size:0.72rem;">α = 36° – 55°: Acceptabelt, men mindre vandret træk</span>
               <span class="badge" style="background:rgba(239,68,68,0.15); color:#f87171; font-size:0.72rem;">α > 65°: Uegnet til direkte surring mod glidning</span>
-            </div>
-          </div>
-
-          <!-- HURTIG BEREGNER UNDER BILLEDE 1 (VINKEL ALFA) -->
-          <div class="tape-calc-box" style="margin-top:var(--space-3);">
-            <div class="tape-calc-title">
-              <span>📏</span> Beregn Vinkel α for kæden
-            </div>
-            <div class="tape-calc-desc">
-              Mål højden op til fastgørelsesøjet samt afstandene på ladbunden (cm):
-            </div>
-            <div class="tape-calc-row">
-              <div class="form-group">
-                <label class="form-label" for="tapeDirectAlphaH">H: Højde til øje (cm)</label>
-                <input type="number" id="tapeDirectAlphaH" class="form-input" value="90" min="10" max="300" step="5">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="tapeDirectAlphaL">L: Længde på ladet (cm)</label>
-                <input type="number" id="tapeDirectAlphaL" class="form-input" value="155" min="10" max="500" step="5">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="tapeDirectAlphaB">B: Tværmål til kant (cm)</label>
-                <input type="number" id="tapeDirectAlphaB" class="form-input" value="90" min="10" max="300" step="5">
-              </div>
-            </div>
-            <div class="tape-calc-result">
-              <div>
-                <div class="tape-calc-result-text">
-                  Beregnet: <strong>Vinkel α = <span id="tapeDirectResAlpha">27</span>°</strong>
-                </div>
-                <div id="tapeDirectAlphaStatus" style="font-size:0.78rem; font-weight:700; color:#007AFF; margin-top:2px;">
-                  ✓ Optimal fastholdelse (sweet spot = 20°–35°)
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary" id="btnApplyDirectAlpha" style="font-size:0.82rem; padding:0.45rem 0.85rem; font-weight:700;">
-                ✓ Indsæt vinkel α (<span id="tapeDirectBtnAlphaVal">27</span>°)
-              </button>
             </div>
           </div>
         </div>
@@ -4491,62 +4451,88 @@ footer {
           </div>
 
           <div class="guide-svg-container">
-            <svg viewBox="0 0 650 200" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 650 265" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block;">
               <defs>
                 <marker id="arr-green-2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
                 </marker>
+                <marker id="arr-pink-b2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 2 L 8 5 L 0 8 z" fill="#fb7185"/>
+                </marker>
+                <marker id="arr-green-l2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 2 L 8 5 L 0 8 z" fill="#34d399"/>
+                </marker>
               </defs>
 
-              <rect x="0" y="0" width="650" height="200" fill="#0f172a"/>
+              <rect x="0" y="0" width="650" height="265" fill="#0f172a"/>
+              <text x="24" y="20" fill="#f8fafc" font-weight="700" font-size="12" font-family="Inter, sans-serif">PLAN (Set ovenfra / Fugleperspektiv)</text>
+              <text x="626" y="20" fill="#38bdf8" font-weight="700" font-size="11" text-anchor="end" font-family="Inter, sans-serif">Kørselsretning: ➔ Fremad</text>
 
               <!-- Trailer lad set fra oven -->
-              <rect x="30" y="20" width="590" height="160" fill="#0b1120" stroke="#334155" stroke-width="1.5" rx="4"/>
+              <rect x="24" y="30" width="602" height="172" fill="#0b1120" stroke="#334155" stroke-width="1.5" rx="4"/>
 
               <!-- Midterlinje / Længdeakse -->
-              <line x1="30" y1="100" x2="620" y2="100" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <text x="610" y="94" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="end" font-family="Inter, sans-serif">Længdeakse (0° reference)</text>
+              <line x1="24" y1="116" x2="626" y2="116" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="616" y="109" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="end" font-family="Inter, sans-serif">Længdeakse (0°)</text>
 
               <!-- Tung maskine i midten -->
-              <rect x="230" y="50" width="220" height="100" fill="#1e293b" stroke="#475569" stroke-width="2" rx="4"/>
-              <text x="340" y="105" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">GODS (4-PUNKTS KRYDS)</text>
+              <rect x="245" y="66" width="200" height="100" fill="#1e293b" stroke="#475569" stroke-width="2" rx="4"/>
+              <text x="345" y="120" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">GODS (4-PUNKTS KRYDS)</text>
 
-              <!-- 4 hjørne surringsøjer på godset -->
-              <circle cx="245" cy="62" r="5" fill="#34d399"/>
-              <circle cx="245" cy="138" r="5" fill="#34d399"/>
-              <circle cx="435" cy="62" r="5" fill="#34d399"/>
-              <circle cx="435" cy="138" r="5" fill="#34d399"/>
+              <!-- Markeret måletrekant for B og L (nederst venstre kæde) -->
+              <polygon points="260,154 135,154 135,196" fill="rgba(52,211,153,0.11)"/>
+              <polyline points="144,154 144,163 135,163" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
 
-              <!-- 4 surringsøjer i ladkanten -->
-              <circle cx="110" cy="28" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-              <circle cx="110" cy="172" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-              <circle cx="560" cy="28" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-              <circle cx="560" cy="172" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+              <!-- Stiplede målekateter (nederst venstre) -->
+              <line x1="260" y1="154" x2="135" y2="154" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <line x1="135" y1="154" x2="135" y2="196" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+              <!-- Længdelinje fra øverste venstre hjørne (for Vinkel β) -->
+              <line x1="260" y1="78" x2="135" y2="78" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
 
               <!-- 4 krydskæder -->
-              <line x1="110" y1="28" x2="245" y2="62" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <line x1="110" y1="172" x2="245" y2="138" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <line x1="560" y1="28" x2="435" y2="62" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <line x1="560" y1="172" x2="435" y2="138" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="135" y1="36" x2="260" y2="78" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="135" y1="196" x2="260" y2="154" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="555" y1="36" x2="430" y2="78" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="555" y1="196" x2="430" y2="154" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
 
-              <!-- Længdelinje fra forreste hjørne -->
-              <line x1="245" y1="62" x2="110" y2="62" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- 4 hjørne surringsøjer på godset -->
+              <circle cx="260" cy="78" r="5" fill="#34d399"/>
+              <circle cx="260" cy="154" r="5" fill="#34d399"/>
+              <circle cx="430" cy="78" r="5" fill="#34d399"/>
+              <circle cx="430" cy="154" r="5" fill="#34d399"/>
 
-              <!-- Vinkelbue Beta (β) -->
-              <path d="M 175 62 A 70 70 0 0 1 180 44" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-green-2)"/>
-              <rect x="188" y="36" width="60" height="18" fill="#0c4a6e" rx="3" stroke="#38bdf8" stroke-width="1"/>
-              <text x="218" y="49" fill="#38bdf8" font-size="10" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">Vinkel β (30°)</text>
+              <!-- 4 surringsøjer i ladkanten -->
+              <circle cx="135" cy="36" r="5.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+              <circle cx="135" cy="196" r="5.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+              <circle cx="555" cy="36" r="5.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+              <circle cx="555" cy="196" r="5.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
 
-              <!-- B målestreg ud til kant -->
-              <line x1="110" y1="28" x2="110" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
-              <text x="104" y="48" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="end" font-family="Inter, sans-serif">B = 90 cm</text>
+              <!-- Vinkelbue Beta (β) på øverste venstre kæde -->
+              <path d="M 178 78 A 82 82 0 0 1 182 52" fill="none" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#arr-green-2)"/>
+              <rect x="188" y="36" width="66" height="20" fill="#0c4a6e" rx="4" stroke="#38bdf8" stroke-width="1"/>
+              <text x="221" y="50" fill="#38bdf8" font-size="10.5" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">Vinkel β</text>
+
+              <!-- MÅL B: Tværmål ud til kantprofil (Pink/Koral) -->
+              <line x1="130" y1="154" x2="112" y2="154" stroke="#fb7185" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="128" y1="196" x2="112" y2="196" stroke="#fb7185" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="118" y1="157" x2="118" y2="193" stroke="#fb7185" stroke-width="2.2" marker-start="url(#arr-pink-b2)" marker-end="url(#arr-pink-b2)"/>
+              <rect x="30" y="162" width="80" height="26" fill="#4c0519" rx="4" stroke="#fb7185" stroke-width="1.2"/>
+              <text x="70" y="179" fill="#fda4af" font-size="10.5" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">B: Tværmål</text>
+
+              <!-- MÅL L: Længde langs ladet (Grøn) -->
+              <line x1="135" y1="203" x2="135" y2="230" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <line x1="260" y1="160" x2="260" y2="230" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <line x1="139" y1="221" x2="256" y2="221" stroke="#34d399" stroke-width="2.5" marker-start="url(#arr-green-l2)" marker-end="url(#arr-green-l2)"/>
+              <rect x="113" y="232" width="170" height="24" fill="#064e3b" rx="4" stroke="#34d399" stroke-width="1.2"/>
+              <text x="198" y="248" fill="#6ee7b7" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">L: Længde langs ladet</text>
             </svg>
           </div>
 
           <div class="guide-explanation">
             <strong>Hvorfor er 30° til siden optimalt?</strong>
-            Måles mellem kæden og lastbilens længdeakse (0° = ligeud). Katastrofeopbremsning fremad (\(0,8\text{ g}\)) kræver <strong>60% mere holdekraft</strong> end sideværts sving (\(0,5\text{ g}\)). 
-            Ved <strong>β = 30°</strong> virker hele <strong>75%</strong> af surringens kapacitet direkte mod bremsning (\(\cos 30^\circ \cdot \cos 30^\circ = 0,750\)) – mod kun 61% ved 45°. Det giver <strong>+22% mere bremsekraft fremad</strong>, mens der stadig er rigelig fastholdelse mod svingkræfter til siden (jf. EU-vejledningens miniguide i Tillæg 2 & kap. 5.5.1).
+            Måles mellem kæden og lastbilens længdeakse (0° = ligeud). Katastrofeopbremsning fremad (0,8 g) kræver <strong>60% mere holdekraft</strong> end sideværts sving (0,5 g). 
+            Ved <strong>β = 30°</strong> virker hele <strong>75%</strong> af surringens kapacitet direkte mod bremsning (cos 30° × cos 30° = 0,750) – mod kun 61% ved 45°. Det giver <strong>+22% mere bremsekraft fremad</strong>, mens der stadig er rigelig fastholdelse mod svingkræfter til siden (jf. EU-vejledningens miniguide i Tillæg 2 & kap. 5.5.1).
             <div class="guide-badge-box">
               <span class="badge" class="badge badge-success" style="font-size:0.72rem;">β = 25° – 35°: Højeste bremseevne mod 0,8g (optimalt = 30°)</span>
               <span class="badge" style="background:rgba(59,130,246,0.15); color:#60a5fa; font-size:0.72rem;">β = 36° – 50°: Afbalanceret 50/50 fordeling</span>
@@ -4560,15 +4546,15 @@ footer {
               <span>📏</span> Beregn Vinkel β for kæden
             </div>
             <div class="tape-calc-desc">
-              Mål de 2 vandrette afstande vist på tegningen ovenfor (plan):
+              Mål de 2 vandrette afstande markeret med <strong style="color:#e11d48;">B</strong> og <strong style="color:#059669;">L</strong> på tegningen ovenfor:
             </div>
             <div class="tape-calc-row" style="grid-template-columns: 1fr 1fr;">
               <div class="form-group">
-                <label class="form-label" for="tapeDirectBetaB">B: Tværmål til kant (cm)</label>
+                <label class="form-label" for="tapeDirectBetaB"><span style="color:#e11d48; font-weight:800;">● B:</span> Tværmål til kant (cm)</label>
                 <input type="number" id="tapeDirectBetaB" class="form-input" value="90" min="10" max="300" step="5">
               </div>
               <div class="form-group">
-                <label class="form-label" for="tapeDirectBetaL">L: Længde på ladet (cm)</label>
+                <label class="form-label" for="tapeDirectBetaL"><span style="color:#059669; font-weight:800;">● L:</span> Længde langs ladet (cm)</label>
                 <input type="number" id="tapeDirectBetaL" class="form-input" value="155" min="10" max="500" step="5">
               </div>
             </div>
@@ -8298,57 +8284,7 @@ function initGrimeModal() {
     }
   });
 
-  // Beregner til Vinkel Alfa under Billede 1
-  const tapeAlphaH = document.getElementById("tapeAlphaH");
-  const tapeAlphaL = document.getElementById("tapeAlphaL");
-  const resAlpha = document.getElementById("tapeResAlpha");
-  const btnAlphaVal = document.getElementById("tapeBtnAlphaVal");
-  const statusAlpha = document.getElementById("tapeAlphaStatus");
-  const btnApplyAlpha = document.getElementById("btnApplyTapeAlpha");
-
-  function updateTapeAlpha() {
-    const H = Math.max(1, parseFloat(tapeAlphaH?.value) || 100);
-    const L = Math.max(1, parseFloat(tapeAlphaL?.value) || 125);
-    const alphaRad = Math.atan2(H, L);
-    const alphaDeg = Math.round((alphaRad * 180) / Math.PI);
-
-    if (resAlpha) resAlpha.textContent = alphaDeg;
-    if (btnAlphaVal) btnAlphaVal.textContent = alphaDeg;
-
-    if (statusAlpha) {
-      if (alphaDeg > 45) {
-        statusAlpha.style.color = "var(--danger)";
-        statusAlpha.textContent = `✗ Vinkel α (${alphaDeg}°) er for stejl! Max 45° tilladt. Flyt surringspunktet længere bagud på ladet (øget L).`;
-      } else {
-        statusAlpha.style.color = "var(--success)";
-        statusAlpha.textContent = `✓ Lovlig vinkel (maks 45° jf. EN 12195-1 Ligning 35)`;
-      }
-    }
-  }
-
-  [tapeAlphaH, tapeAlphaL].forEach(input => {
-    if (input) input.addEventListener("input", updateTapeAlpha);
-  });
-
-  if (btnApplyAlpha) {
-    btnApplyAlpha.addEventListener("click", () => {
-      const H = Math.max(1, parseFloat(tapeAlphaH?.value) || 100);
-      const L = Math.max(1, parseFloat(tapeAlphaL?.value) || 125);
-      const alphaDeg = Math.min(45, Math.round((Math.atan2(H, L) * 180) / Math.PI));
-
-      currentConfig.springAlpha = alphaDeg;
-      if (!currentConfig.springActive || currentConfig.springCount === 0) {
-        currentConfig.springActive = true;
-        currentConfig.springCount = 1;
-      }
-
-      syncInputsWithConfig();
-      calculateAndRender();
-      closeModal();
-    });
-  }
-
-  // Beregner til Vinkel Beta under Billede 2
+  // Beregner til Vinkel Beta under Billede 2 (Grimesurring)
   const tapeBetaB = document.getElementById("tapeBetaB");
   const tapeBetaL = document.getElementById("tapeBetaL");
   const resBeta = document.getElementById("tapeResBeta");
@@ -8399,7 +8335,6 @@ function initGrimeModal() {
     });
   }
 
-  updateTapeAlpha();
   updateTapeBeta();
 }
 
@@ -8479,64 +8414,6 @@ function initDirectModal() {
     }
   });
 
-  // Beregner til Vinkel Alfa under Billede 1 (Direkte surring)
-  const tapeDirectAlphaH = document.getElementById("tapeDirectAlphaH");
-  const tapeDirectAlphaL = document.getElementById("tapeDirectAlphaL");
-  const tapeDirectAlphaB = document.getElementById("tapeDirectAlphaB");
-  const resDirectAlpha = document.getElementById("tapeDirectResAlpha");
-  const btnDirectAlphaVal = document.getElementById("tapeDirectBtnAlphaVal");
-  const statusDirectAlpha = document.getElementById("tapeDirectAlphaStatus");
-  const btnApplyDirectAlpha = document.getElementById("btnApplyDirectAlpha");
-
-  function updateDirectTapeAlpha() {
-    const H = Math.max(1, parseFloat(tapeDirectAlphaH?.value) || 90);
-    const L = Math.max(1, parseFloat(tapeDirectAlphaL?.value) || 155);
-    const B = Math.max(1, parseFloat(tapeDirectAlphaB?.value) || 90);
-    const distFloor = Math.sqrt(L * L + B * B);
-    const alphaRad = Math.atan2(H, distFloor);
-    const alphaDeg = Math.round((alphaRad * 180) / Math.PI);
-
-    if (resDirectAlpha) resDirectAlpha.textContent = alphaDeg;
-    if (btnDirectAlphaVal) btnDirectAlphaVal.textContent = alphaDeg;
-
-    if (statusDirectAlpha) {
-      if (alphaDeg > 65) {
-        statusDirectAlpha.style.color = "var(--danger)";
-        statusDirectAlpha.textContent = `✗ Vinkel α (${alphaDeg}°) er for stejl! Kæden trækker næsten rent nedad og mangler vandret fastholdelse mod glidning.`;
-      } else if (alphaDeg < 10) {
-        statusDirectAlpha.style.color = "var(--danger)";
-        statusDirectAlpha.textContent = `✗ Vinkel α (${alphaDeg}°) er for flad! Øg højden på godset.`;
-      } else {
-        statusDirectAlpha.style.color = "var(--success)";
-        statusDirectAlpha.textContent = `✓ Lovlig og effektiv vinkel (optimalt sweet spot = 20°–35°)`;
-      }
-    }
-  }
-
-  [tapeDirectAlphaH, tapeDirectAlphaL, tapeDirectAlphaB].forEach(input => {
-    if (input) input.addEventListener("input", updateDirectTapeAlpha);
-  });
-
-  if (btnApplyDirectAlpha) {
-    btnApplyDirectAlpha.addEventListener("click", () => {
-      const H = Math.max(1, parseFloat(tapeDirectAlphaH?.value) || 90);
-      const L = Math.max(1, parseFloat(tapeDirectAlphaL?.value) || 155);
-      const B = Math.max(1, parseFloat(tapeDirectAlphaB?.value) || 90);
-      const distFloor = Math.sqrt(L * L + B * B);
-      const alphaDeg = Math.round((Math.atan2(H, distFloor) * 180) / Math.PI);
-
-      currentConfig.directAlpha = Math.min(65, Math.max(10, alphaDeg));
-      if (!currentConfig.directActive || currentConfig.directCount === 0) {
-        currentConfig.directActive = true;
-        currentConfig.directCount = 4;
-      }
-
-      syncInputsWithConfig();
-      calculateAndRender();
-      closeModal();
-    });
-  }
-
   // Beregner til Vinkel Beta under Billede 2 (Direkte surring)
   const tapeDirectBetaB = document.getElementById("tapeDirectBetaB");
   const tapeDirectBetaL = document.getElementById("tapeDirectBetaL");
@@ -8587,7 +8464,6 @@ function initDirectModal() {
     });
   }
 
-  updateDirectTapeAlpha();
   updateDirectTapeBeta();
 }
 

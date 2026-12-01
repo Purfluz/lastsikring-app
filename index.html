@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#F5F5F7">
+  <meta name="theme-color" content="#F2F4F7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="JDW Lastsikring Pro">
@@ -31,19 +31,19 @@
    Rolig, lys grå baggrund (#F5F5F7), hvide afrundede kort og smaragdgrøn hovedfarve
    ========================================================================== */
 :root {
-  --bg-app: #F5F5F7;
+  --bg-app: #F2F4F7;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-subtle: #F2F2F7;
-  --bg-card-hover: #E5E5EA;
-  --bg-input: #FFFFFF;
+  --bg-card-subtle: #F8FAFC;
+  --bg-card-hover: #F1F5F9;
+  --bg-input: #F8FAFC;
   --bg-input-focus: #FFFFFF;
 
   /* Kanter og linjer */
-  --border-color: rgba(60, 60, 67, 0.12);
-  --border-hover: rgba(60, 60, 67, 0.22);
+  --border-color: rgba(15, 23, 42, 0.08);
+  --border-hover: rgba(15, 23, 42, 0.16);
   --border-focus: #007AFF;
-  --border-subtle: rgba(60, 60, 67, 0.06);
+  --border-subtle: rgba(15, 23, 42, 0.05);
 
   /* Tekstfarver (Apple iOS labels) */
   --text-main: #1C1C1E;
@@ -533,11 +533,11 @@ main {
    ========================================================================== */
 .card {
   background: var(--bg-card);
-  border: 6px solid #007AFF; /* Markant fed blå ramme hele vejen rundt */
-  border-radius: var(--radius-xl);
-  padding: 1.6rem 1.7rem;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 1.35rem 1.45rem;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
   max-width: 100%;
   box-sizing: border-box;
@@ -821,12 +821,12 @@ main {
 #overTopSectionBox,
 #springSectionBox,
 #directSectionBox {
-  background: var(--bg-card-subtle);
-  padding: 1.25rem 1.35rem;
-  border-radius: var(--radius-lg);
-  border: 3px solid #007AFF;
-  margin-bottom: var(--space-4);
-  box-shadow: var(--shadow-sm);
+  background: #F8FAFC;
+  padding: 1.05rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 12px;
+  box-shadow: none;
   transition: all var(--transition-fast);
 }
 
@@ -864,11 +864,64 @@ main {
   user-select: none;
 }
 
+/* Moderne runde blå nummer-badges (Apple iOS Pro) */
+.step-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #007AFF;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-right: 6px;
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.25);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+}
+
+/* Moderne Apple iOS glide-knap (switch) på sektioner og surringsmetoder */
 .method-toggle input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+  border: none;
+  outline: none;
+  margin: 0;
+}
+
+.method-toggle input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
   width: 20px;
   height: 20px;
-  accent-color: var(--primary);
-  cursor: pointer;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.method-toggle input[type="checkbox"]:checked {
+  background: #34C759;
+}
+
+.method-toggle input[type="checkbox"]:checked::after {
+  transform: translateX(20px);
 }
 
 /* Inaktive sektioner skjules helt indtil de krydses af (sparer scroll på mobil) */
@@ -2275,11 +2328,11 @@ footer {
   }
 
   .card {
-    padding: 1.25rem 1.15rem;
-    border-radius: 20px;
-    margin-bottom: 24px; /* Tydelig ~6 mm adskillelse mellem hver sektion */
-    border: 6px solid #007AFF; /* Markant fed blå ramme hele vejen rundt */
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    padding: 1.1rem 1.05rem;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
     background: #FFFFFF;
   }
 
@@ -2299,12 +2352,12 @@ footer {
   #overTopSectionBox,
   #springSectionBox,
   #directSectionBox {
-    padding: 1.15rem 1rem;
-    border-radius: 16px;
-    margin-bottom: 22px;
-    border: 3px solid #007AFF; /* Blå ramme hele vejen rundt om metodekasserne */
-    background: #f8fafc;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    padding: 0.95rem 0.9rem;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #F8FAFC;
+    box-shadow: none;
   }
 
   .method-box .input-row {
@@ -2560,11 +2613,11 @@ footer {
   }
   .card {
   background: var(--bg-card);
-  border: 6px solid #007AFF; /* Markant fed blå ramme hele vejen rundt */
-  border-radius: var(--radius-xl);
-  padding: 1.6rem 1.7rem;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 1.35rem 1.45rem;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -2907,7 +2960,7 @@ footer {
           <div class="card">
             <div class="card-header">
               <div class="card-title">
-                1. Lastens Dimensioner & Vægt
+                <span class="step-num-badge">1</span><span>Lastens Dimensioner &amp; Vægt</span>
               </div>
             </div>
 
@@ -2943,7 +2996,7 @@ footer {
           <div class="card">
             <div class="card-header">
               <div class="card-title">
-                2. Friktion (Tillæg 3 / Bilag B)
+                <span class="step-num-badge">2</span><span>Friktion (Tillæg 3 / Bilag B)</span>
               </div>
             </div>
 
@@ -2972,7 +3025,7 @@ footer {
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
                 <input type="checkbox" id="blockMasterCheck">
-                <span>3. EN 12642 L & XL Trailer</span>
+                <span class="step-num-badge">3</span><span>EN 12642 L &amp; XL Trailer</span>
               </label>
               <span id="blockMasterBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 daN)</span>
             </div>
@@ -3074,7 +3127,7 @@ footer {
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
                 <input type="checkbox" id="kaepstokkeCheck">
-                <span>4. Kæpstokke (Blokering & Bøjningsberegner jf. Ark 2)</span>
+                <span class="step-num-badge">4</span><span>Kæpstokke (Blokering &amp; Bøjningsberegner)</span>
               </label>
               <span id="kaepstokkeBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
             </div>
@@ -3219,7 +3272,7 @@ footer {
           <div class="card">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <div class="card-title">
-                5. Surringsmetoder & Udstyr
+                <span class="step-num-badge">5</span><span>Surringsmetoder &amp; Udstyr</span>
               </div>
               <div style="display:flex; align-items:center; gap:var(--space-2);">
                 <a href="#resultSectionBox" class="btn btn-secondary" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600; color:var(--text-muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;" title="Hop direkte ned til det samlede resultat">
@@ -3436,8 +3489,8 @@ footer {
         <!-- 6. SAMLET RESULTAT, GODKENDELSE & VURDERING -->
         <div id="resultSectionBox" class="result-section">
           <div class="card-header" style="padding:0 0 var(--space-2) 0; margin-bottom:var(--space-2); border-bottom:none;">
-            <div class="card-title" style="font-size:1.15rem;">
-              6. Samlet Resultat &amp; Vurdering
+            <div class="card-title" style="font-size:1.1rem;">
+              <span class="step-num-badge">6</span><span>Samlet Resultat &amp; Vurdering</span>
             </div>
           </div>
 
@@ -7436,18 +7489,20 @@ function calculateAndRender() {
       overBadge.style.color = "";
       overBadge.style.borderColor = "";
       if (overBox) {
-        overBox.style.border = "3px solid #007AFF";
-        overBox.style.background = "var(--bg-card-subtle)";
+        overBox.style.border = "1px solid rgba(0, 122, 255, 0.25)";
+        overBox.style.background = "#FFFFFF";
+        overBox.style.boxShadow = "0 2px 8px rgba(0, 122, 255, 0.05)";
       }
     } else {
       overBadge.textContent = "Inaktiv (0 stk)";
       overBadge.className = "badge";
-      overBadge.style.background = "rgba(100, 116, 139, 0.2)";
+      overBadge.style.background = "rgba(100, 116, 139, 0.14)";
       overBadge.style.color = "var(--text-dim)";
       overBadge.style.borderColor = "transparent";
       if (overBox) {
-        overBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
-        overBox.style.background = "var(--bg-card-subtle)";
+        overBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
+        overBox.style.background = "#F8FAFC";
+        overBox.style.boxShadow = "none";
       }
     }
   }
@@ -7462,18 +7517,20 @@ function calculateAndRender() {
       springBadge.style.color = "";
       springBadge.style.borderColor = "";
       if (springBox) {
-        springBox.style.border = "3px solid #007AFF";
-        springBox.style.background = "var(--bg-card-subtle)";
+        springBox.style.border = "1px solid rgba(0, 122, 255, 0.25)";
+        springBox.style.background = "#FFFFFF";
+        springBox.style.boxShadow = "0 2px 8px rgba(0, 122, 255, 0.05)";
       }
     } else {
       springBadge.textContent = "Inaktiv (0 stk)";
       springBadge.className = "badge";
-      springBadge.style.background = "rgba(100, 116, 139, 0.2)";
+      springBadge.style.background = "rgba(100, 116, 139, 0.14)";
       springBadge.style.color = "var(--text-dim)";
       springBadge.style.borderColor = "transparent";
       if (springBox) {
-        springBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
-        springBox.style.background = "var(--bg-card-subtle)";
+        springBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
+        springBox.style.background = "#F8FAFC";
+        springBox.style.boxShadow = "none";
       }
     }
   }
@@ -7488,18 +7545,20 @@ function calculateAndRender() {
       directBadge.style.color = "";
       directBadge.style.borderColor = "";
       if (directBox) {
-        directBox.style.border = "3px solid #007AFF";
-        directBox.style.background = "var(--bg-card-subtle)";
+        directBox.style.border = "1px solid rgba(0, 122, 255, 0.25)";
+        directBox.style.background = "#FFFFFF";
+        directBox.style.boxShadow = "0 2px 8px rgba(0, 122, 255, 0.05)";
       }
     } else {
       directBadge.textContent = "Inaktiv (0 stk)";
       directBadge.className = "badge";
-      directBadge.style.background = "rgba(100, 116, 139, 0.2)";
+      directBadge.style.background = "rgba(100, 116, 139, 0.14)";
       directBadge.style.color = "var(--text-dim)";
       directBadge.style.borderColor = "transparent";
       if (directBox) {
-        directBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
-        directBox.style.background = "var(--bg-card-subtle)";
+        directBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
+        directBox.style.background = "#F8FAFC";
+        directBox.style.boxShadow = "none";
       }
     }
   }
@@ -7559,8 +7618,8 @@ function calculateAndRender() {
       kaepBadge.style.borderColor = "";
       setChecked("kaepstokkeCheck", true);
       if (kaepBox) {
-        kaepBox.style.border = "3px solid #007AFF";
-        kaepBox.style.background = "var(--bg-card-subtle)";
+        kaepBox.style.border = "1px solid rgba(0, 122, 255, 0.22)";
+        kaepBox.style.background = "#F8FAFC";
       }
       if (kaepBCDisp) kaepBCDisp.textContent = `${res.breakdown.kaepstokBC_daN.toLocaleString('da-DK')} daN`;
       if (kaepArmDisp) kaepArmDisp.textContent = `${res.breakdown.kaepstokArm.toFixed(2)}`;
@@ -7574,8 +7633,8 @@ function calculateAndRender() {
       kaepBadge.style.borderColor = "transparent";
       setChecked("kaepstokkeCheck", false);
       if (kaepBox) {
-        kaepBox.style.border = "2.5px solid rgba(0, 122, 255, 0.45)";
-        kaepBox.style.background = "var(--bg-card-subtle)";
+        kaepBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
+        kaepBox.style.background = "#F8FAFC";
       }
       if (kaepBCDisp) kaepBCDisp.textContent = "0 daN";
       if (kaepArmDisp) kaepArmDisp.textContent = `${((currentConfig.H || 1.0) / 2.0).toFixed(2)}`;

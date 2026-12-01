@@ -592,8 +592,8 @@ main {
 }
 
 .card-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -742,15 +742,15 @@ main {
 }
 
 .stepper-btn {
-  flex: 0 0 44px !important;
-  width: 44px !important;
-  min-width: 44px !important;
-  max-width: 44px !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  min-width: 54px !important;
+  max-width: 54px !important;
   height: 100% !important;
   background: var(--bg-card-subtle) !important;
   border: none !important;
   color: var(--text-main) !important;
-  font-size: 1.45rem !important;
+  font-size: 1.65rem !important;
   font-weight: 700 !important;
   cursor: pointer !important;
   display: flex !important;
@@ -876,12 +876,16 @@ main {
 .method-toggle {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-weight: 700;
-  font-size: 0.94rem;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.08rem;
   color: var(--text-main);
   cursor: pointer;
   user-select: none;
+}
+
+.card-header .method-toggle {
+  font-size: 1.18rem !important;
 }
 
 /* Moderne runde blå nummer-badges (Apple iOS Pro) */
@@ -889,12 +893,12 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #007AFF;
   color: #FFFFFF;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 800;
   flex-shrink: 0;
   margin-right: 6px;
@@ -906,12 +910,12 @@ main {
   align-items: center;
 }
 
-/* Moderne Apple iOS glide-knap (switch) på sektioner og surringsmetoder */
+/* Store, trykvenlige Apple iOS glide-knapper (switches) på sektioner og surringsmetoder */
 .method-toggle input[type="checkbox"] {
   -webkit-appearance: none;
   appearance: none;
-  width: 44px;
-  height: 24px;
+  width: 54px;
+  height: 30px;
   border-radius: 999px;
   background: #CBD5E1;
   position: relative;
@@ -926,13 +930,13 @@ main {
 .method-toggle input[type="checkbox"]::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 20px;
-  height: 20px;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #FFFFFF;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
   transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -941,7 +945,7 @@ main {
 }
 
 .method-toggle input[type="checkbox"]:checked::after {
-  transform: translateX(20px);
+  transform: translateX(24px);
 }
 
 /* Inaktive sektioner skjules helt indtil de krydses af (sparer scroll på mobil) */
@@ -1417,10 +1421,10 @@ main {
   border: 1px solid var(--border-color);
   color: var(--primary);
   border-radius: var(--radius-sm);
-  font-size: 0.90rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  padding: 0.60rem 0.95rem;
-  min-height: 46px;
+  padding: 0.65rem 1rem;
+  min-height: 50px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -2396,7 +2400,7 @@ footer {
   }
 
   .card-title {
-    font-size: 1.05rem;
+    font-size: 1.18rem;
     font-weight: 800;
   }
 
@@ -2437,10 +2441,10 @@ footer {
   }
 
   .stepper-btn {
-    flex: 0 0 48px !important;
-    width: 48px !important;
-    min-width: 48px !important;
-    max-width: 48px !important;
+    flex: 0 0 56px !important;
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
   }
 
   .stepper input {
@@ -3048,9 +3052,6 @@ footer {
                 <span class="step-num-badge">3</span><span>Overfaldssurring (Surring over toppen)</span>
               </label>
               <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
-                <button type="button" class="btn btn-secondary" id="btnOpenInclinometerOverTopHeader" data-incline-target="overTopAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
-                  🧭 Mål med vaterpas
-                </button>
                 <button type="button" class="btn btn-secondary" data-lashing-guide-open="overtop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af overfaldssurring">
                   🖼️ Se type
                 </button>
@@ -3358,9 +3359,6 @@ footer {
                   <span>Fjederbelastet surring fremad (Grime)</span>
                 </label>
                 <div style="display:flex; align-items:center; gap:var(--space-2);">
-                  <button type="button" class="btn btn-secondary btn-open-inclinometer" id="btnOpenInclinometerSpringHeader" data-incline-target="springAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
-                    🧭 Mål med vaterpas
-                  </button>
                   <button type="button" class="btn btn-secondary" id="btnOpenAngleGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
                     📐 Vinkel β (Vis guide)
                   </button>
@@ -3435,9 +3433,6 @@ footer {
                   <span>Direkte surring / Diagonalsurring</span>
                 </label>
                 <div style="display:flex; align-items:center; gap:var(--space-2);">
-                  <button type="button" class="btn btn-secondary btn-open-inclinometer" id="btnOpenInclinometerDirectHeader" data-incline-target="directAlpha" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;" title="Mål vinkel α med telefonens vaterpas">
-                    🧭 Mål med vaterpas
-                  </button>
                   <button type="button" class="btn btn-secondary" id="btnOpenDirectGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
                     📐 Vinkel β (Vis guide)
                   </button>
@@ -3691,7 +3686,7 @@ footer {
               </div>
               <div class="label-point-desc">
                 <strong>Lige træk (Direkte surring / Grime):</strong> LC = 2.500 daN (svarer til ca. 2.500 kg). Det er den maksimale tilladte trækbelastning, der må indtastes i appen ved direkte diagonalsurring og grimesurring.<br>
-                <strong>I omkreds (Lukket bugt rundt om godset):</strong> LC = 5.000 daN. Standarden kræver en sikkerhedsfaktor på mindst 2:1 mellem nominel LC og båndets brudstyrke (BS &ge; 5.000 kg).
+                <strong>I omkreds (Lukket loop rundt om godset):</strong> LC = 5.000 daN. Standarden kræver en sikkerhedsfaktor på mindst 2:1 mellem nominel LC og båndets brudstyrke (BS &ge; 5.000 kg).
               </div>
             </div>
 
@@ -4698,7 +4693,8 @@ footer {
   <path d="M 80 200 L 394 80 L 400 85" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
   <!-- Frontstykket af grimen henover fronten -->
   <rect x="390" y="80" width="12" height="110" fill="#10b981" rx="4" opacity="0.85"/>
-  <text x="430" y="135" fill="#34d399" font-size="10" font-weight="700" font-family="-apple-system, sans-serif">Grimens bugt</text>
+  <text x="414" y="130" fill="#34d399" font-size="10" font-weight="700" font-family="-apple-system, sans-serif">Lukket loop</text>
+  <text x="414" y="143" fill="#34d399" font-size="10" font-weight="700" font-family="-apple-system, sans-serif">rundt om godset</text>
 
   <!-- Vinkelbue α (skal være ≤ 45°) -->
   <path d="M 120 200 A 40 40 0 0 0 110 182" fill="none" stroke="#38bdf8" stroke-width="2"/>

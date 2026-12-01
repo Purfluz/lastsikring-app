@@ -840,6 +840,7 @@ main {
    ========================================================================== */
 .method-box,
 #springSectionBox,
+#loopSectionBox,
 #directSectionBox {
   background: #F8FAFC;
   padding: 1.05rem 1.15rem;
@@ -860,6 +861,7 @@ main {
 .method-box:hover,
 #overTopSectionBox:hover,
 #springSectionBox:hover,
+#loopSectionBox:hover,
 #directSectionBox:hover {
   border-color: var(--border-hover);
 }
@@ -2375,6 +2377,7 @@ footer {
 
   .method-box,
   #springSectionBox,
+  #loopSectionBox,
   #directSectionBox {
     padding: 0.95rem 0.9rem;
     border-radius: 14px;
@@ -3212,6 +3215,12 @@ footer {
                 <div id="kaepstokkeGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
                   ⚠️ Afstand overstiger 15 cm: Kæpstokkene må jf. DS/EN 12195-1 IKKE medregnes som blokering, medmindre der anvendes træudfyldning. Kæpstokkenes kapacitet er sat til 0 t.
                 </div>
+                <div id="kaepFrontOverlapWarning" style="display: none; margin-top: 8px; padding: 8px 10px; background: var(--warning-bg); border: 1px solid var(--warning-border); border-left: 3px solid var(--warning); border-radius: 8px; color: var(--warning-text); font-size: 0.8rem; font-weight: 600; line-height: 1.45;">
+                  ⚠️ <strong>Både forsmæk og kæpstokke er slået til fremad:</strong> De må kun lægges sammen, hvis hulrummet er under 15 cm til <u>begge</u>. Står godset midt på ladet, skal forsmæk slås fra.
+                  <div style="margin-top: 6px;">
+                    <button type="button" id="btnDisableFrontWallFromKaep" class="btn btn-secondary" style="min-height: 36px; padding: 0.25rem 0.75rem; font-size: 0.8rem; font-weight: 700; border-color: var(--warning-border); color: var(--warning-text); background: #ffffff;">Slå forsmæk fra (0 t)</button>
+                  </div>
+                </div>
               </div>
 
               <!-- Profil & Styrkeklasse Dropdown -->
@@ -3342,7 +3351,7 @@ footer {
           <div class="card">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <div class="card-title">
-                <span class="step-num-badge">6</span><span>Grimesurring og direkte surring</span>
+                <span class="step-num-badge">6</span><span>Grimesurring, loopsurring og direkte surring</span>
               </div>
               <div style="display:flex; align-items:center; gap:var(--space-2);">
                 <a href="#resultSectionBox" class="btn btn-secondary" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600; color:var(--text-muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;" title="Hop direkte ned til det samlede resultat">
@@ -3421,6 +3430,79 @@ footer {
                 <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
                   ⚓ <strong>2 øjer i brug:</strong> 1 grime fastgøres i 2 surringsøjer (ét i venstre side og ét i højre side). Hvert øje belastes af sin part med op til øjets LC.<br>
                   💡 <strong>Blåt mærkeskilt:</strong> Aflæs altid LC for <em>lige træk</em> (direkte) – tast <u>ikke</u> U-form/omkreds ind, da appen selv regner med de 2 parter. Lodret vinkel α må ikke overstige 45° (EN 12195-1 Ligning 35).
+                </div>
+              </div>
+            </div>
+
+            <!-- Loopsurring (Parvis sidelæns sikring) -->
+            <div id="loopSectionBox" class="method-box">
+              <div class="method-header">
+                <label class="method-toggle">
+                  <input type="checkbox" id="loopCheck">
+                  <span>Loopsurring (Sidelæns i par)</span>
+                </label>
+                <div style="display:flex; align-items:center; gap:var(--space-2);">
+                  <button type="button" class="btn btn-secondary" data-lashing-guide-open="loop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af loopsurring">
+                    🖼️ Se type
+                  </button>
+                  <span id="loopStatusBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim);">Inaktiv (0 par)</span>
+                </div>
+              </div>
+
+              <div id="loopFieldsContainer">
+                <div class="input-row">
+                  <div class="form-group">
+                    <label class="form-label" for="loopPairs">Antal par (1 par = 2 bånd)</label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-target="loopPairs" data-step="-1" title="Træk 1 par fra">−</button>
+                      <input type="number" id="loopPairs" class="stepper-val" value="0" min="0" max="20" step="1">
+                      <button type="button" class="stepper-btn" data-target="loopPairs" data-step="1" title="Læg 1 par til">+</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="loopAlpha">Vinkel α (lad °)</label>
+                    <input type="number" id="loopAlpha" class="form-input" value="30" min="0" max="65">
+                    <button type="button" class="btn-help-inline btn-open-inclinometer" id="btnOpenInclinometerLoop" data-incline-target="loopAlpha" title="Mål vinkel α med telefonens vaterpas / vinkelmåler">🧭 Mål med vaterpas</button>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="loopLC">Bånd LC lige træk (daN)</label>
+                    <input type="number" id="loopLC" class="form-input" value="2000" step="500" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="loopEyeMode">Fastgørelse pr. loop</label>
+                    <select id="loopEyeMode" class="form-select">
+                      <option value="2eyes" selected>2 separate øjer (Anbefalet – fuld kraft)</option>
+                      <option value="1eye">1 fælles øje (Begrænset til 1× øjets LC)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Trailerens surringsøjer for Loopsurring -->
+                <div class="input-row" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px dashed var(--border-color); align-items:flex-end;">
+                  <div class="form-group" style="flex:2;">
+                    <label class="form-label" for="loopEyeSelect">⚓ Trailerens surringsøjer (EN 12640)</label>
+                    <select id="loopEyeSelect" class="form-select">
+                      <option value="2000" selected>Standard trailer / gardin (2.000 daN jf. EN 12640)</option>
+                      <option value="2500">Forstærket trailer (2.500 daN)</option>
+                      <option value="4000">Sværlast / Maskintrailer (4.000 daN)</option>
+                      <option value="5000">Sværlast / Blokvogn (5.000 daN)</option>
+                      <option value="8000">Sværlast / Special (8.000 daN)</option>
+                      <option value="10000">Ekstra sværlast (10.000 daN)</option>
+                      <option value="custom">Brugerdefineret nominel styrke (daN)</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="flex:1;">
+                    <label class="form-label" for="loopEyeLC">Maks. LC pr. øje (daN)</label>
+                    <input type="number" id="loopEyeLC" class="form-input" value="2000" min="500" step="100">
+                  </div>
+                </div>
+
+                <div id="loopEyeLimitNotice" style="display:none; margin-top:var(--space-2); padding:6px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
+                  ⚠️ Begrænset af surringsøjet: <span id="loopEyeLimitText"></span>
+                </div>
+                <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
+                  🔄 <strong>Parvis sidelæns sikring (0,5g):</strong> Et loop-par består af 2 bånd – ét fra højre side rundt om godset og ét fra venstre side. Sikrer effektivt mod både <strong>sideglidning og tipning</strong> (men <u>ikke</u> fremad eller bagud).<br>
+                  ⚓ <strong>Fastgørelse:</strong> Sæt de to kroge fra samme loop i <strong>2 separate øjer</strong> på samme kantprofil for fuld styrke (2 × LC). Bruges samme øje til begge ender, må øjet maksimalt bære sin egen LC (typisk 2.000 daN).
                 </div>
               </div>
             </div>
@@ -4502,7 +4584,7 @@ footer {
       <div class="modal-header">
         <div class="modal-title-group">
           <h3 id="lashingModalTitle" style="display:flex; align-items:center; gap:0.5rem;">
-            <span>🖼️</span> Guide: De 3 Surringsmetoder &amp; Principper
+            <span>🖼️</span> Guide: De 4 Surringsmetoder &amp; Principper
           </h3>
           <p id="lashingModalSubtitle">1. Overfaldssurring: Klemkraft (StF) presser lasten ned og øger ladbundens friktion</p>
         </div>
@@ -4513,7 +4595,8 @@ footer {
       <div class="lashing-guide-tabs" id="lashingGuideTabs">
         <button type="button" class="lashing-guide-tab active" data-lashing-type="overtop">1. Overfaldssurring</button>
         <button type="button" class="lashing-guide-tab" data-lashing-type="spring">2. Grimesurring</button>
-        <button type="button" class="lashing-guide-tab" data-lashing-type="direct">3. Direkte Diagonalsurring</button>
+        <button type="button" class="lashing-guide-tab" data-lashing-type="loop">3. Loopsurring</button>
+        <button type="button" class="lashing-guide-tab" data-lashing-type="direct">4. Direkte Diagonalsurring</button>
         <button type="button" class="lashing-guide-tab" data-lashing-type="matrix">📊 Sammenligning &amp; Guide</button>
       </div>
 
@@ -4748,11 +4831,116 @@ footer {
           </div>
         </div>
 
-        <!-- Fane 3: Direkte Diagonalsurring -->
+        <!-- Fane 3: Loopsurring -->
+        <div class="lashing-pane" id="paneLoop" style="display:none;">
+          <div class="guide-card-header">
+            <div class="guide-card-title">
+              <span style="color:#007AFF; font-size:1.15rem; font-weight:800;">3.</span> Loopsurring (Parvis sidelæns sikring)
+            </div>
+            <div class="guide-badge-box">
+              <span class="badge badge-success" style="font-weight:700;">Nøglekraft: LC (2 parter)</span>
+              <span class="badge badge-minor" style="font-weight:700;">Vinkel: α ≤ 65° (Parvis)</span>
+            </div>
+          </div>
+
+          <div class="guide-svg-wrap zoomable-svg-wrap" title="Klik for at forstørre illustrationen">
+            <div class="svg-zoom-badge">🔍 Tryk for fuld skærm</div>
+            <svg viewBox="0 0 650 260" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; display:block; border-radius:14px;">
+  <defs>
+    <marker id="arr-loop-left" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1 L 0 5 L 9 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-loop-right" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <linearGradient id="cargoGradLoop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title & Subtitle -->
+  <text x="24" y="28" fill="#f8fafc" font-weight="800" font-size="16" font-family="-apple-system, sans-serif">3. LOOPSURRING (Set bagfra – 1 par = 2 modsatte loops)</text>
+  <text x="626" y="28" fill="#10b981" font-weight="700" font-size="13" text-anchor="end" font-family="-apple-system, sans-serif">Princippet: Direkte sidelæns blokering</text>
+
+  <!-- Trailer ladbund -->
+  <rect x="40" y="200" width="570" height="14" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="40" y="214" width="570" height="22" fill="#1e293b"/>
+  <text x="325" y="229" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="-apple-system, sans-serif">TRAILERLAD (SET BAGFRA – TVÆRSNIT)</text>
+
+  <!-- Godset (Rør / Stål / Bundt / Kasse midt på ladet) -->
+  <rect x="235" y="88" width="180" height="104" rx="8" fill="url(#cargoGradLoop)" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="235" y="192" width="180" height="8" fill="#78350f" stroke="#b45309" stroke-width="1"/>
+  <rect x="270" y="124" width="110" height="32" rx="6" fill="#0f172a" opacity="0.88"/>
+  <text x="325" y="145" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">LAST / GODS</text>
+
+  <!-- LOOP 1 (Venstre side: fastgjort i venstre kantprofil -> rundt om godset -> tilbage til venstre kantprofil) -->
+  <path d="M 85 200 L 235 190 L 415 190 Q 424 190 424 180 L 424 96 Q 424 84 412 84 L 235 84 L 85 200" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- LOOP 2 (Højre side: fastgjort i højre kantprofil -> rundt om godset -> tilbage til højre kantprofil) -->
+  <path d="M 565 200 L 415 196 L 235 196 Q 226 196 226 184 L 226 92 Q 226 78 238 78 L 415 78 L 565 200" fill="none" stroke="#10b981" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14,4"/>
+
+  <!-- Surringsøjer (2 separate øjer i hver side antydet) -->
+  <circle cx="85" cy="200" r="8" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="85" y="182" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">2 øjer V</text>
+
+  <circle cx="565" cy="200" r="8" fill="#059669" stroke="#34d399" stroke-width="2.5"/>
+  <text x="565" y="182" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">2 øjer H</text>
+
+  <!-- Vinkelbue α på venstre loop -->
+  <path d="M 135 200 A 50 50 0 0 0 123 170" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="144" y="176" fill="#fbbf24" font-size="14" font-weight="800" font-family="-apple-system, sans-serif">α</text>
+
+  <!-- Forklarende pile til kraftretning -->
+  <line x1="200" y1="54" x2="115" y2="54" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-loop-left)"/>
+  <text x="158" y="46" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">Loop 1 holder mod højre</text>
+
+  <line x1="450" y1="54" x2="535" y2="54" stroke="#10b981" stroke-width="3" marker-end="url(#arr-loop-right)"/>
+  <text x="492" y="46" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle" font-family="-apple-system, sans-serif">Loop 2 holder mod venstre</text>
+
+  <!-- Infobånd i bunden -->
+  <rect x="45" y="238" width="560" height="18" rx="4" fill="#132338" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="325" y="251" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">💡 Hvert loop går fra samme side rundt om godset og tilbage → 2 parter (2 × LC) holder mod både glidning og tipning</text>
+</svg>
+          </div>
+
+          <div class="lashing-info-grid">
+            <div class="lashing-fact-card highlight">
+              <div class="lashing-fact-title">
+                <span>💡</span> Hvad er princippet?
+              </div>
+              Et surringsbånd fastgøres i <strong>samme side</strong> af ladet, føres <em>over, rundt om og under</em> (eller helt rundt om) godset og spændes tilbage i samme kantprofil. Derfor bruges loopsurring altid i <strong>par</strong>: 1 bånd fra venstre side og 1 bånd fra højre side.
+            </div>
+
+            <div class="lashing-fact-card highlight">
+              <div class="lashing-fact-title">
+                <span>⚙️</span> Hvordan holder det lasten?
+              </div>
+              I modsætning til overfaldssurring (der kun klemmer med StF) virker et loop som <strong>direkte surring med båndets fulde trækstyrke (2 × LC)</strong>! Det forhindrer effektivt både sideglidning og væltning på rør, stålprofiler, træpakker og smalt højt gods.
+            </div>
+
+            <div class="lashing-fact-card warning">
+              <div class="lashing-fact-title">
+                <span>⚓</span> 1 øje eller 2 øjer pr. loop?
+              </div>
+              Sætter du begge kroge fra samme loop i <strong>2 separate surringsøjer</strong>, kan hver part bære op til øjets LC (typisk 2 × 2.000 = 4.000 daN). Sætter du begge kroge i <strong>ét fælles øje</strong>, halveres styrken til maks. 1 × øjets LC (2.000 daN) jf. EN 12640.
+            </div>
+
+            <div class="lashing-fact-card">
+              <div class="lashing-fact-title">
+                <span>⚠️</span> Hvilke retninger sikres?
+              </div>
+              <strong>Sikrer KUN sidelæns (0,5g – både glidning og tipning)!</strong><br>
+              Loopsurring sikrer <u>ikke</u> fremad (0,8g) eller bagud (0,5g). Kombinér altid med forsmæk, kæpstokke, grime eller overfaldssurringer i længderetningen.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fane 4: Direkte Diagonalsurring -->
         <div class="lashing-pane" id="paneDirect" style="display:none;">
           <div class="guide-card-header">
             <div class="guide-card-title">
-              <span style="color:#007AFF; font-size:1.15rem; font-weight:800;">3.</span> Direkte Diagonalsurring (Surring i kryds)
+              <span style="color:#007AFF; font-size:1.15rem; font-weight:800;">4.</span> Direkte Diagonalsurring (Surring i kryds)
             </div>
             <div class="guide-badge-box">
               <span class="badge badge-info" style="font-weight:700;">Nøglekraft: LC (Surringskapacitet)</span>
@@ -4899,7 +5087,17 @@ footer {
                 </tr>
                 <tr>
                   <td>
-                    <strong style="color:var(--text-main);">3. Direkte Diagonalsurring</strong><br>
+                    <strong style="color:var(--text-main);">3. Loopsurring</strong><br>
+                    <span style="font-size:0.75rem; color:var(--text-muted);">(Parvis sidelæns loop)</span>
+                  </td>
+                  <td>Et lukket loop fra én side rundt om godset og tilbage – altid i modsatte par</td>
+                  <td><span class="badge badge-success" style="font-weight:800;">2 × LC</span><br><small>2.000–2.500 daN</small></td>
+                  <td><strong>Sidelæns (0,5g)</strong><br><small>Både glidning &amp; tipning (kræver sikring frem/bag)</small></td>
+                  <td>Rør, stålprofiler, træpakker, langt/smalt og højt gods uden sidevægge</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong style="color:var(--text-main);">4. Direkte Diagonalsurring</strong><br>
                     <span style="font-size:0.75rem; color:var(--text-muted);">(Diagonalsurring i kryds)</span>
                   </td>
                   <td>Surringer i kryds fastgjort direkte i godsets egne godkendte surringsøjer</td>
@@ -5746,6 +5944,41 @@ class CargoSecuringEngine {
   }
 
   /**
+   * Loopsurring i par (DS/EN 12195-1:2010 & EU-retningslinjer Kap. 5.5.3)
+   * Et par (nPairs = 1) består af 2 modsatte loops (ét fra højre og ét fra venstre kantprofil).
+   * Sikrer mod sideglidning og væltning til begge sider (0,5g), men ikke fremad/bagud.
+   * @param {number} mu - Friktionsfaktor
+   * @param {boolean} isRubber - Skridsikker gummimåtte (f_mu = 1.0 vs 0.75)
+   * @param {number} alphaDeg - Lodret vinkel mod ladbunden (0° til 65°)
+   * @param {number} effectiveLoopForce_daN - Samlet effektiv trækkraft pr. loop (2 × min(LC, øje) ved 2 øjer, ellers min(2 × LC, øje))
+   * @param {number} nPairs - Antal par (1 par = 2 bånd)
+   * @returns {number} Sikret lastmasse i ton mod sidekræfter (0,5g)
+   */
+  calcLoopLashingCapacity(mu, isRubber, alphaDeg, effectiveLoopForce_daN, nPairs = 1) {
+    if (alphaDeg < 0 || alphaDeg > 65) {
+      throw new Error("Loopsurring kan ikke beregnes: vinkel α skal ligge mellem 0° og 65° (for stejl vinkel giver utilstrækkeligt sidelæns træk)");
+    }
+    if (effectiveLoopForce_daN <= 0 || nPairs <= 0) {
+      return 0;
+    }
+
+    const f_mu = isRubber ? this.FRIC.DYNAMIC_FACTOR_RUBBER : this.FRIC.DYNAMIC_FACTOR_STANDARD;
+    const F_loop_kN = effectiveLoopForce_daN * 0.01;
+    const c_y = this.ACC.SIDE;
+    const c_z = this.ACC.VERTICAL;
+
+    const denominator = this.G * (c_y - mu * f_mu * c_z);
+    if (denominator <= 0) {
+      return Infinity;
+    }
+
+    const alphaRad = this.toRadians(alphaDeg);
+    const bracket = Math.cos(alphaRad) + (mu * f_mu * Math.sin(alphaRad));
+
+    return (nPairs * F_loop_kN * bracket) / denominator;
+  }
+
+  /**
    * Dynamisk beregner af kæpstokkes blokeringskapacitet jf. Ark 2 & bøjningsmoment
    * @param {number} RBC - Nominel kapacitet pr. stok i daN ved testhøjde
    * @param {number} testH - Testhøjde i meter (standard 1,0 m jf. TÜV)
@@ -5853,7 +6086,15 @@ class CargoSecuringEngine {
       // Surringsøjer loft (EN 12640)
       lashingEyeLC = 2000,
       springEyeLC = null,
+      loopEyeLC = null,
       directEyeLC = null,
+
+      // Loopsurring (parvis sidelæns sikring)
+      loopActive = false,
+      loopPairs = 0,
+      loopAlpha = 30,
+      loopLC = 2000,
+      loopEyeMode = "2eyes",
 
       // Direkte surring / Diagonalsurring (Kæder/bånd i hjørner)
       directActive = false,
@@ -5919,18 +6160,33 @@ class CargoSecuringEngine {
       }
     }
 
-    // Beregn effektiv LC for Grime og Direkte surring begrænset af surringsøjet jf. EN 12640
+    // Beregn effektiv LC for Grime, Loop og Direkte surring begrænset af surringsøjet jf. EN 12640
     const springEyeLimit = (springEyeLC && springEyeLC > 0) ? springEyeLC : ((lashingEyeLC && lashingEyeLC > 0) ? lashingEyeLC : 2000);
+    const loopEyeLimit = (loopEyeLC && loopEyeLC > 0) ? loopEyeLC : ((lashingEyeLC && lashingEyeLC > 0) ? lashingEyeLC : 2000);
     const directEyeLimit = (directEyeLC && directEyeLC > 0) ? directEyeLC : ((lashingEyeLC && lashingEyeLC > 0) ? lashingEyeLC : 2000);
 
     const effectiveSpringLC = Math.min(springLC, springEyeLimit);
     const effectiveDirectLC = Math.min(directLC, directEyeLimit);
 
+    const effectiveLoopForce_daN = loopEyeMode === "1eye"
+      ? Math.min(2 * loopLC, loopEyeLimit)
+      : 2 * Math.min(loopLC, loopEyeLimit);
+
     const springLimitedByEye = springActive && springCount > 0 && springLC > springEyeLimit;
+    const loopLimitedByEye = loopActive && loopPairs > 0 && (
+      loopEyeMode === "1eye" ? (2 * loopLC > loopEyeLimit) : (loopLC > loopEyeLimit)
+    );
     const directLimitedByEye = directActive && directCount > 0 && directLC > directEyeLimit;
 
     if (springLimitedByEye) {
       warnings.push(`Grimesurring er begrænset af surringsøjets styrke: LC reduceret fra ${springLC.toLocaleString('da-DK')} daN til ${springEyeLimit.toLocaleString('da-DK')} daN jf. EN 12640.`);
+    }
+    if (loopLimitedByEye) {
+      if (loopEyeMode === "1eye") {
+        warnings.push(`Loopsurring (1 fælles øje) er begrænset af surringsøjets styrke: samlet loop-kraft reduceret fra ${(2 * loopLC).toLocaleString('da-DK')} daN til ${effectiveLoopForce_daN.toLocaleString('da-DK')} daN jf. EN 12640.`);
+      } else {
+        warnings.push(`Loopsurring (2 separate øjer) er begrænset af surringsøjets styrke: hver part er reduceret fra ${loopLC.toLocaleString('da-DK')} daN til ${loopEyeLimit.toLocaleString('da-DK')} daN (samlet ${effectiveLoopForce_daN.toLocaleString('da-DK')} daN pr. loop) jf. EN 12640.`);
+      }
     }
     if (directLimitedByEye) {
       warnings.push(`Direkte surring er begrænset af surringsøjets styrke: LC reduceret fra ${directLC.toLocaleString('da-DK')} daN til ${directEyeLimit.toLocaleString('da-DK')} daN jf. EN 12640.`);
@@ -5941,6 +6197,20 @@ class CargoSecuringEngine {
     if (springActive && springCount > 0) {
       try {
         capSpringFwd = this.calcSpringLashingCapacity(effectiveMu, isRubber, springAlpha, springBeta, effectiveSpringLC, springCount);
+      } catch (err) {
+        return {
+          valid: false,
+          error: err.message,
+          warnings
+        };
+      }
+    }
+
+    // Loopsurring (Parvis sidelæns sikring mod glidning og tipning, 0,5g)
+    let capLoopSide = 0;
+    if (loopActive && loopPairs > 0) {
+      try {
+        capLoopSide = this.calcLoopLashingCapacity(effectiveMu, isRubber, loopAlpha, effectiveLoopForce_daN, loopPairs);
       } catch (err) {
         return {
           valid: false,
@@ -5997,9 +6267,9 @@ class CargoSecuringEngine {
       }
     }
 
-    // Sammenlægning: Blokering + Kæpstokke + Overfald + Fjeder + Direkte/Diagonal
+    // Sammenlægning: Blokering + Kæpstokke + Overfald + Fjeder + Loop + Direkte/Diagonal
     const totalSecuredFwd = capBlockFwd === Infinity || capDirectFwd === Infinity || capKaepstokFwd === Infinity ? Infinity : (capBlockFwd + capKaepstokFwd + capFwdOverTop + capSpringFwd + capDirectFwd);
-    const totalSecuredSide = capBlockSide === Infinity || capDirectSide === Infinity || capKaepstokSide === Infinity ? Infinity : Math.min(capBlockSide + capKaepstokSide + capSideOverTop + capDirectSide, capBlockSide + capKaepstokSide + capTipSideOverTop + capDirectSide);
+    const totalSecuredSide = capBlockSide === Infinity || capDirectSide === Infinity || capKaepstokSide === Infinity || capLoopSide === Infinity ? Infinity : Math.min(capBlockSide + capKaepstokSide + capSideOverTop + capDirectSide + capLoopSide, capBlockSide + capKaepstokSide + capTipSideOverTop + capDirectSide + capLoopSide);
     const totalSecuredBack = capBlockBack === Infinity || capDirectBack === Infinity ? Infinity : (capBlockBack + capBackOverTop + capDirectBack);
 
     // Tommelfingerregel (anbefaling): Bør have mindst 1 overfaldssurring pr. 4 ton last (Side 71)
@@ -6055,6 +6325,12 @@ class CargoSecuringEngine {
         springLC_input: springLC,
         springLC_effective: effectiveSpringLC,
         springLimitedByEye,
+        capLoopSide: Number(capLoopSide === Infinity ? 999 : capLoopSide.toFixed(2)),
+        loopLC_input: loopLC,
+        loopEffectiveForce_daN: effectiveLoopForce_daN,
+        loopEyeMode,
+        loopEyeLC: loopEyeLimit,
+        loopLimitedByEye,
         capDirectFwd: Number(capDirectFwd === Infinity ? 999 : capDirectFwd.toFixed(2)),
         capDirectSide: Number(capDirectSide === Infinity ? 999 : capDirectSide.toFixed(2)),
         capDirectBack: Number(capDirectBack === Infinity ? 999 : capDirectBack.toFixed(2)),
@@ -6063,7 +6339,7 @@ class CargoSecuringEngine {
         directLimitedByEye,
         springEyeLC: springEyeLimit,
         directEyeLC: directEyeLimit,
-        lashingEyeLC: Math.min(springEyeLimit, directEyeLimit),
+        lashingEyeLC: Math.min(springEyeLimit, loopEyeLimit, directEyeLimit),
         totalSecuredFwd: Number(totalSecuredFwd === Infinity ? 999 : totalSecuredFwd.toFixed(2)),
         capSideOverTop: Number(capSideOverTop.toFixed(2)),
         capTipSideOverTop: Number(capTipSideOverTop === Infinity ? 999 : capTipSideOverTop.toFixed(2)),
@@ -6166,6 +6442,12 @@ function generateReportHTML(config, evalResult, metadata = {}) {
             </td>
           </tr>
           <tr>
+            <td style="padding: 6px 8px; border: 1px solid #e2e8f0; color: #64748b;">Loopsurring (Sidelæns):</td>
+            <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;" colspan="3">
+              ${(config.loopActive && config.loopPairs > 0) ? `${config.loopPairs} par (${config.loopPairs * 2} bånd, LC = ${config.loopLC} daN, ${config.loopEyeMode === '1eye' ? '1 fælles øje' : '2 separate øjer'}${evalResult.breakdown.loopLimitedByEye ? ` <span style="color:#d97706;">[⚠️ Låst til ${evalResult.breakdown.loopEffectiveForce_daN} daN pr. loop af øje]</span>` : ''}, α = ${config.loopAlpha}°) – Sikrer sidelæns mod glidning og tipning (0,5g)` : 'Ingen loopsurring'}
+            </td>
+          </tr>
+          <tr>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; color: #64748b;">Direkte / Diagonal:</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;" colspan="3">
               ${(config.directActive || config.directCount > 0) ? `${config.directCount} stk kæder/bånd (LC = ${config.directLC} daN${evalResult.breakdown.directLimitedByEye ? ` <span style="color:#d97706;">[⚠️ Låst til ${evalResult.breakdown.directLC_effective} daN af øje]</span>` : ''}, α = ${config.directAlpha}°, β = ${config.directBeta}°) – Virker mod frem-, side- og bagudglidning (s. 40-41 & s. 82)` : 'Ingen direkte/diagonalsurring'}
@@ -6223,6 +6505,7 @@ function generateReportHTML(config, evalResult, metadata = {}) {
               ${evalResult.breakdown.capKaepstokSide > 0 ? `Kæpstokke (${evalResult.breakdown.kaepstokBC_daN} daN): ${evalResult.breakdown.capKaepstokSide} t<br>` : ''}
               ${(config.overTopActive || config.overTopCount > 0) ? `Glidning overfald (Lig. 10): ${evalResult.breakdown.capSideOverTop} t<br>` : ''}
               ${(config.overTopActive || config.overTopCount > 0) ? `Tipning (Lig. 16): ${evalResult.breakdown.capTipSideOverTop === 999 ? 'OK' : `${evalResult.breakdown.capTipSideOverTop} t`}<br>` : ''}
+              ${(config.loopActive && config.loopPairs > 0) ? `Loopsurring (${config.loopPairs} par, Kap. 5.5.3): ${evalResult.breakdown.capLoopSide === 999 ? 'Fuld' : evalResult.breakdown.capLoopSide + ' t'}<br>` : ''}
               ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectSide} t` : ''}
             </td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 700; color: #1e40af;">${evalResult.breakdown.totalSecuredSide === 999 ? '∞' : evalResult.breakdown.totalSecuredSide + ' ton'}</td>
@@ -6335,6 +6618,8 @@ let currentConfig = {
   // Køretøjets surringsøjer (EN 12640 loft pr. boks)
   springEyeType: "2000",
   springEyeLC: 2000,
+  loopEyeType: "2000",
+  loopEyeLC: 2000,
   directEyeType: "2000",
   directEyeLC: 2000,
   lashingEyeLC: 2000,
@@ -6352,6 +6637,13 @@ let currentConfig = {
   springAlpha: 39,
   springBeta: 35,
   springLC: 2000,
+
+  // Loopsurring (parvis sidelæns sikring)
+  loopActive: false,
+  loopPairs: 0,
+  loopAlpha: 30,
+  loopLC: 2000,
+  loopEyeMode: "2eyes",
 
   // Direkte surring / Diagonalsurring (Kæder/bånd)
   directActive: false,
@@ -6419,6 +6711,8 @@ function initResetCalculation() {
       // Køretøjets surringsøjer (EN 12640 loft pr. boks)
       springEyeType: "2000",
       springEyeLC: 2000,
+      loopEyeType: "2000",
+      loopEyeLC: 2000,
       directEyeType: "2000",
       directEyeLC: 2000,
       lashingEyeLC: 2000,
@@ -6436,6 +6730,13 @@ function initResetCalculation() {
       springAlpha: 39,
       springBeta: 35,
       springLC: 2000,
+
+      // Loopsurring (parvis sidelæns sikring)
+      loopActive: false,
+      loopPairs: 0,
+      loopAlpha: 30,
+      loopLC: 2000,
+      loopEyeMode: "2eyes",
 
       // Direkte surring / Diagonalsurring (Kæder/bånd)
       directActive: false,
@@ -6462,6 +6763,7 @@ function initResetCalculation() {
     lastKaepstokkeCount = 0;
     lastOverTopCount = 2;
     lastSpringCount = 0;
+    lastLoopPairs = 0;
     lastDirectCount = 0;
 
     // Synkroniser alle formularfelter
@@ -6674,7 +6976,7 @@ function initPresets() {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-preset");
       if (presets[key]) {
-        currentConfig = { ...currentConfig, ...presets[key] };
+        currentConfig = { ...currentConfig, loopActive: false, loopPairs: 0, ...presets[key] };
         syncInputsWithConfig();
         calculateAndRender();
       }
@@ -6689,6 +6991,7 @@ let lastRearWallType = "L";
 let lastKaepstokkeCount = 2;
 let lastOverTopCount = 2;
 let lastSpringCount = 1;
+let lastLoopPairs = 1;
 let lastDirectCount = 4;
 
 function setSectionState(containerId, isActive) {
@@ -6773,6 +7076,8 @@ function syncInputsWithConfig() {
   // 5. Surringsmetoder
   setVal("springEyeSelect", currentConfig.springEyeType || "2000");
   setVal("springEyeLC", currentConfig.springEyeLC || 2000);
+  setVal("loopEyeSelect", currentConfig.loopEyeType || "2000");
+  setVal("loopEyeLC", currentConfig.loopEyeLC || 2000);
   setVal("directEyeSelect", currentConfig.directEyeType || "2000");
   setVal("directEyeLC", currentConfig.directEyeLC || 2000);
 
@@ -6790,6 +7095,14 @@ function syncInputsWithConfig() {
   setVal("springAlpha", currentConfig.springAlpha);
   setVal("springBeta", currentConfig.springBeta);
   setVal("springLC", currentConfig.springLC);
+
+  const loopActive = !!(currentConfig.loopActive && currentConfig.loopPairs > 0);
+  setChecked("loopCheck", loopActive);
+  setSectionState("loopFieldsContainer", loopActive);
+  setVal("loopPairs", currentConfig.loopPairs);
+  setVal("loopAlpha", currentConfig.loopAlpha);
+  setVal("loopLC", currentConfig.loopLC);
+  setVal("loopEyeMode", currentConfig.loopEyeMode || "2eyes");
 
   const directActive = !!(currentConfig.directActive && currentConfig.directCount > 0);
   setChecked("directCheck", directActive);
@@ -6843,6 +7156,10 @@ function initInputs() {
     { id: "springBeta", key: "springBeta", isNum: true },
     { id: "springLC", key: "springLC", isNum: true },
 
+    { id: "loopAlpha", key: "loopAlpha", isNum: true },
+    { id: "loopLC", key: "loopLC", isNum: true },
+    { id: "loopEyeMode", key: "loopEyeMode" },
+
     { id: "directAlpha", key: "directAlpha", isNum: true },
     { id: "directBeta", key: "directBeta", isNum: true },
     { id: "directLC", key: "directLC", isNum: true }
@@ -6894,34 +7211,31 @@ function initInputs() {
     });
   });
 
-  // Trailerens surringsøjer loft (EN 12640) for Grime og Direkte surring
+  // Trailerens surringsøjer loft (EN 12640) for Grime, Loop og Direkte surring
   const springEyeSelect = document.getElementById("springEyeSelect");
   const springEyeLCInput = document.getElementById("springEyeLC");
+  const loopEyeSelect = document.getElementById("loopEyeSelect");
+  const loopEyeLCInput = document.getElementById("loopEyeLC");
   const directEyeSelect = document.getElementById("directEyeSelect");
   const directEyeLCInput = document.getElementById("directEyeLC");
 
   function syncEyeInputs(source, val, num) {
-    if (source === "spring") {
-      currentConfig.springEyeType = val;
-      currentConfig.springEyeLC = num;
-      if (springEyeLCInput) springEyeLCInput.value = num;
-      if (springEyeSelect) springEyeSelect.value = val;
-      // Synkroniser også direkte surring, så trailerens øjer er ensartede som standard
-      currentConfig.directEyeType = val;
-      currentConfig.directEyeLC = num;
-      if (directEyeLCInput) directEyeLCInput.value = num;
-      if (directEyeSelect) directEyeSelect.value = val;
-    } else if (source === "direct") {
-      currentConfig.directEyeType = val;
-      currentConfig.directEyeLC = num;
-      if (directEyeLCInput) directEyeLCInput.value = num;
-      if (directEyeSelect) directEyeSelect.value = val;
-      // Synkroniser også grime
-      currentConfig.springEyeType = val;
-      currentConfig.springEyeLC = num;
-      if (springEyeLCInput) springEyeLCInput.value = num;
-      if (springEyeSelect) springEyeSelect.value = val;
-    }
+    // Synkroniser trailerens øjer ensartet på tværs af Grime, Loop og Direkte surring
+    currentConfig.springEyeType = val;
+    currentConfig.springEyeLC = num;
+    if (springEyeLCInput) springEyeLCInput.value = num;
+    if (springEyeSelect) springEyeSelect.value = val;
+
+    currentConfig.loopEyeType = val;
+    currentConfig.loopEyeLC = num;
+    if (loopEyeLCInput) loopEyeLCInput.value = num;
+    if (loopEyeSelect) loopEyeSelect.value = val;
+
+    currentConfig.directEyeType = val;
+    currentConfig.directEyeLC = num;
+    if (directEyeLCInput) directEyeLCInput.value = num;
+    if (directEyeSelect) directEyeSelect.value = val;
+
     currentConfig.lashingEyeLC = num;
     calculateAndRender();
   }
@@ -6940,6 +7254,23 @@ function initInputs() {
       const match = springEyeSelect ? Array.from(springEyeSelect.options).some(o => o.value === String(num)) : false;
       const val = match ? String(num) : "custom";
       syncEyeInputs("spring", val, num);
+    });
+  }
+
+  if (loopEyeSelect) {
+    loopEyeSelect.addEventListener("change", () => {
+      const val = loopEyeSelect.value;
+      const num = val !== "custom" ? (parseFloat(val) || 2000) : (parseFloat(loopEyeLCInput?.value) || 2000);
+      syncEyeInputs("loop", val, num);
+    });
+  }
+
+  if (loopEyeLCInput) {
+    loopEyeLCInput.addEventListener("input", () => {
+      const num = parseFloat(loopEyeLCInput.value) || 2000;
+      const match = loopEyeSelect ? Array.from(loopEyeSelect.options).some(o => o.value === String(num)) : false;
+      const val = match ? String(num) : "custom";
+      syncEyeInputs("loop", val, num);
     });
   }
 
@@ -7148,6 +7479,19 @@ function initInputs() {
     }
   });
 
+  // Hurtigknap i kæpstokke-advarsel: slå forsmæk fra ved gods midt på ladet
+  const btnDisableFrontFromKaep = document.getElementById("btnDisableFrontWallFromKaep");
+  if (btnDisableFrontFromKaep) {
+    btnDisableFrontFromKaep.addEventListener("click", () => {
+      if (currentConfig.frontWallType && currentConfig.frontWallType !== "none") {
+        lastFrontWallType = currentConfig.frontWallType;
+      }
+      currentConfig.frontWallType = "none";
+      syncInputsWithConfig();
+      calculateAndRender();
+    });
+  }
+
   // Kæpstokke master toggle
   const kaepCheck = document.getElementById("kaepstokkeCheck");
   if (kaepCheck) {
@@ -7237,6 +7581,19 @@ function initInputs() {
     calculateAndRender();
   }
 
+  function setLoop(pairs) {
+    pairs = Math.max(0, Math.floor(pairs));
+    if (pairs > 0) lastLoopPairs = pairs;
+    currentConfig.loopPairs = pairs;
+    currentConfig.loopActive = pairs > 0;
+    const countEl = document.getElementById("loopPairs");
+    const checkEl = document.getElementById("loopCheck");
+    if (countEl) countEl.value = pairs;
+    if (checkEl) checkEl.checked = pairs > 0;
+    setSectionState("loopFieldsContainer", pairs > 0);
+    calculateAndRender();
+  }
+
   // Steppers (+ / -) knapper
   document.querySelectorAll("[data-step]").forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -7247,6 +7604,8 @@ function initInputs() {
         setSpring(currentConfig.springCount + step);
       } else if (targetId === "overTopCount") {
         setOverTop(currentConfig.overTopCount + step);
+      } else if (targetId === "loopPairs") {
+        setLoop(currentConfig.loopPairs + step);
       } else if (targetId === "directCount") {
         setDirect(currentConfig.directCount + step);
       } else {
@@ -7318,6 +7677,26 @@ function initInputs() {
       } else {
         if (currentConfig.directCount > 0) lastDirectCount = currentConfig.directCount;
         setDirect(0);
+      }
+    });
+  }
+
+  const loopPairsEl = document.getElementById("loopPairs");
+  if (loopPairsEl) {
+    loopPairsEl.addEventListener("input", () => {
+      const pairs = Math.max(0, parseFloat(loopPairsEl.value) || 0);
+      setLoop(pairs);
+    });
+  }
+
+  const loopCheckEl = document.getElementById("loopCheck");
+  if (loopCheckEl) {
+    loopCheckEl.addEventListener("change", () => {
+      if (loopCheckEl.checked) {
+        setLoop(lastLoopPairs || 1);
+      } else {
+        if (currentConfig.loopPairs > 0) lastLoopPairs = currentConfig.loopPairs;
+        setLoop(0);
       }
     });
   }
@@ -7412,6 +7791,7 @@ function calculateAndRender() {
             res.breakdown.capBlockSide > 0 ? (res.breakdown.capBlockSide === 999 ? 'Sidevægge (fuld)' : `Sidevæg ${res.breakdown.capBlockSide} t`) : null,
             res.breakdown.capKaepstokSide > 0 ? `Kæpstokke ${res.breakdown.capKaepstokSide} t` : null,
             res.breakdown.capSideOverTop > 0 ? `Overfald ${res.breakdown.capSideOverTop} t` : null,
+            res.breakdown.capLoopSide > 0 ? (res.breakdown.capLoopSide === 999 ? 'Loop (fuld)' : `Loop ${res.breakdown.capLoopSide} t`) : null,
             res.breakdown.capDirectSide > 0 ? `Direkte ${res.breakdown.capDirectSide} t` : null
           ].filter(Boolean).join(' + ') || 'Ingen sidesikring'}
         </div>
@@ -7438,9 +7818,21 @@ function calculateAndRender() {
       </div>
     ` : ''}
 
+    ${res.breakdown.capBlockFwd > 0 && res.breakdown.capKaepstokFwd > 0 ? `
+      <div class="status-callout status-callout-warning">
+        ⚠️ <strong>Forsmæk + Kæpstokke kombineret fremad:</strong> Begge er medregnet sammen. Det er kun tilladt, hvis hulrummet er under 15 cm til <u>begge</u> (står godset midt på ladet, skal forsmæk slås fra).
+      </div>
+    ` : ''}
+
     ${currentConfig.kaepstokkeActive && (res.breakdown.capKaepstokFwd > 0 || res.breakdown.capKaepstokSide > 0) ? `
       <div class="status-callout" style="background:rgba(99, 102, 241, 0.1); border-left:4px solid #6366f1; color:var(--text-main);">
         🪵 <strong>Kæpstokke (Blokering jf. Ark 2 & EN 12642):</strong> Bidrager med <strong>+${res.breakdown.capKaepstokFwd > 0 ? res.breakdown.capKaepstokFwd + ' ton fremad' : res.breakdown.capKaepstokSide + ' ton til siden'}</strong> (${currentConfig.kaepstokkeCount} stk med tilladt bøjningskraft BC = ${res.breakdown.kaepstokBC_daN.toLocaleString('da-DK')} daN ved kraftarm ${res.breakdown.kaepstokArm.toFixed(2)} m).
+      </div>
+    ` : ''}
+
+    ${currentConfig.loopActive && currentConfig.loopPairs > 0 ? `
+      <div class="status-callout status-callout-info">
+        🔄 <strong>Loopsurring (Sidelæns i par):</strong> Bidrager med <strong>${res.breakdown.capLoopSide === 999 ? 'Fuld friktion (∞)' : `+${res.breakdown.capLoopSide} t`}</strong> til siderne mod både glidning og tipning (${currentConfig.loopPairs} par = ${currentConfig.loopPairs * 2} bånd, effektiv kraft ${res.breakdown.loopEffectiveForce_daN.toLocaleString('da-DK')} daN pr. loop). Bemærk: Loopsurring sikrer ikke fremad eller bagud.
       </div>
     ` : ''}
 
@@ -7466,6 +7858,11 @@ function calculateAndRender() {
   setText("frontBlockCapacityBadge", bFwd);
   setText("sideBlockCapacityBadge", bSide);
   setText("rearBlockCapacityBadge", bBack);
+
+  const kaepOverlapWarn = document.getElementById("kaepFrontOverlapWarning");
+  if (kaepOverlapWarn) {
+    kaepOverlapWarn.style.display = (res.breakdown.capBlockFwd > 0 && res.breakdown.capKaepstokFwd > 0) ? "block" : "none";
+  }
 
   const blockMasterBadge = document.getElementById("blockMasterBadge");
   if (blockMasterBadge) {
@@ -7546,6 +7943,35 @@ function calculateAndRender() {
     }
   }
 
+  const loopBadge = document.getElementById("loopStatusBadge");
+  const loopBox = document.getElementById("loopSectionBox");
+  if (loopBadge) {
+    if (currentConfig.loopActive && currentConfig.loopPairs > 0) {
+      const capStr = res.breakdown.capLoopSide === 999 ? 'Fuld' : `+${res.breakdown.capLoopSide} t side`;
+      loopBadge.textContent = `Aktiv (${currentConfig.loopPairs} par / ${currentConfig.loopPairs * 2} bånd: ${capStr})`;
+      loopBadge.className = "badge badge-minor";
+      loopBadge.style.background = "";
+      loopBadge.style.color = "";
+      loopBadge.style.borderColor = "";
+      if (loopBox) {
+        loopBox.style.border = "1px solid rgba(0, 122, 255, 0.25)";
+        loopBox.style.background = "#FFFFFF";
+        loopBox.style.boxShadow = "0 2px 8px rgba(0, 122, 255, 0.05)";
+      }
+    } else {
+      loopBadge.textContent = "Inaktiv (0 par)";
+      loopBadge.className = "badge";
+      loopBadge.style.background = "rgba(100, 116, 139, 0.14)";
+      loopBadge.style.color = "var(--text-dim)";
+      loopBadge.style.borderColor = "transparent";
+      if (loopBox) {
+        loopBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
+        loopBox.style.background = "#F8FAFC";
+        loopBox.style.boxShadow = "none";
+      }
+    }
+  }
+
   const directBadge = document.getElementById("directStatusBadge");
   const directBox = document.getElementById("directSectionBox");
   if (directBadge) {
@@ -7585,6 +8011,26 @@ function calculateAndRender() {
       if (springEffLCDisp) springEffLCDisp.textContent = (res.breakdown.springLC_effective || 2000).toLocaleString('da-DK');
     } else {
       springLimitNotice.style.display = "none";
+    }
+  }
+
+  const loopLimitNotice = document.getElementById("loopEyeLimitNotice");
+  const loopLimitText = document.getElementById("loopEyeLimitText");
+  if (loopLimitNotice) {
+    if (res.breakdown && res.breakdown.loopLimitedByEye) {
+      loopLimitNotice.style.display = "block";
+      if (loopLimitText) {
+        const strapTotal = (currentConfig.loopLC || 0) * 2;
+        const effForce = res.breakdown.loopEffectiveForce_daN || 2000;
+        const eyeMax = res.breakdown.loopEyeLC || 2000;
+        if (res.breakdown.loopEyeMode === "1eye") {
+          loopLimitText.textContent = `Ved 1 fælles øje kan øjet maks. bære ${eyeMax.toLocaleString('da-DK')} daN samlet (båndet har 2 × ${(currentConfig.loopLC || 0).toLocaleString('da-DK')} = ${strapTotal.toLocaleString('da-DK')} daN). Skift til 2 separate øjer for dobbelt styrke jf. EN 12640.`;
+        } else {
+          loopLimitText.textContent = `Hver part i loopet er begrænset fra ${(currentConfig.loopLC || 0).toLocaleString('da-DK')} daN til ${eyeMax.toLocaleString('da-DK')} daN (samlet ${effForce.toLocaleString('da-DK')} daN pr. loop) pga. surringsøjets loft jf. EN 12640.`;
+        }
+      }
+    } else {
+      loopLimitNotice.style.display = "none";
     }
   }
 
@@ -7770,6 +8216,12 @@ function calculateAndRender() {
       sideParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capSideOverTop} t (${currentConfig.overTopCount} overfald mod glidning)</span>`);
     }
   }
+  if (res.breakdown.capLoopSide > 0 && currentConfig.loopActive && currentConfig.loopPairs > 0) {
+    const modeNote = currentConfig.loopEyeMode === "1eye" ? "1 fælles øje" : "2 øjer";
+    const eyeNote = res.breakdown.loopLimitedByEye ? `, låst til ${res.breakdown.loopEffectiveForce_daN.toLocaleString('da-DK')} daN af øje` : '';
+    const capTxt = res.breakdown.capLoopSide === 999 ? 'Fuld' : `+${res.breakdown.capLoopSide} t`;
+    sideParts.push(`<span style="color:#0284c7; font-weight:700;">${capTxt} (${currentConfig.loopPairs} par loop, ${modeNote}${eyeNote})</span>`);
+  }
   if (res.breakdown.capDirectSide > 0 && currentConfig.directActive && currentConfig.directCount > 0) {
     const eyeNote = res.breakdown.directLimitedByEye ? ` (låst til ${res.breakdown.directLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
     sideParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectSide} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
@@ -7824,6 +8276,7 @@ function calculateAndRender() {
         Køretøjets samlede tilladte last er <strong>${res.maxAllowedCargoTon} ton</strong>, fastlagt af den mest kritiske retning (${res.limitingFactor.toLowerCase()}).
         ${currentConfig.kaepstokkeActive && (res.breakdown.capKaepstokFwd > 0 || res.breakdown.capKaepstokSide > 0) ? `<br><span style="color:#6366f1; font-weight:700;">🪵 Kæpstokke yder mekanisk blokering (+${res.breakdown.capKaepstokFwd > 0 ? res.breakdown.capKaepstokFwd + ' t fremad' : res.breakdown.capKaepstokSide + ' t til siden'} med ${currentConfig.kaepstokkeCount} stk, BC: ${res.breakdown.kaepstokBC_daN} daN).</span>` : ''}
         ${currentConfig.overTopCount > 0 ? `<br><span style="color:var(--primary); font-weight:700;">ℹ️ Overfaldssurring yder friktionsklemning (${res.breakdown.capFwdOverTop} t frem / ${res.breakdown.capSideOverTop} t side / ${res.breakdown.capBackOverTop} t bag).</span>` : ''}
+        ${currentConfig.loopActive && currentConfig.loopPairs > 0 ? `<br><span style="color:#0284c7; font-weight:700;">🔄 Loopsurring (${currentConfig.loopPairs} par = ${currentConfig.loopPairs * 2} bånd) sikrer udelukkende sidelæns mod glidning og tipning (${res.breakdown.capLoopSide === 999 ? 'fuld friktion' : '+' + res.breakdown.capLoopSide + ' t'}).</span>` : ''}
         ${currentConfig.directCount > 0 ? `<br><span style="color:#10b981; font-weight:700;">✓ Direkte diagonalsurring yder aktiv fastholdelse i alle 3 retninger</span> (${res.breakdown.capDirectFwd} t frem / ${res.breakdown.capDirectSide} t side / ${res.breakdown.capDirectBack} t bag).` : ''}
         ${currentConfig.springCount > 0 ? `<br><span style="color:var(--primary-light);">ℹ️ Grimesurring virker udelukkende fremad (+${res.breakdown.capSpringFwd} t).</span>` : ''}
       </div>
@@ -7857,7 +8310,9 @@ function calculateAndRender() {
 
   if (sSide) {
     const hasSideBlock = res.breakdown.capBlockSide >= res.actualWeightTon;
-    const tipCap = (res.breakdown.capTipSideOverTop === 999 ? Infinity : res.breakdown.capTipSideOverTop) + res.breakdown.capDirectSide + res.breakdown.capBlockSide;
+    const loopTipAdd = res.breakdown.capLoopSide === 999 ? Infinity : (res.breakdown.capLoopSide || 0);
+    const kaepSideAdd = res.breakdown.capKaepstokSide === 999 ? Infinity : (res.breakdown.capKaepstokSide || 0);
+    const tipCap = (res.breakdown.capTipSideOverTop === 999 ? Infinity : res.breakdown.capTipSideOverTop) + res.breakdown.capDirectSide + res.breakdown.capBlockSide + loopTipAdd + kaepSideAdd;
     const isSecuredByLashing = tipCap >= res.actualWeightTon;
 
     if (res.stability.stableSide) {
@@ -8339,6 +8794,7 @@ function initLashingTypesModal() {
   const panes = {
     overtop: document.getElementById("paneOverTop"),
     spring: document.getElementById("paneSpring"),
+    loop: document.getElementById("paneLoop"),
     direct: document.getElementById("paneDirect"),
     matrix: document.getElementById("paneMatrix")
   };
@@ -8347,7 +8803,8 @@ function initLashingTypesModal() {
   const subtitles = {
     overtop: "1. Overfaldssurring: Klemkraft (StF) presser lasten ned og øger ladbundens friktion",
     spring: "2. Grimesurring: Fysisk stopfjeder (LC) der bremser lasten mod 0,8g katastrofeopbremsning",
-    direct: "3. Direkte Diagonalsurring: Surringer i kryds der holder lasten i alle 3 retninger",
+    loop: "3. Loopsurring: Parvis lukket loop rundt om godset (2 × LC) mod sidelæns glidning og tipning",
+    direct: "4. Direkte Diagonalsurring: Surringer i kryds der holder lasten i alle 3 retninger",
     matrix: "Beslutningsguide: Sammenlign principper, mærkesedler og anvendelser"
   };
 
@@ -8595,6 +9052,20 @@ function initInclinometer() {
           zoneBadge.style.color = "#34d399";
           zoneBadge.innerHTML = "✓ Godkendt vinkel for grimesurring (≤ 45° jf. standard)";
         }
+      } else if (activeTargetInputId === "loopAlpha") {
+        if (currentAngle > 65) {
+          zoneBadge.style.background = "#7f1d1d";
+          zoneBadge.style.color = "#fca5a5";
+          zoneBadge.innerHTML = "⛔ For stejl for loopsurring (> 65° giver for lille sidelæns trækkraft)";
+        } else if (currentAngle > 45) {
+          zoneBadge.style.background = "#78350f";
+          zoneBadge.style.color = "#fde68a";
+          zoneBadge.innerHTML = "⚠️ Høj vinkel (45°–65° reducerer den sidelæns trækkraft)";
+        } else {
+          zoneBadge.style.background = "#064e3b";
+          zoneBadge.style.color = "#34d399";
+          zoneBadge.innerHTML = "✓ Optimal vinkel for loopsurring (0°–45° giver højt sidelæns træk)";
+        }
       } else if (activeTargetInputId === "directAlpha" || activeTargetInputId === "directBeta") {
         if (currentAngle < 15 || currentAngle > 60) {
           zoneBadge.style.background = "#78350f";
@@ -8760,6 +9231,8 @@ function initInclinometer() {
         subtitleEl.textContent = "Grimesurring: Mål surringens vertikale vinkel α mod ladbunden (maks 45° jf. Ligning 35)";
       } else if (activeTargetInputId === "springBeta") {
         subtitleEl.textContent = "Grimesurring: Mål surringens horisontale vinkel β mod kørselsretningen (maks 45°)";
+      } else if (activeTargetInputId === "loopAlpha") {
+        subtitleEl.textContent = "Loopsurring: Mål båndets vertikale vinkel α mod ladbunden (anbefalet 0°–45°, maks 65°)";
       } else if (activeTargetInputId === "directAlpha") {
         subtitleEl.textContent = "Direkte surring: Mål kædens vertikale vinkel α mod ladbunden (optimal 30° jf. Tillæg 2)";
       } else if (activeTargetInputId === "directBeta") {
@@ -8841,6 +9314,8 @@ function initInclinometer() {
           currentConfig.overTopAlpha = currentAngle;
         } else if (activeTargetInputId === "springAlpha") {
           currentConfig.springAlpha = currentAngle;
+        } else if (activeTargetInputId === "loopAlpha") {
+          currentConfig.loopAlpha = currentAngle;
         } else if (activeTargetInputId === "directAlpha") {
           currentConfig.directAlpha = currentAngle;
         }

@@ -2,7 +2,7 @@
 <html lang="da" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <meta name="theme-color" content="#F2F4F7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -256,7 +256,7 @@ html {
   max-width: 100%;
   overflow-x: hidden;
   position: relative;
-  touch-action: pan-y;
+  touch-action: manipulation;
 }
 
 html[data-text-size="large"] {
@@ -285,7 +285,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
-  touch-action: pan-y;
+  touch-action: manipulation;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -434,7 +434,7 @@ header {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   overscroll-behavior-y: auto;
-  touch-action: pan-x pan-y;
+  touch-action: pan-x pan-y pinch-zoom;
   scrollbar-width: none;
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -2153,13 +2153,35 @@ footer {
 }
 
 .lightbox-body {
-  padding: var(--space-4);
+  position: relative;
+  padding: var(--space-3);
   background: #060911;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: auto;
-  max-height: 78vh;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 56vh;
+  max-height: 80vh;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.lightbox-body.is-dragging {
+  cursor: grabbing;
+}
+
+.lightbox-zoom-stage {
+  transform-origin: center center;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  touch-action: none;
 }
 
 .lightbox-image {
@@ -2170,17 +2192,63 @@ footer {
   object-fit: contain;
   border-radius: var(--radius-sm);
   background: #ffffff;
-  padding: 8px;
+  padding: 6px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .lightbox-footer {
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
   background: var(--bg-card);
   border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lightbox-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lightbox-zoom-btn {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 10px !important;
+  font-size: 1.3rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+.lightbox-zoom-pct {
+  min-width: 64px;
+  min-height: 40px;
+  padding: 0 10px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-hint-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 6;
+  border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
 /* ==========================================================================
@@ -2957,23 +3025,21 @@ footer {
 
 .lightbox-svg-container {
   width: 100%;
-  max-width: 1050px;
-  max-height: 80vh;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
+  max-width: 980px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem;
+  padding: 0.25rem;
+  pointer-events: none;
 }
 
 .lightbox-svg-content {
-  width: 100%;
-  min-width: 650px;
-  max-width: 1000px;
+  width: min(92vw, 940px);
+  max-width: 100%;
+  max-height: 74vh;
   height: auto;
   display: block;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #0f172a;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
 }
@@ -3045,7 +3111,7 @@ footer {
   .guide-svg-container {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-x pan-y;
+    touch-action: pan-x pan-y pinch-zoom;
   }
 
   .guide-svg-wrap svg,
@@ -3063,11 +3129,12 @@ footer {
 
   .lightbox-body {
     padding: 0.4rem !important;
-    max-height: 84vh !important;
+    max-height: 78vh !important;
   }
 
   .lightbox-svg-content {
-    min-width: 620px !important;
+    width: 92vw !important;
+    min-width: 0 !important;
   }
 }
 
@@ -5372,13 +5439,20 @@ footer {
         <span id="lightboxCaption" class="lightbox-title">Forstørret billede</span>
         <button type="button" id="btnCloseLightbox" class="modal-close-btn" aria-label="Luk billede">&times;</button>
       </div>
-      <div class="lightbox-body">
-        <img id="lightboxImg" src="" alt="Forstørret billede" class="lightbox-image">
-        <div id="lightboxSvgContainer" class="lightbox-svg-container" style="display:none;"></div>
+      <div class="lightbox-body" id="lightboxBody">
+        <div id="lightboxZoomStage" class="lightbox-zoom-stage">
+          <img id="lightboxImg" src="" alt="Forstørret billede" class="lightbox-image" draggable="false">
+          <div id="lightboxSvgContainer" class="lightbox-svg-container" style="display:none;"></div>
+        </div>
+        <div class="lightbox-hint-badge" id="lightboxZoomHint">🤏 Knib med 2 fingre eller dobbelttryk for zoom</div>
       </div>
       <div class="lightbox-footer">
-        <span style="font-size:0.78rem; color:var(--text-muted);">Tip: Klik udenfor eller tryk [Esc] for at lukke</span>
-        <button type="button" id="btnCloseLightboxFooter" class="btn btn-secondary btn-sm" style="font-size:0.82rem; padding:0.3rem 0.75rem;">Luk visning</button>
+        <div class="lightbox-zoom-controls">
+          <button type="button" id="btnLightboxZoomOut" class="btn btn-secondary btn-sm lightbox-zoom-btn" title="Zoom ud" aria-label="Zoom ud">−</button>
+          <button type="button" id="btnLightboxZoomReset" class="btn btn-secondary btn-sm lightbox-zoom-pct" title="Nulstil zoom til 100%">100%</button>
+          <button type="button" id="btnLightboxZoomIn" class="btn btn-secondary btn-sm lightbox-zoom-btn" title="Zoom ind" aria-label="Zoom ind">+</button>
+        </div>
+        <button type="button" id="btnCloseLightboxFooter" class="btn btn-secondary btn-sm" style="font-size:0.9rem; padding:0.45rem 0.95rem; font-weight:700; min-height:40px;">Luk</button>
       </div>
     </div>
   </div>
@@ -9191,11 +9265,97 @@ function initEn12642Modal() {
 function initImageLightbox() {
   const modal = document.getElementById("imageLightboxModal");
   if (!modal) return;
+  const bodyEl = document.getElementById("lightboxBody");
+  const stageEl = document.getElementById("lightboxZoomStage");
   const imgEl = document.getElementById("lightboxImg");
   const svgContainer = document.getElementById("lightboxSvgContainer");
   const captionEl = document.getElementById("lightboxCaption");
+  const hintEl = document.getElementById("lightboxZoomHint");
   const btnClose = document.getElementById("btnCloseLightbox");
   const btnCloseFooter = document.getElementById("btnCloseLightboxFooter");
+  const btnZoomIn = document.getElementById("btnLightboxZoomIn");
+  const btnZoomOut = document.getElementById("btnLightboxZoomOut");
+  const btnZoomReset = document.getElementById("btnLightboxZoomReset");
+
+  const MIN_SCALE = 1;
+  const MAX_SCALE = 5.0;
+  let scale = 1;
+  let tx = 0;
+  let ty = 0;
+
+  // Delt pinch/pan state (så 2-finger knib direkte på ethvert billede kan fortsætte glidende i lightboxen)
+  let pinchStartDist = 0;
+  let pinchStartScale = 1;
+  let pinchStartMid = { x: 0, y: 0 };
+  let panStartX = 0;
+  let panStartY = 0;
+  let panOriginTx = 0;
+  let panOriginTy = 0;
+  let isPanning = false;
+  let isPinching = false;
+  let lastTapTime = 0;
+  let suppressNextClick = false;
+
+  function touchDist(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  function clampPan() {
+    if (scale <= 1.01) {
+      tx = 0;
+      ty = 0;
+      return;
+    }
+    const rect = bodyEl ? bodyEl.getBoundingClientRect() : { width: 400, height: 400 };
+    const maxX = (rect.width * (scale - 1)) * 0.7 + 160;
+    const maxY = (rect.height * (scale - 1)) * 0.7 + 160;
+    tx = Math.max(-maxX, Math.min(maxX, tx));
+    ty = Math.max(-maxY, Math.min(maxY, ty));
+  }
+
+  function applyTransform(animate) {
+    clampPan();
+    if (stageEl) {
+      stageEl.style.transition = animate ? "transform 160ms cubic-bezier(0.16, 1, 0.3, 1)" : "none";
+      stageEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    }
+    if (btnZoomReset) {
+      btnZoomReset.textContent = `${Math.round(scale * 100)}%`;
+    }
+    if (hintEl) {
+      hintEl.style.opacity = scale > 1.05 ? "0" : "1";
+    }
+  }
+
+  function resetZoom(animate) {
+    scale = 1;
+    tx = 0;
+    ty = 0;
+    applyTransform(!!animate);
+  }
+
+  function setZoom(nextScale, animate) {
+    scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
+    if (scale <= 1.01) {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+    }
+    applyTransform(!!animate);
+  }
+
+  function startPinchFromTouches(touches) {
+    isPinching = true;
+    isPanning = false;
+    pinchStartDist = Math.max(10, touchDist(touches[0], touches[1]));
+    pinchStartScale = scale;
+    pinchStartMid = {
+      x: (touches[0].clientX + touches[1].clientX) / 2,
+      y: (touches[0].clientY + touches[1].clientY) / 2
+    };
+    panOriginTx = tx;
+    panOriginTy = ty;
+  }
 
   function openLightbox(src, alt) {
     if (!src) return;
@@ -9209,7 +9369,9 @@ function initImageLightbox() {
       imgEl.style.display = "block";
     }
     if (captionEl) captionEl.textContent = alt || "Forstørret opslagsværk";
+    resetZoom(false);
     modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
@@ -9228,12 +9390,46 @@ function initImageLightbox() {
       svgContainer.style.display = "flex";
     }
     if (captionEl) captionEl.textContent = title || "Forstørret illustration";
+    resetZoom(false);
     modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
+  function openFromTargetElement(el) {
+    if (!el || el.closest("#imageLightboxModal")) return false;
+    const labelWrap = el.closest(".label-img-wrap");
+    if (labelWrap) {
+      const img = labelWrap.querySelector("img");
+      if (img && img.src) {
+        const caption = labelWrap.querySelector(".label-img-caption span")?.textContent?.trim() || img.alt || "Opslagsværk";
+        openLightbox(img.src, caption);
+        return true;
+      }
+    }
+    const svgWrap = el.closest(".guide-svg-wrap, .guide-svg-container");
+    if (svgWrap) {
+      const svg = svgWrap.querySelector("svg");
+      if (svg) {
+        const title = svgWrap.closest(".lashing-pane, .guide-card, .modal-dialog")?.querySelector(".guide-card-title, h3, h4")?.textContent?.trim() || "Forstørret illustration";
+        openSvgLightbox(svg, title);
+        return true;
+      }
+    }
+    const directImg = el.closest(".photo-preview-thumb img, #reportPreview img, .modal-body img, main img");
+    if (directImg && directImg.src) {
+      openLightbox(directImg.src, directImg.alt || "Forstørret billede");
+      return true;
+    }
+    return false;
+  }
+
   function closeLightbox() {
+    isPinching = false;
+    isPanning = false;
     modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    resetZoom(false);
     const otherModals = Array.from(document.querySelectorAll(".modal-backdrop.active")).filter(m => m !== modal);
     if (otherModals.length === 0) {
       document.body.style.overflow = "";
@@ -9248,32 +9444,153 @@ function initImageLightbox() {
     }
   }
 
-  // Bind click-event til alle billed-indpakninger i opslagsværk
-  document.querySelectorAll(".label-img-wrap").forEach((wrap) => {
-    wrap.addEventListener("click", () => {
-      const img = wrap.querySelector("img");
-      if (!img) return;
-      const caption = wrap.querySelector(".label-img-caption span")?.textContent?.trim() || img.alt || "Opslagsværk";
-      openLightbox(img.src, caption);
+  // Zoom-knapper (-, 100%, +)
+  if (btnZoomIn) btnZoomIn.addEventListener("click", () => setZoom(scale + 0.5, true));
+  if (btnZoomOut) btnZoomOut.addEventListener("click", () => setZoom(scale - 0.5, true));
+  if (btnZoomReset) btnZoomReset.addEventListener("click", () => resetZoom(true));
+
+  // Direkte 2-finger knib på ETHVERT billede/tegning i hele appen (åbner og zoomer med det samme!)
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 2) return;
+    if (modal.classList.contains("active")) return;
+    const target = e.touches[0].target || e.target;
+    if (openFromTargetElement(target)) {
+      e.preventDefault();
+      suppressNextClick = true;
+      startPinchFromTouches(e.touches);
+    }
+  }, { passive: false });
+
+  // Touch inde i lightboxen: 2-finger knib-zoom + 1-finger træk + dobbelttryk
+  if (bodyEl) {
+    bodyEl.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        startPinchFromTouches(e.touches);
+      } else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          e.preventDefault();
+          lastTapTime = 0;
+          setZoom(scale > 1.25 ? 1 : 2.5, true);
+          return;
+        }
+        lastTapTime = now;
+        if (scale > 1.01) {
+          isPanning = true;
+          panStartX = e.touches[0].clientX;
+          panStartY = e.touches[0].clientY;
+          panOriginTx = tx;
+          panOriginTy = ty;
+        }
+      }
+    }, { passive: false });
+
+    // iOS Safari native gesture events – forhindrer Safari i at kapre 2-finger knib inde i lightboxen
+    let gestureStartScale = 1;
+    bodyEl.addEventListener("gesturestart", (e) => {
+      e.preventDefault();
+      gestureStartScale = scale;
+    }, { passive: false });
+    bodyEl.addEventListener("gesturechange", (e) => {
+      e.preventDefault();
+      if (!isPinching && typeof e.scale === "number") {
+        scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, gestureStartScale * e.scale));
+        applyTransform(false);
+      }
+    }, { passive: false });
+    bodyEl.addEventListener("gestureend", (e) => {
+      e.preventDefault();
+      if (scale < 1.05) resetZoom(true);
+    }, { passive: false });
+
+    // Desktop: musehjul-zoom + træk med mus + dobbeltklik
+    bodyEl.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.35 : -0.35;
+      setZoom(scale + delta, false);
+    }, { passive: false });
+
+    bodyEl.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      setZoom(scale > 1.25 ? 1 : 2.5, true);
     });
+
+    let mouseDragging = false;
+    let mouseStartX = 0;
+    let mouseStartY = 0;
+    let mouseOriginTx = 0;
+    let mouseOriginTy = 0;
+
+    bodyEl.addEventListener("mousedown", (e) => {
+      if (scale <= 1.01) return;
+      mouseDragging = true;
+      mouseStartX = e.clientX;
+      mouseStartY = e.clientY;
+      mouseOriginTx = tx;
+      mouseOriginTy = ty;
+      bodyEl.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!mouseDragging) return;
+      tx = mouseOriginTx + (e.clientX - mouseStartX);
+      ty = mouseOriginTy + (e.clientY - mouseStartY);
+      applyTransform(false);
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!mouseDragging) return;
+      mouseDragging = false;
+      bodyEl.classList.remove("is-dragging");
+    });
+  }
+
+  // Global touchmove/touchend under aktiv pinch/pan (sikrer at direkte 2-finger knib aldrig tabes)
+  window.addEventListener("touchmove", (e) => {
+    if (!modal.classList.contains("active")) return;
+    if (isPinching && e.touches.length === 2 && pinchStartDist > 0) {
+      e.preventDefault();
+      const dist = touchDist(e.touches[0], e.touches[1]);
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStartScale * (dist / pinchStartDist)));
+      tx = panOriginTx + (midX - pinchStartMid.x);
+      ty = panOriginTy + (midY - pinchStartMid.y);
+      applyTransform(false);
+    } else if (isPanning && e.touches.length === 1 && scale > 1.01) {
+      e.preventDefault();
+      tx = panOriginTx + (e.touches[0].clientX - panStartX);
+      ty = panOriginTy + (e.touches[0].clientY - panStartY);
+      applyTransform(false);
+    }
+  }, { passive: false });
+
+  window.addEventListener("touchend", (e) => {
+    if (!modal.classList.contains("active")) return;
+    if (e.touches.length < 2) isPinching = false;
+    if (e.touches.length === 0) {
+      isPanning = false;
+      if (scale < 1.05) resetZoom(true);
+      if (suppressNextClick) {
+        setTimeout(() => { suppressNextClick = false; }, 120);
+      }
+    }
   });
 
-  // Bind click-event til alle pædagogiske SVG-illustrationer i "Se type" og guides
-  document.querySelectorAll(".guide-svg-wrap, .guide-svg-container").forEach((wrap) => {
-    wrap.addEventListener("click", () => {
-      const svg = wrap.querySelector("svg");
-      if (!svg) return;
-      const title = wrap.closest(".lashing-pane, .guide-card, .modal-dialog")?.querySelector(".guide-card-title, h3, h4")?.textContent?.trim() || "Forstørret illustration";
-      openSvgLightbox(svg, title);
-    });
+  // Klik på ethvert billede eller SVG-illustration åbner zoom-visningen
+  document.addEventListener("click", (e) => {
+    if (suppressNextClick) return;
+    if (modal.classList.contains("active")) return;
+    openFromTargetElement(e.target);
   });
 
   if (btnClose) btnClose.addEventListener("click", closeLightbox);
   if (btnCloseFooter) btnCloseFooter.addEventListener("click", closeLightbox);
 
-  // Luk ved klik på den mørke baggrund udenfor lightbox-indholdet
+  // Luk ved klik på den mørke baggrund udenfor selve dialogen
   modal.addEventListener("click", (e) => {
-    if (e.target === modal || e.target.classList.contains("lightbox-body")) {
+    if (e.target === modal) {
       closeLightbox();
     }
   });

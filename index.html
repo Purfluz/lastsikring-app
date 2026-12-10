@@ -1779,6 +1779,74 @@ input[inputmode="decimal"].form-input {
   }
 }
 
+/* Foldbart Samlet Regnestykke – tydelig og let at se */
+.formula-details {
+  margin-top: var(--space-3);
+  background: #FFFFFF;
+  border: 2px solid #007AFF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.12);
+}
+
+.formula-details > summary {
+  list-style: none;
+  cursor: pointer;
+  background: #EFF6FF;
+  color: #0055B8;
+  font-weight: 800;
+  font-size: 0.96rem;
+  padding: 0.85rem 1rem;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.formula-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.formula-details > summary:hover {
+  background: #DBEAFE;
+}
+
+.formula-details-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.3;
+}
+
+.formula-details-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #007AFF;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.formula-details[open] .formula-details-chevron {
+  transform: rotate(180deg);
+}
+
+.formula-details-body {
+  padding: 0.95rem 1rem;
+  font-size: 0.88rem;
+  border-top: 1.5px solid rgba(0, 122, 255, 0.22);
+  background: #FFFFFF;
+}
+
 /* ==========================================================================
    KNAPPER (iOS APPLE LARGE TOUCH TARGETS & ACTIVE EFFECTS)
    ========================================================================== */
@@ -3509,7 +3577,7 @@ footer {
         <button id="btnLargeTextToggle" class="btn btn-secondary" style="min-height: 30px; padding: 0.25rem 0.6rem; font-size: 0.85rem; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;" title="Skift til ekstra stor tekst og tal (til læsebriller)">
           A+
         </button>
-        <button id="btnNewCalcHeader" class="btn btn-secondary" style="min-height: 30px; padding: 0.25rem 0.65rem; font-size: 0.78rem; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;" title="Start en ny beregning (nulstiller alle felter)">
+        <button id="btnNewCalcHeader" class="btn btn-primary" style="min-height: 32px; padding: 0.28rem 0.72rem; font-size: 0.8rem; border-radius: 9px; font-weight: 700; background: #007AFF; color: #FFFFFF; border: 1.5px solid #0062CC; box-shadow: 0 2px 6px rgba(0, 122, 255, 0.28); display: inline-flex; align-items: center; gap: 5px;" title="Start en ny beregning (nulstiller alle felter)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"></polyline>
             <polyline points="1 20 1 14 7 14"></polyline>
@@ -4210,18 +4278,21 @@ footer {
             </div>
           </div>
 
-          <!-- DET SAMLEDE REGNESTYKKE (FOLDBART VED BEHOV) -->
-          <details class="formula-details" open style="margin-top:var(--space-3); background:var(--surface-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-3);">
-            <summary style="cursor:pointer; font-weight:600; font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center; gap:var(--space-2); user-select:none;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              <span>Det Samlede Regnestykke (Sikret Masse jf. EN 12195-1) – Klik for at se detaljer</span>
+          <!-- DET SAMLEDE REGNESTYKKE (SKJULT SOM STANDARD – KLIK FOR DETALJER) -->
+          <details class="formula-details">
+            <summary>
+              <span class="formula-details-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Det Samlede Regnestykke – Klik for at se detaljer</span>
+              </span>
+              <span class="formula-details-chevron" aria-hidden="true">▾</span>
             </summary>
-            <div id="eqFwdText" style="margin-top:var(--space-3); font-size:0.85rem; border-top:1px solid var(--border-color); padding-top:var(--space-2);">Indlæser...</div>
+            <div id="eqFwdText" class="formula-details-body">Indlæser...</div>
           </details>
 
           <!-- HANDLINGSKNAPPER: NY BEREGNING -->
           <div style="margin-top: var(--space-4); margin-bottom: var(--space-3);">
-            <button id="btnNewCalcBottom" class="btn btn-secondary" style="width: 100%; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 0.92rem; border-radius: 12px; border: 1.5px solid var(--border-color); background: var(--bg-card); box-shadow: var(--shadow-sm);" title="Nulstil alle felter og start en ny beregning">
+            <button id="btnNewCalcBottom" class="btn btn-primary" style="width: 100%; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 0.98rem; border-radius: 14px; border: 1.5px solid #0062CC; background: #007AFF; color: #FFFFFF; box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);" title="Nulstil alle felter og start en ny beregning">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <polyline points="1 20 1 14 7 14"></polyline>

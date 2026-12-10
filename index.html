@@ -1847,6 +1847,43 @@ input[inputmode="decimal"].form-input {
   background: #FFFFFF;
 }
 
+.calc-steps-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(15, 23, 42, 0.14);
+}
+
+.calc-step-box {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-left: 3px solid #007AFF;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-main);
+}
+
+.calc-step-title {
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.calc-step-formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.77rem;
+  color: #1E293B;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin-top: 4px;
+  overflow-x: auto;
+  word-break: break-word;
+}
+
 /* ==========================================================================
    KNAPPER (iOS APPLE LARGE TOUCH TARGETS & ACTIVE EFFECTS)
    ========================================================================== */
@@ -9124,6 +9161,180 @@ function calculateAndRender() {
     : (backDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${backDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
                        `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(backDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`);
 
+  // 5. Levende mellemregninger med brugerens egne tal (kun for aktive metoder)
+  const dkNum = (v, dec = 2) => Number(v).toFixed(dec).replace(".", ",");
+  const muEff = res.breakdown.effectiveMu;
+  const muStr = dkNum(muEff, 2);
+  const fMuVal = currentConfig.isRubber ? 1.0 : 0.75;
+  const fMuStr = currentConfig.isRubber ? "1,00 (gummi)" : "0,75";
+  const payTon = (currentConfig.payloadKg || 0) / 1000.0;
+  const calcStepBoxes = [];
+
+  // Overfaldssurring mellemregning (Ligning 10 + evt. Ligning 16 tipning)
+  if (currentConfig.overTopActive && currentConfig.overTopCount > 0) {
+    const n = currentConfig.overTopCount;
+    const alpha = currentConfig.overTopAlpha;
+    const stf = currentConfig.overTopSTF;
+    const ftKn = dkNum(stf * 0.01, 2);
+    const fwdLine = muEff >= 0.8
+      ? `Fremad (0,8g): Friktion µ = ${muStr} ≥ 0,80 → <strong>Fuld (∞)</strong>`
+      : `Fremad (0,8g): (${n} × 2 × ${muStr} × sin(${alpha}°) × ${ftKn} kN) / (9,81 × (0,80 − ${muStr}) × 1,25) = <strong>${res.breakdown.capFwdOverTop} t</strong>`;
+    const sideLine = muEff >= 0.5
+      ? `Side/bag (0,5g): Friktion µ = ${muStr} ≥ 0,50 → <strong>Fuld (∞)</strong>`
+      : `Side/bag (0,5g): (${n} × 2 × ${muStr} × sin(${alpha}°) × ${ftKn} kN) / (9,81 × (0,50 − ${muStr}) × 1,10) = <strong>${res.breakdown.capSideOverTop} t</strong>`;
+    let tipLine = "";
+    if (!res.stability.stableSide && res.breakdown.capTipSideOverTop < 999) {
+      const hw = dkNum(currentConfig.H / currentConfig.B, 2);
+      const lcHalfKn = dkNum(0.5 * (currentConfig.overTopLC || 2000) * 0.01, 2);
+      tipLine = `<div class="calc-step-formula">Tipning side (Lig. 16, H/B = ${hw}): Laveste af F_T = ${ftKn} kN (0,5g) og 0,5×LC = ${lcHalfKn} kN (0,6g) = <strong>${res.breakdown.capTipSideOverTop} t</strong></div>`;
+    }
+    calcStepBoxes.push(`
+      <div class="calc-step-box">
+        <div class="calc-step-title">Overfaldssurring – Ligning 10 (${n} stk, α = ${alpha}°, S_TF = ${stf} daN)</div>
+        <div class="calc-step-formula">${fwdLine}</div>
+        <div class="calc-step-formula">${sideLine}</div>
+        ${tipLine}
+      </div>
+    `);
+  }
+
+  // Grimesurring mellemregning (Ligning 35)
+  if (currentConfig.springActive && currentConfig.springCount > 0) {
+    const n = currentConfig.springCount;
+    const a = currentConfig.springAlpha;
+    const b = currentConfig.springBeta;
+    const effLC = res.breakdown.springLC_effective;
+    const frKn = dkNum(effLC * 0.01, 2);
+    const line = (0.8 - muEff * fMuVal) <= 0
+      ? `Fremad (0,8g): Friktion µ × f_µ ≥ 0,80 → <strong>Fuld (∞)</strong>`
+      : `Fremad (0,8g): (2 × ${n} × ${frKn} kN × (${muStr} × ${dkNum(fMuVal, 2)} × sin(${a}°) + cos(${a}°) × cos(${b}°))) / (9,81 × (0,80 − ${muStr} × ${dkNum(fMuVal, 2)})) = <strong>${res.breakdown.capSpringFwd} t</strong>`;
+    calcStepBoxes.push(`
+      <div class="calc-step-box">
+        <div class="calc-step-title">Grimesurring – Ligning 35 (${n} stk, LC_eff = ${effLC.toLocaleString('da-DK')} daN, f_µ = ${fMuStr})</div>
+        <div class="calc-step-formula">${line}</div>
+      </div>
+    `);
+  }
+
+  // EN 12642 Blokering mellemregning (Forsmæk / Side / Bag)
+  const blockLines = [];
+  if (currentConfig.frontWallType && currentConfig.frontWallType !== "none" && currentConfig.frontWallGapUnder15 !== false) {
+    let fDesc = "";
+    let fKn = 0;
+    if (currentConfig.frontWallType === "XL") {
+      fKn = 0.50 * payTon * 9.81;
+      fDesc = `50 % × ${dkNum(payTon, 1)} t × 9,81 = ${dkNum(fKn, 2)} kN (maks. nyttelast ${dkNum(payTon, 1)} t)`;
+    } else if (currentConfig.frontWallType === "L") {
+      fKn = Math.min(0.40 * payTon * 9.81, 50.0);
+      fDesc = `min(40 % × P; 5.000 daN) = ${dkNum(fKn, 2)} kN`;
+    } else {
+      fKn = (currentConfig.frontWallCustomDaN || 0) * 0.01;
+      fDesc = `${(currentConfig.frontWallCustomDaN || 0).toLocaleString('da-DK')} daN = ${dkNum(fKn, 2)} kN`;
+    }
+    const resStr = res.breakdown.capBlockFwd === 999 ? "Fuld (∞)" : `${res.breakdown.capBlockFwd} t`;
+    blockLines.push(muEff >= 0.8
+      ? `Forsmæk (${currentConfig.frontWallType}): µ = ${muStr} ≥ 0,80 → <strong>Fuld (∞)</strong>`
+      : `Forsmæk (${currentConfig.frontWallType}): ${fDesc} → ${dkNum(fKn, 2)} / (9,81 × (0,80 − ${muStr})) = <strong>${resStr}</strong>`);
+  }
+  if (currentConfig.sideWallType && currentConfig.sideWallType !== "none" && currentConfig.sideWallType !== "L_curtain") {
+    let fKn = 0;
+    if (currentConfig.sideWallType === "XL") fKn = 0.40 * payTon * 9.81;
+    else if (currentConfig.sideWallType === "L_box" || currentConfig.sideWallType === "L") fKn = 0.30 * payTon * 9.81;
+    else fKn = (currentConfig.sideWallCustomDaN || 0) * 0.01;
+    const resStr = res.breakdown.capBlockSide === 999 ? "Fuld (∞)" : `${res.breakdown.capBlockSide} t`;
+    blockLines.push(muEff >= 0.5
+      ? `Sidevæg (${currentConfig.sideWallType}): µ = ${muStr} ≥ 0,50 → <strong>Fuld (∞)</strong>`
+      : `Sidevæg (${currentConfig.sideWallType}): ${dkNum(fKn, 2)} kN / (9,81 × (0,50 − ${muStr})) = <strong>${resStr}</strong>`);
+  }
+  if (currentConfig.rearWallType && currentConfig.rearWallType !== "none") {
+    let fKn = 0;
+    if (currentConfig.rearWallType === "XL") fKn = 0.30 * payTon * 9.81;
+    else if (currentConfig.rearWallType === "L") fKn = Math.min(0.25 * payTon * 9.81, 31.0);
+    else fKn = (currentConfig.rearWallCustomDaN || 0) * 0.01;
+    const resStr = res.breakdown.capBlockBack === 999 ? "Fuld (∞)" : `${res.breakdown.capBlockBack} t`;
+    blockLines.push(muEff >= 0.5
+      ? `Bagvæg (${currentConfig.rearWallType}): µ = ${muStr} ≥ 0,50 → <strong>Fuld (∞)</strong>`
+      : `Bagvæg (${currentConfig.rearWallType}): ${dkNum(fKn, 2)} kN / (9,81 × (0,50 − ${muStr})) = <strong>${resStr}</strong>`);
+  }
+  if (blockLines.length > 0) {
+    calcStepBoxes.push(`
+      <div class="calc-step-box">
+        <div class="calc-step-title">EN 12642 Blokering (Nyttelast P = ${dkNum(payTon, 1)} t, µ = ${muStr})</div>
+        ${blockLines.map(l => `<div class="calc-step-formula">${l}</div>`).join("")}
+      </div>
+    `);
+  }
+
+  // Kæpstokke mellemregning (Ark 2)
+  if (currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0 && res.breakdown.kaepstokBC_daN > 0 && currentConfig.kaepstokkeGapUnder15 !== false) {
+    const isSide = currentConfig.kaepstokkeDirection === "side";
+    const cxy = isSide ? 0.5 : 0.8;
+    const bcDaN = res.breakdown.kaepstokBC_daN;
+    const bcKn = dkNum(bcDaN * 0.01, 2);
+    const armStr = dkNum(res.breakdown.kaepstokArm, 2);
+    const capVal = isSide ? res.breakdown.capKaepstokSide : res.breakdown.capKaepstokFwd;
+    const capStr = capVal === 999 ? "Fuld (∞)" : `${capVal} t`;
+    const tonLine = muEff >= cxy
+      ? `${isSide ? 'Sidelæns (0,5g)' : 'Fremad (0,8g)'}: Friktion µ = ${muStr} ≥ ${dkNum(cxy, 2)} → <strong>Fuld (∞)</strong>`
+      : `${isSide ? 'Sidelæns (0,5g)' : 'Fremad (0,8g)'}: ${bcKn} kN / (9,81 × (${dkNum(cxy, 2)} − ${muStr})) = <strong>${capStr}</strong>`;
+    calcStepBoxes.push(`
+      <div class="calc-step-box">
+        <div class="calc-step-title">Kæpstokke – Ark 2 (${currentConfig.kaepstokkeCount} stk, RBC = ${currentConfig.kaepstokkeRBC} daN, arm = ${armStr} m)</div>
+        <div class="calc-step-formula">BC = (${currentConfig.kaepstokkeRBC} × ${dkNum(currentConfig.kaepstokkeTestHeight || 1, 1)} × ${currentConfig.kaepstokkeCount}) / (${armStr} × 2) = <strong>${bcDaN.toLocaleString('da-DK')} daN</strong> (${bcKn} kN)</div>
+        <div class="calc-step-formula">${tonLine}</div>
+      </div>
+    `);
+  }
+
+  // Loopsurring mellemregning (Kap. 5.5.3)
+  if (currentConfig.loopActive && currentConfig.loopPairs > 0) {
+    const p = currentConfig.loopPairs;
+    const a = currentConfig.loopAlpha;
+    const fLoopDaN = res.breakdown.loopEffectiveForce_daN;
+    const fLoopKn = dkNum(fLoopDaN * 0.01, 2);
+    const line = (0.5 - muEff * fMuVal) <= 0
+      ? `Sidelæns (0,5g): Friktion µ × f_µ ≥ 0,50 → <strong>Fuld (∞)</strong>`
+      : `Sidelæns (0,5g): (${p} × ${fLoopKn} kN × (cos(${a}°) + ${muStr} × ${dkNum(fMuVal, 2)} × sin(${a}°))) / (9,81 × (0,50 − ${muStr} × ${dkNum(fMuVal, 2)})) = <strong>${res.breakdown.capLoopSide} t</strong>`;
+    calcStepBoxes.push(`
+      <div class="calc-step-box">
+        <div class="calc-step-title">Loopsurring – Kap. 5.5.3 (${p} par, F_loop = ${fLoopDaN.toLocaleString('da-DK')} daN, f_µ = ${fMuStr})</div>
+        <div class="calc-step-formula">${line}</div>
+      </div>
+    `);
+  }
+
+  // Direkte / Diagonalsurring mellemregning
+  if (currentConfig.directActive && currentConfig.directCount > 0) {
+    const nDir = currentConfig.directCount / 2.0;
+    const a = currentConfig.directAlpha;
+    const b = currentConfig.directBeta;
+    const effLC = res.breakdown.directLC_effective;
+    const frKn = dkNum(effLC * 0.01, 2);
+    const muFwdEff = dkNum((muEff * fMuVal) / 1.25, 3);
+    const muSideEff = dkNum((muEff * fMuVal) / 1.1, 3);
+    const fwdStr = res.breakdown.capDirectFwd === 999 ? "Fuld (∞)" : `${res.breakdown.capDirectFwd} t`;
+    const sideStr = res.breakdown.capDirectSide === 999 ? "Fuld (∞)" : `${res.breakdown.capDirectSide} t`;
+    const backStr = res.breakdown.capDirectBack === 999 ? "Fuld (∞)" : `${res.breakdown.capDirectBack} t`;
+    calcStepBoxes.push(`
+      <div class="calc-step-box">
+        <div class="calc-step-title">Direkte surring (${currentConfig.directCount} stk → ${dkNum(nDir, 1)} virksomme pr. retning, LC_eff = ${effLC.toLocaleString('da-DK')} daN)</div>
+        <div class="calc-step-formula">Fremad (0,8g): (${dkNum(nDir, 1)} × ${frKn} kN × (cos(${a}°)×cos(${b}°) + ${muFwdEff}×sin(${a}°))) / (9,81 × (0,80 − ${muFwdEff})) = <strong>${fwdStr}</strong></div>
+        <div class="calc-step-formula">Side (0,5g): (${dkNum(nDir, 1)} × ${frKn} kN × (cos(${a}°)×sin(${b}°) + ${muSideEff}×sin(${a}°))) / (9,81 × (0,50 − ${muSideEff})) = <strong>${sideStr}</strong></div>
+        <div class="calc-step-formula">Bagud (0,5g): (${dkNum(nDir, 1)} × ${frKn} kN × (cos(${a}°)×cos(${b}°) + ${muSideEff}×sin(${a}°))) / (9,81 × (0,50 − ${muSideEff})) = <strong>${backStr}</strong></div>
+      </div>
+    `);
+  }
+
+  const calcStepsHtml = calcStepBoxes.length > 0
+    ? `<div class="calc-steps-wrap">
+         <div style="font-weight:800; color:var(--text-main); margin-bottom:4px;">5. Mellemregninger med dine tal (DS/EN 12195-1 &amp; EN 12642):</div>
+         <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Alle ton-resultater er afrundet nedad i den sikre retning (1 kN = 100 daN, g = 9,81 m/s²).</div>
+         ${calcStepBoxes.join("")}
+       </div>`
+    : `<div class="calc-steps-wrap">
+         <div style="font-size:0.8rem; color:var(--text-muted);">Slå en sikringsmetode til (punkt 3–7) for at se de præcise mellemregninger med dine tal her.</div>
+       </div>`;
+
   const eqText = `
     <div style="margin-bottom:0.75rem;">
       <div style="font-weight:700; color:var(--text-main); margin-bottom:2px;">1. Fremadrettet regnestykke (0,8g ved hård opbremsning):</div>
@@ -9157,6 +9368,8 @@ function calculateAndRender() {
         ${currentConfig.springCount > 0 ? `<br><span style="color:var(--primary-light);">ℹ️ Grimesurring foran bidrager fremad (+${res.breakdown.capSpringFwd} t).</span>` : ''}
       </div>
     </div>
+
+    ${calcStepsHtml}
   `;
   const eqEl = document.getElementById("eqFwdText");
   if (eqEl) eqEl.innerHTML = eqText;

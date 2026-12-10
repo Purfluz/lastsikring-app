@@ -3567,7 +3567,11 @@ footer {
                 <div class="input-row" style="margin-top:var(--space-2);">
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeCount">Antal kæpstokke</label>
-                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="kaepstokkeCount" class="form-input" value="2">
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-target="kaepstokkeCount" data-step="-1" title="Træk 1 fra">−</button>
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="kaepstokkeCount" class="stepper-val" value="2">
+                      <button type="button" class="stepper-btn" data-target="kaepstokkeCount" data-step="1" title="Læg 1 til">+</button>
+                    </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeDirection">Blokeringsretning</label>
@@ -3613,7 +3617,7 @@ footer {
                     </div>
                   </div>
                   <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-                    Formel jf. Ark 2 & bøjningsmoment: <code>BC = (RBC × Testhøjde × Antal) / Arm</code>. Omregningsfaktor: <span id="kaepstokkeFactorDisplay" style="font-weight:600;">0,0</span> (svarende til miniguiden side 5).
+                    Formel jf. Ark 2 & bøjningsmoment: <code>BC = (RBC × Testhøjde × Antal) / (Arm × 2)</code>. Omregningsfaktor: <span id="kaepstokkeFactorDisplay" style="font-weight:600;">0,0</span> (svarende til miniguiden side 5).
                   </div>
 
                   <!-- Fuld integreret opslagstabel fra Miniguiden Side 5 -->
@@ -6296,7 +6300,9 @@ class CargoSecuringEngine {
       return { arm: 1.0, BC_daN: 0, factor: 0, capacityTon: 0 };
     }
     const arm = loadType === "uniform" ? Math.max(0.1, cargoH / 2.0) : Math.max(0.1, pointH);
-    const rawBC = (RBC * testH * count) / arm;
+    // Jf. Ark 2: RBC er angivet ved jævnt fordelt last over testhøjden (tyngdepunkt = testhøjde / 2)
+    // Derfor er BC = (RBC * Testhøjde * Antal) / (Arm * 2)
+    const rawBC = (RBC * testH * count) / (arm * 2.0);
     const maxPocket = count * 10000; // max grænse for stiklommer
     const BC_daN = Math.min(rawBC, maxPocket);
     const factor = BC_daN / 1000.0;
@@ -7832,9 +7838,15 @@ function initInputs() {
       if (isInt) {
         currentConfig[key] = parseDanishInt(el.value);
         if (key === "kaepstokkeCount") {
+          if (currentConfig.kaepstokkeCount > 0) {
+            lastKaepstokkeCount = currentConfig.kaepstokkeCount;
+          }
           currentConfig.kaepstokkeActive = currentConfig.kaepstokkeCount > 0 && currentConfig.kaepstokkeProfile !== "none";
-          setChecked("kaepstokkeCheck", currentConfig.kaepstokkeActive);
-          setSectionState("kaepstokkeSectionBox", currentConfig.kaepstokkeActive);
+          // Lad menuen forblive åben mens brugeren redigerer eller stepper antal (lukkes kun via den blå glide-knap eller profil = Ingen)
+          if (currentConfig.kaepstokkeActive) {
+            setChecked("kaepstokkeCheck", true);
+            setSectionState("kaepstokkeSectionBox", true);
+          }
         }
       } else if (isDec) {
         currentConfig[key] = parseDanishDecimal(el.value);
@@ -7922,8 +7934,10 @@ function initInputs() {
     const countEl = document.getElementById("springCount");
     const checkEl = document.getElementById("springCheck");
     if (countEl && !fromInput) countEl.value = cnt;
-    if (checkEl) checkEl.checked = cnt > 0;
-    setSectionState("springFieldsContainer", cnt > 0);
+    if (!fromInput || cnt > 0) {
+      if (checkEl) checkEl.checked = cnt > 0;
+      setSectionState("springFieldsContainer", cnt > 0);
+    }
     calculateAndRender();
   }
 
@@ -7935,8 +7949,10 @@ function initInputs() {
     const countEl = document.getElementById("overTopCount");
     const checkEl = document.getElementById("overTopCheck");
     if (countEl && !fromInput) countEl.value = cnt;
-    if (checkEl) checkEl.checked = cnt > 0;
-    setSectionState("overTopFieldsContainer", cnt > 0);
+    if (!fromInput || cnt > 0) {
+      if (checkEl) checkEl.checked = cnt > 0;
+      setSectionState("overTopFieldsContainer", cnt > 0);
+    }
     calculateAndRender();
   }
 
@@ -7948,8 +7964,10 @@ function initInputs() {
     const countEl = document.getElementById("directCount");
     const checkEl = document.getElementById("directCheck");
     if (countEl && !fromInput) countEl.value = cnt;
-    if (checkEl) checkEl.checked = cnt > 0;
-    setSectionState("directFieldsContainer", cnt > 0);
+    if (!fromInput || cnt > 0) {
+      if (checkEl) checkEl.checked = cnt > 0;
+      setSectionState("directFieldsContainer", cnt > 0);
+    }
     calculateAndRender();
   }
 
@@ -7961,8 +7979,10 @@ function initInputs() {
     const countEl = document.getElementById("loopPairs");
     const checkEl = document.getElementById("loopCheck");
     if (countEl && !fromInput) countEl.value = pairs;
-    if (checkEl) checkEl.checked = pairs > 0;
-    setSectionState("loopFieldsContainer", pairs > 0);
+    if (!fromInput || pairs > 0) {
+      if (checkEl) checkEl.checked = pairs > 0;
+      setSectionState("loopFieldsContainer", pairs > 0);
+    }
     calculateAndRender();
   }
 
@@ -8488,7 +8508,10 @@ function calculateAndRender() {
       kaepBadge.style.background = "rgba(100, 116, 139, 0.2)";
       kaepBadge.style.color = "var(--text-dim)";
       kaepBadge.style.borderColor = "transparent";
-      setChecked("kaepstokkeCheck", false);
+      const kaepCard = document.getElementById("kaepstokkeCard");
+      if (!kaepCard || kaepCard.classList.contains("is-collapsed")) {
+        setChecked("kaepstokkeCheck", false);
+      }
       if (kaepBox) {
         kaepBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
         kaepBox.style.background = "#F8FAFC";

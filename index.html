@@ -998,21 +998,23 @@ input[inputmode="decimal"].form-input {
   font-size: 1.18rem !important;
 }
 
-/* Moderne runde blå nummer-badges (Apple iOS Pro) */
+/* Moderne runde blå nummer-badges (Apple iOS Pro — tydelige og optisk afbalancerede) */
 .step-num-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #007AFF;
+  background: linear-gradient(135deg, #007AFF 0%, #0058CC 100%);
   color: #FFFFFF;
-  font-size: 0.9rem;
+  font-size: 1.45rem;
+  line-height: 1;
   font-weight: 800;
   flex-shrink: 0;
-  margin-right: 6px;
-  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.25);
+  margin-right: 4px;
+  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.32);
+  letter-spacing: -0.02em;
 }
 
 .card-title {

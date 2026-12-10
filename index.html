@@ -701,18 +701,30 @@ main {
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
-input[type="number"].form-input {
+input[type="number"].form-input,
+input[inputmode="numeric"].form-input,
+input[inputmode="decimal"].form-input {
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text-main);
 }
 
-.dim-input-row input[type="number"].form-input {
+.dim-input-row {
+  align-items: end;
+}
+
+.dim-input-row .form-label {
+  justify-content: center;
   text-align: center;
+}
+
+.dim-input-row input[type="number"].form-input,
+.dim-input-row input[inputmode="decimal"].form-input,
+.dim-input-row input.form-input {
+  text-align: center !important;
   font-size: 1.42rem;
-  padding-left: 0.4rem;
-  padding-right: 0.4rem;
+  padding: 0.65rem 0.25rem !important;
 }
 
 .form-input:hover, .form-select:hover {
@@ -2561,6 +2573,20 @@ footer {
   .dim-input-row {
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 8px !important;
+    align-items: end !important;
+  }
+
+  .dim-input-row .form-label {
+    font-size: 0.82rem !important;
+    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #btnNewCalcHeader {
+    white-space: nowrap;
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.74rem !important;
   }
 
   .form-group {
@@ -2584,13 +2610,17 @@ footer {
     background: #FFFFFF !important;
   }
 
-  input[type="number"].form-input {
+  input[type="number"].form-input,
+  input[inputmode="numeric"].form-input,
+  input[inputmode="decimal"].form-input {
     font-size: 1.38rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.02em !important;
   }
 
-  .dim-input-row input[type="number"].form-input {
+  .dim-input-row input[type="number"].form-input,
+  .dim-input-row input[inputmode="decimal"].form-input,
+  .dim-input-row input.form-input {
     text-align: center !important;
     font-size: 1.45rem !important;
     padding-left: 0.3rem !important;
@@ -3202,7 +3232,7 @@ footer {
               </label>
               <div class="stepper">
                 <button class="stepper-btn" data-target="weightInput" data-step="-500">−</button>
-                <input type="number" id="weightInput" class="stepper-val form-input" value="10000" min="0" step="100">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="weightInput" class="stepper-val form-input" value="10000">
                 <button class="stepper-btn" data-target="weightInput" data-step="500">+</button>
               </div>
             </div>
@@ -3210,15 +3240,15 @@ footer {
             <div class="input-row dim-input-row">
               <div class="form-group">
                 <label class="form-label">Længde L (m)</label>
-                <input type="number" id="dimL" class="form-input" value="1.0" step="0.1" min="0.1">
+                <input type="text" inputmode="decimal" autocomplete="off" id="dimL" class="form-input" value="1,0">
               </div>
               <div class="form-group">
                 <label class="form-label">Bredde B (m)</label>
-                <input type="number" id="dimB" class="form-input" value="1.0" step="0.1" min="0.1">
+                <input type="text" inputmode="decimal" autocomplete="off" id="dimB" class="form-input" value="1,0">
               </div>
               <div class="form-group">
                 <label class="form-label">Højde H (m)</label>
-                <input type="number" id="dimH" class="form-input" value="1.0" step="0.1" min="0.1">
+                <input type="text" inputmode="decimal" autocomplete="off" id="dimH" class="form-input" value="1,0">
               </div>
             </div>
           </div>
@@ -3272,20 +3302,20 @@ footer {
                   <label class="form-label" for="overTopCount">Antal surringer</label>
                   <div class="stepper">
                     <button type="button" class="stepper-btn" data-target="overTopCount" data-step="-1" title="Træk 1 fra">−</button>
-                    <input type="number" id="overTopCount" class="stepper-val" value="2" min="0" max="50" step="1">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="overTopCount" class="stepper-val" value="2">
                     <button type="button" class="stepper-btn" data-target="overTopCount" data-step="1" title="Læg 1 til">+</button>
                   </div>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="overTopAlpha">Vinkel α (°)</label>
                   <div class="angle-input-wrap">
-                    <input type="number" id="overTopAlpha" class="form-input" value="75" min="30" max="90">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="overTopAlpha" class="form-input" value="75">
                     <button type="button" class="angle-level-btn" id="btnOpenInclinometerOverTop" data-incline-target="overTopAlpha" title="Mål vinkel med telefonens vaterpas / vinkelmåler" aria-label="Mål vinkel med telefonens vaterpas">🧭</button>
                   </div>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="overTopSTF">S_TF (daN)</label>
-                  <input type="number" id="overTopSTF" class="form-input" value="400" step="50">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="overTopSTF" class="form-input" value="400">
                 </div>
               </div>
               <div class="help-text">
@@ -3317,7 +3347,7 @@ footer {
             <div id="blockFieldsContainer">
               <div class="form-group">
                 <label class="form-label" for="payloadInput">Trailerens Nyttelast P (kg)</label>
-                <input type="number" id="payloadInput" class="form-input" value="24000" min="1000" step="1000">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="payloadInput" class="form-input" value="24000">
                 <div class="help-text">
                   Bruges til beregning af procentuel vægstyrke jf. EN 12642 (side 15-18).
                 </div>
@@ -3340,7 +3370,7 @@ footer {
                     <option value="custom">Brugerdefineret certifikatstyrke (daN)</option>
                   </select>
                   <div id="frontCustomGroup" style="display:none; margin-top:var(--space-2);">
-                    <input type="number" id="frontCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="5000">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="frontCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="5000">
                   </div>
                   <!-- 15 cm Hulrum Checkbox & Advarsel for Forsmæk -->
                   <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
@@ -3373,7 +3403,7 @@ footer {
                     <option value="custom">Brugerdefineret certifikatstyrke (daN)</option>
                   </select>
                   <div id="sideCustomGroup" style="display:none; margin-top:var(--space-2);">
-                    <input type="number" id="sideCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="3000">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="sideCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="3000">
                   </div>
                 </div>
               </div>
@@ -3395,7 +3425,7 @@ footer {
                     <option value="custom">Brugerdefineret certifikatstyrke (daN)</option>
                   </select>
                   <div id="rearCustomGroup" style="display:none; margin-top:var(--space-2);">
-                    <input type="number" id="rearCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="3100">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="rearCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="3100">
                   </div>
                 </div>
               </div>
@@ -3455,7 +3485,7 @@ footer {
                 <div class="input-row" style="margin-top:var(--space-2);">
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeCount">Antal kæpstokke</label>
-                    <input type="number" id="kaepstokkeCount" class="form-input" value="2" min="0" max="20" step="1">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="kaepstokkeCount" class="form-input" value="2">
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeDirection">Blokeringsretning</label>
@@ -3466,7 +3496,7 @@ footer {
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeRBC">Nominel styrke RBC (daN ved 1 m)</label>
-                    <input type="number" id="kaepstokkeRBC" class="form-input" value="1200" step="50">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="kaepstokkeRBC" class="form-input" value="1200">
                   </div>
                 </div>
 
@@ -3481,11 +3511,11 @@ footer {
                   </div>
                   <div id="kaepstokkeHeightGroup" class="form-group" style="display:none;">
                     <label class="form-label" for="kaepstokkeHeight">Trykpunkt højde over ladbund (m)</label>
-                    <input type="number" id="kaepstokkeHeight" class="form-input" value="0.5" min="0.1" max="3.0" step="0.1">
+                    <input type="text" inputmode="decimal" autocomplete="off" id="kaepstokkeHeight" class="form-input" value="0,5">
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeTestHeight">Testhøjde (TÜV standard)</label>
-                    <input type="number" id="kaepstokkeTestHeight" class="form-input" value="1.0" min="0.5" max="2.0" step="0.1" readonly style="background:var(--bg-input-disabled, #f1f5f9); color:var(--text-muted);">
+                    <input type="text" inputmode="decimal" autocomplete="off" id="kaepstokkeTestHeight" class="form-input" value="1,0" readonly style="background:var(--bg-input-disabled, #f1f5f9); color:var(--text-muted);">
                   </div>
                 </div>
 
@@ -3595,27 +3625,27 @@ footer {
                     <label class="form-label" for="springCount">Antal grimer</label>
                     <div class="stepper">
                       <button type="button" class="stepper-btn" data-target="springCount" data-step="-1" title="Træk 1 fra">−</button>
-                      <input type="number" id="springCount" class="stepper-val" value="0" min="0" max="20" step="1">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springCount" class="stepper-val" value="0">
                       <button type="button" class="stepper-btn" data-target="springCount" data-step="1" title="Læg 1 til">+</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="springAlpha">Vinkel α (lad °)</label>
                     <div class="angle-input-wrap">
-                      <input type="number" id="springAlpha" class="form-input" value="39" max="45">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springAlpha" class="form-input" value="39">
                       <button type="button" class="angle-level-btn btn-open-inclinometer" id="btnOpenInclinometerSpring" data-incline-target="springAlpha" title="Mål vinkel α med telefonens vaterpas / vinkelmåler" aria-label="Mål vinkel α med telefonens vaterpas">🧭</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="springBeta">Vinkel β (længde °)</label>
                     <div class="angle-input-wrap">
-                      <input type="number" id="springBeta" class="form-input" value="35" max="45">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springBeta" class="form-input" value="35">
                       <button type="button" class="angle-level-btn" data-angle-target="beta" title="Se hvordan vinkel β måles" aria-label="Se hvordan vinkel β måles">📐</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="springLC">Bånd LC lige træk (daN)</label>
-                    <input type="number" id="springLC" class="form-input" value="2000" step="500" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
                   </div>
                 </div>
 
@@ -3635,7 +3665,7 @@ footer {
                   </div>
                   <div class="form-group" style="flex:1;">
                     <label class="form-label" for="springEyeLC">Maks. LC pr. øje (daN)</label>
-                    <input type="number" id="springEyeLC" class="form-input" value="2000" min="500" step="100">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springEyeLC" class="form-input" value="2000">
                   </div>
                 </div>
 
@@ -3670,20 +3700,20 @@ footer {
                     <label class="form-label" for="loopPairs">Antal par (1 par = 2 bånd)</label>
                     <div class="stepper">
                       <button type="button" class="stepper-btn" data-target="loopPairs" data-step="-1" title="Træk 1 par fra">−</button>
-                      <input type="number" id="loopPairs" class="stepper-val" value="0" min="0" max="20" step="1">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopPairs" class="stepper-val" value="0">
                       <button type="button" class="stepper-btn" data-target="loopPairs" data-step="1" title="Læg 1 par til">+</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="loopAlpha">Vinkel α (lad °)</label>
                     <div class="angle-input-wrap">
-                      <input type="number" id="loopAlpha" class="form-input" value="30" min="0" max="65">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopAlpha" class="form-input" value="30">
                       <button type="button" class="angle-level-btn btn-open-inclinometer" id="btnOpenInclinometerLoop" data-incline-target="loopAlpha" title="Mål vinkel α med telefonens vaterpas / vinkelmåler" aria-label="Mål vinkel α med telefonens vaterpas">🧭</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="loopLC">Bånd LC lige træk (daN)</label>
-                    <input type="number" id="loopLC" class="form-input" value="2000" step="500" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="loopEyeMode">Fastgørelse pr. loop</label>
@@ -3710,7 +3740,7 @@ footer {
                   </div>
                   <div class="form-group" style="flex:1;">
                     <label class="form-label" for="loopEyeLC">Maks. LC pr. øje (daN)</label>
-                    <input type="number" id="loopEyeLC" class="form-input" value="2000" min="500" step="100">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopEyeLC" class="form-input" value="2000">
                   </div>
                 </div>
 
@@ -3748,25 +3778,25 @@ footer {
                     <label class="form-label" for="directCount">Antal surringer</label>
                     <div class="stepper">
                       <button type="button" class="stepper-btn" data-target="directCount" data-step="-2" title="Træk 2 fra">−</button>
-                      <input type="number" id="directCount" class="stepper-val" value="0" min="0" max="20" step="2">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directCount" class="stepper-val" value="0">
                       <button type="button" class="stepper-btn" data-target="directCount" data-step="2" title="Læg 2 til">+</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="directLC">Bånd/kæde LC lige træk (daN)</label>
-                    <input type="number" id="directLC" class="form-input" value="4000" step="500" title="Aflæs LC for lige træk på det blå mærke">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directLC" class="form-input" value="4000" title="Aflæs LC for lige træk på det blå mærke">
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="directAlpha">Vinkel α (lad °)</label>
                     <div class="angle-input-wrap">
-                      <input type="number" id="directAlpha" class="form-input" value="30" min="10" max="65">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directAlpha" class="form-input" value="30">
                       <button type="button" class="angle-level-btn btn-open-inclinometer" id="btnOpenInclinometerDirect" data-incline-target="directAlpha" title="Mål vinkel α med telefonens vaterpas / vinkelmåler" aria-label="Mål vinkel α med telefonens vaterpas">🧭</button>
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="directBeta">Vinkel β (længde °)</label>
                     <div class="angle-input-wrap">
-                      <input type="number" id="directBeta" class="form-input" value="30" min="10" max="65">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directBeta" class="form-input" value="30">
                       <button type="button" class="angle-level-btn" data-direct-angle-target="beta" title="Se hvordan vinkel β måles" aria-label="Se hvordan vinkel β måles">📐</button>
                     </div>
                   </div>
@@ -3788,7 +3818,7 @@ footer {
                   </div>
                   <div class="form-group" style="flex:1;">
                     <label class="form-label" for="directEyeLC">Maks. LC pr. øje (daN)</label>
-                    <input type="number" id="directEyeLC" class="form-input" value="2000" min="500" step="100">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directEyeLC" class="form-input" value="2000">
                   </div>
                 </div>
 
@@ -3892,11 +3922,11 @@ footer {
           </div>
           <div class="form-group">
             <label class="form-label">Trailerens nyttelast (kg)</label>
-            <input type="number" id="palPayload" class="form-input" value="24000" step="1000">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="palPayload" class="form-input" value="24000">
           </div>
           <div class="form-group">
             <label class="form-label">Friktionsfaktor µ mod ladbund</label>
-            <input type="number" id="palMu" class="form-input" value="0.30" step="0.05">
+            <input type="text" inputmode="decimal" autocomplete="off" id="palMu" class="form-input" value="0,30">
           </div>
         </div>
 
@@ -4607,11 +4637,11 @@ footer {
             <div class="tape-calc-row" style="grid-template-columns: 1fr 1fr;">
               <div class="form-group">
                 <label class="form-label" for="tapeBetaB"><span style="color:#e11d48; font-weight:800;">● B:</span> Afstand ud til kantprofil (cm)</label>
-                <input type="number" id="tapeBetaB" class="form-input" value="60" min="0" max="200" step="5">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="tapeBetaB" class="form-input" value="60">
               </div>
               <div class="form-group">
                 <label class="form-label" for="tapeBetaL"><span style="color:#059669; font-weight:800;">● L:</span> Længde bagud langs ladet (cm)</label>
-                <input type="number" id="tapeBetaL" class="form-input" value="125" min="10" max="500" step="5">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="tapeBetaL" class="form-input" value="125">
               </div>
             </div>
             <div class="tape-calc-result">
@@ -4764,11 +4794,11 @@ footer {
             <div class="tape-calc-row" style="grid-template-columns: 1fr 1fr;">
               <div class="form-group">
                 <label class="form-label" for="tapeDirectBetaB"><span style="color:#e11d48; font-weight:800;">● B:</span> Tværmål til kant (cm)</label>
-                <input type="number" id="tapeDirectBetaB" class="form-input" value="90" min="10" max="300" step="5">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="tapeDirectBetaB" class="form-input" value="90">
               </div>
               <div class="form-group">
                 <label class="form-label" for="tapeDirectBetaL"><span style="color:#059669; font-weight:800;">● L:</span> Længde langs ladet (cm)</label>
-                <input type="number" id="tapeDirectBetaL" class="form-input" value="155" min="10" max="500" step="5">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="tapeDirectBetaL" class="form-input" value="155">
               </div>
             </div>
             <div class="tape-calc-result">
@@ -7424,9 +7454,40 @@ function toggleCustomGroup(selectId, groupId) {
   }
 }
 
+// Dansk tal-parsing: forhindrer at "10.500" bliver til 10,5 kg og tillader både komma og punktum i metermål
+function parseDanishInt(val) {
+  if (typeof val === "number") return isFinite(val) ? Math.round(val) : 0;
+  const cleaned = String(val ?? "").replace(/[^\d]/g, "");
+  if (!cleaned) return 0;
+  return parseInt(cleaned, 10) || 0;
+}
+
+function parseDanishDecimal(val) {
+  if (typeof val === "number") return isFinite(val) ? val : 0;
+  let s = String(val ?? "").trim().replace(/\s+/g, "");
+  if (!s) return 0;
+  s = s.replace(/,/g, ".");
+  const parts = s.split(".");
+  if (parts.length > 2) {
+    s = parts.slice(0, -1).join("") + "." + parts[parts.length - 1];
+  }
+  const num = parseFloat(s);
+  return isFinite(num) ? num : 0;
+}
+
+function formatDanishDecimalInput(val) {
+  if (val === null || val === undefined || val === "") return "";
+  return String(val).replace(".", ",");
+}
+
 function setVal(id, val) {
   const el = document.getElementById(id);
-  if (el) el.value = val;
+  if (!el) return;
+  if (el.getAttribute("inputmode") === "decimal") {
+    el.value = formatDanishDecimalInput(val);
+  } else {
+    el.value = val;
+  }
 }
 function setChecked(id, checked) {
   const el = document.getElementById(id);
@@ -7436,47 +7497,49 @@ function setChecked(id, checked) {
 // Input lyttere
 function initInputs() {
   const inputs = [
-    { id: "weightInput", key: "weightKg", isNum: true },
-    { id: "dimL", key: "L", isNum: true },
-    { id: "dimB", key: "B", isNum: true },
-    { id: "dimH", key: "H", isNum: true },
-    { id: "payloadInput", key: "payloadKg", isNum: true },
+    { id: "weightInput", key: "weightKg", isInt: true },
+    { id: "dimL", key: "L", isDec: true },
+    { id: "dimB", key: "B", isDec: true },
+    { id: "dimH", key: "H", isDec: true },
+    { id: "payloadInput", key: "payloadKg", isInt: true },
     { id: "cleanCheck", key: "isClean", isCheck: true },
     { id: "rubberCheck", key: "isRubber", isCheck: true },
     { id: "frontWallGapCheck", key: "frontWallGapUnder15", isCheck: true },
     { id: "kaepstokkeGapCheck", key: "kaepstokkeGapUnder15", isCheck: true },
 
     { id: "frontWallType", key: "frontWallType" },
-    { id: "frontCustomDaN", key: "frontWallCustomDaN", isNum: true },
+    { id: "frontCustomDaN", key: "frontWallCustomDaN", isInt: true },
     { id: "sideWallType", key: "sideWallType" },
-    { id: "sideCustomDaN", key: "sideWallCustomDaN", isNum: true },
+    { id: "sideCustomDaN", key: "sideWallCustomDaN", isInt: true },
     { id: "rearWallType", key: "rearWallType" },
-    { id: "rearCustomDaN", key: "rearWallCustomDaN", isNum: true },
+    { id: "rearCustomDaN", key: "rearWallCustomDaN", isInt: true },
 
-    { id: "overTopAlpha", key: "overTopAlpha", isNum: true },
-    { id: "overTopSTF", key: "overTopSTF", isNum: true },
-    { id: "springAlpha", key: "springAlpha", isNum: true },
-    { id: "springBeta", key: "springBeta", isNum: true },
-    { id: "springLC", key: "springLC", isNum: true },
+    { id: "overTopAlpha", key: "overTopAlpha", isInt: true },
+    { id: "overTopSTF", key: "overTopSTF", isInt: true },
+    { id: "springAlpha", key: "springAlpha", isInt: true },
+    { id: "springBeta", key: "springBeta", isInt: true },
+    { id: "springLC", key: "springLC", isInt: true },
 
-    { id: "loopAlpha", key: "loopAlpha", isNum: true },
-    { id: "loopLC", key: "loopLC", isNum: true },
+    { id: "loopAlpha", key: "loopAlpha", isInt: true },
+    { id: "loopLC", key: "loopLC", isInt: true },
     { id: "loopEyeMode", key: "loopEyeMode" },
 
-    { id: "directAlpha", key: "directAlpha", isNum: true },
-    { id: "directBeta", key: "directBeta", isNum: true },
-    { id: "directLC", key: "directLC", isNum: true }
+    { id: "directAlpha", key: "directAlpha", isInt: true },
+    { id: "directBeta", key: "directBeta", isInt: true },
+    { id: "directLC", key: "directLC", isInt: true }
   ];
 
-  inputs.forEach(({ id, key, isNum, isCheck }) => {
+  inputs.forEach(({ id, key, isInt, isDec, isCheck }) => {
     const el = document.getElementById(id);
     if (!el) return;
     const evt = isCheck ? "change" : "input";
     el.addEventListener(evt, () => {
       if (isCheck) {
         currentConfig[key] = el.checked;
-      } else if (isNum) {
-        currentConfig[key] = parseFloat(el.value) || 0;
+      } else if (isInt) {
+        currentConfig[key] = parseDanishInt(el.value);
+      } else if (isDec) {
+        currentConfig[key] = parseDanishDecimal(el.value);
       } else {
         currentConfig[key] = el.value;
       }
@@ -7526,17 +7589,17 @@ function initInputs() {
     // Synkroniser trailerens øjer ensartet på tværs af Grime, Loop og Direkte surring
     currentConfig.springEyeType = val;
     currentConfig.springEyeLC = num;
-    if (springEyeLCInput) springEyeLCInput.value = num;
+    if (springEyeLCInput && source !== "spring-input") springEyeLCInput.value = num;
     if (springEyeSelect) springEyeSelect.value = val;
 
     currentConfig.loopEyeType = val;
     currentConfig.loopEyeLC = num;
-    if (loopEyeLCInput) loopEyeLCInput.value = num;
+    if (loopEyeLCInput && source !== "loop-input") loopEyeLCInput.value = num;
     if (loopEyeSelect) loopEyeSelect.value = val;
 
     currentConfig.directEyeType = val;
     currentConfig.directEyeLC = num;
-    if (directEyeLCInput) directEyeLCInput.value = num;
+    if (directEyeLCInput && source !== "direct-input") directEyeLCInput.value = num;
     if (directEyeSelect) directEyeSelect.value = val;
 
     currentConfig.lashingEyeLC = num;
@@ -7546,51 +7609,51 @@ function initInputs() {
   if (springEyeSelect) {
     springEyeSelect.addEventListener("change", () => {
       const val = springEyeSelect.value;
-      const num = val !== "custom" ? (parseFloat(val) || 2000) : (parseFloat(springEyeLCInput?.value) || 2000);
+      const num = val !== "custom" ? (parseDanishInt(val) || 2000) : (parseDanishInt(springEyeLCInput?.value) || 2000);
       syncEyeInputs("spring", val, num);
     });
   }
 
   if (springEyeLCInput) {
     springEyeLCInput.addEventListener("input", () => {
-      const num = parseFloat(springEyeLCInput.value) || 2000;
+      const num = parseDanishInt(springEyeLCInput.value) || 2000;
       const match = springEyeSelect ? Array.from(springEyeSelect.options).some(o => o.value === String(num)) : false;
       const val = match ? String(num) : "custom";
-      syncEyeInputs("spring", val, num);
+      syncEyeInputs("spring-input", val, num);
     });
   }
 
   if (loopEyeSelect) {
     loopEyeSelect.addEventListener("change", () => {
       const val = loopEyeSelect.value;
-      const num = val !== "custom" ? (parseFloat(val) || 2000) : (parseFloat(loopEyeLCInput?.value) || 2000);
+      const num = val !== "custom" ? (parseDanishInt(val) || 2000) : (parseDanishInt(loopEyeLCInput?.value) || 2000);
       syncEyeInputs("loop", val, num);
     });
   }
 
   if (loopEyeLCInput) {
     loopEyeLCInput.addEventListener("input", () => {
-      const num = parseFloat(loopEyeLCInput.value) || 2000;
+      const num = parseDanishInt(loopEyeLCInput.value) || 2000;
       const match = loopEyeSelect ? Array.from(loopEyeSelect.options).some(o => o.value === String(num)) : false;
       const val = match ? String(num) : "custom";
-      syncEyeInputs("loop", val, num);
+      syncEyeInputs("loop-input", val, num);
     });
   }
 
   if (directEyeSelect) {
     directEyeSelect.addEventListener("change", () => {
       const val = directEyeSelect.value;
-      const num = val !== "custom" ? (parseFloat(val) || 2000) : (parseFloat(directEyeLCInput?.value) || 2000);
+      const num = val !== "custom" ? (parseDanishInt(val) || 2000) : (parseDanishInt(directEyeLCInput?.value) || 2000);
       syncEyeInputs("direct", val, num);
     });
   }
 
   if (directEyeLCInput) {
     directEyeLCInput.addEventListener("input", () => {
-      const num = parseFloat(directEyeLCInput.value) || 2000;
+      const num = parseDanishInt(directEyeLCInput.value) || 2000;
       const match = directEyeSelect ? Array.from(directEyeSelect.options).some(o => o.value === String(num)) : false;
       const val = match ? String(num) : "custom";
-      syncEyeInputs("direct", val, num);
+      syncEyeInputs("direct-input", val, num);
     });
   }
 
@@ -7752,23 +7815,25 @@ function initInputs() {
   }
 
   const kaepFields = [
-    { id: "kaepstokkeCount", key: "kaepstokkeCount", isNum: true },
+    { id: "kaepstokkeCount", key: "kaepstokkeCount", isInt: true },
     { id: "kaepstokkeDirection", key: "kaepstokkeDirection" },
-    { id: "kaepstokkeRBC", key: "kaepstokkeRBC", isNum: true },
-    { id: "kaepstokkeHeight", key: "kaepstokkeHeight", isNum: true }
+    { id: "kaepstokkeRBC", key: "kaepstokkeRBC", isInt: true },
+    { id: "kaepstokkeHeight", key: "kaepstokkeHeight", isDec: true }
   ];
 
-  kaepFields.forEach(({ id, key, isNum }) => {
+  kaepFields.forEach(({ id, key, isInt, isDec }) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", () => {
-      if (isNum) {
-        currentConfig[key] = parseFloat(el.value) || 0;
+      if (isInt) {
+        currentConfig[key] = parseDanishInt(el.value);
         if (key === "kaepstokkeCount") {
           currentConfig.kaepstokkeActive = currentConfig.kaepstokkeCount > 0 && currentConfig.kaepstokkeProfile !== "none";
           setChecked("kaepstokkeCheck", currentConfig.kaepstokkeActive);
           setSectionState("kaepstokkeSectionBox", currentConfig.kaepstokkeActive);
         }
+      } else if (isDec) {
+        currentConfig[key] = parseDanishDecimal(el.value);
       } else {
         currentConfig[key] = el.value;
       }
@@ -7845,53 +7910,53 @@ function initInputs() {
   });
 
   // Synkroniseringsfunktioner for surringer
-  function setSpring(cnt) {
+  function setSpring(cnt, fromInput = false) {
     cnt = Math.max(0, Math.floor(cnt));
     if (cnt > 0) lastSpringCount = cnt;
     currentConfig.springCount = cnt;
     currentConfig.springActive = cnt > 0;
     const countEl = document.getElementById("springCount");
     const checkEl = document.getElementById("springCheck");
-    if (countEl) countEl.value = cnt;
+    if (countEl && !fromInput) countEl.value = cnt;
     if (checkEl) checkEl.checked = cnt > 0;
     setSectionState("springFieldsContainer", cnt > 0);
     calculateAndRender();
   }
 
-  function setOverTop(cnt) {
+  function setOverTop(cnt, fromInput = false) {
     cnt = Math.max(0, Math.floor(cnt));
     if (cnt > 0) lastOverTopCount = cnt;
     currentConfig.overTopCount = cnt;
     currentConfig.overTopActive = cnt > 0;
     const countEl = document.getElementById("overTopCount");
     const checkEl = document.getElementById("overTopCheck");
-    if (countEl) countEl.value = cnt;
+    if (countEl && !fromInput) countEl.value = cnt;
     if (checkEl) checkEl.checked = cnt > 0;
     setSectionState("overTopFieldsContainer", cnt > 0);
     calculateAndRender();
   }
 
-  function setDirect(cnt) {
+  function setDirect(cnt, fromInput = false) {
     cnt = Math.max(0, Math.floor(cnt));
     if (cnt > 0) lastDirectCount = cnt;
     currentConfig.directCount = cnt;
     currentConfig.directActive = cnt > 0;
     const countEl = document.getElementById("directCount");
     const checkEl = document.getElementById("directCheck");
-    if (countEl) countEl.value = cnt;
+    if (countEl && !fromInput) countEl.value = cnt;
     if (checkEl) checkEl.checked = cnt > 0;
     setSectionState("directFieldsContainer", cnt > 0);
     calculateAndRender();
   }
 
-  function setLoop(pairs) {
+  function setLoop(pairs, fromInput = false) {
     pairs = Math.max(0, Math.floor(pairs));
     if (pairs > 0) lastLoopPairs = pairs;
     currentConfig.loopPairs = pairs;
     currentConfig.loopActive = pairs > 0;
     const countEl = document.getElementById("loopPairs");
     const checkEl = document.getElementById("loopCheck");
-    if (countEl) countEl.value = pairs;
+    if (countEl && !fromInput) countEl.value = pairs;
     if (checkEl) checkEl.checked = pairs > 0;
     setSectionState("loopFieldsContainer", pairs > 0);
     calculateAndRender();
@@ -7914,9 +7979,10 @@ function initInputs() {
       } else {
         const el = document.getElementById(targetId);
         if (el) {
-          const current = parseFloat(el.value) || 0;
+          const isDec = el.getAttribute("inputmode") === "decimal";
+          const current = isDec ? parseDanishDecimal(el.value) : parseDanishInt(el.value);
           const next = Math.max(0, current + step);
-          el.value = next;
+          el.value = isDec ? formatDanishDecimalInput(next) : next;
           el.dispatchEvent(new Event("input", { bubbles: true }));
         }
       }
@@ -7927,8 +7993,8 @@ function initInputs() {
   const springCountEl = document.getElementById("springCount");
   if (springCountEl) {
     springCountEl.addEventListener("input", () => {
-      const cnt = Math.max(0, parseFloat(springCountEl.value) || 0);
-      setSpring(cnt);
+      const cnt = Math.max(0, parseDanishInt(springCountEl.value));
+      setSpring(cnt, true);
     });
   }
 
@@ -7947,8 +8013,8 @@ function initInputs() {
   const overTopCountEl = document.getElementById("overTopCount");
   if (overTopCountEl) {
     overTopCountEl.addEventListener("input", () => {
-      const cnt = Math.max(0, parseFloat(overTopCountEl.value) || 0);
-      setOverTop(cnt);
+      const cnt = Math.max(0, parseDanishInt(overTopCountEl.value));
+      setOverTop(cnt, true);
     });
   }
 
@@ -7967,8 +8033,8 @@ function initInputs() {
   const directCountEl = document.getElementById("directCount");
   if (directCountEl) {
     directCountEl.addEventListener("input", () => {
-      const cnt = Math.max(0, parseFloat(directCountEl.value) || 0);
-      setDirect(cnt);
+      const cnt = Math.max(0, parseDanishInt(directCountEl.value));
+      setDirect(cnt, true);
     });
   }
 
@@ -7987,10 +8053,37 @@ function initInputs() {
   const loopPairsEl = document.getElementById("loopPairs");
   if (loopPairsEl) {
     loopPairsEl.addEventListener("input", () => {
-      const pairs = Math.max(0, parseFloat(loopPairsEl.value) || 0);
-      setLoop(pairs);
+      const pairs = Math.max(0, parseDanishInt(loopPairsEl.value));
+      setLoop(pairs, true);
     });
   }
+
+  // Blid oprydning ved blur: fjerner punktum/komma/mellemrum i heltal (fx 10.500 -> 10500) og ensretter decimaltal til dansk komma
+  document.querySelectorAll('input[inputmode="numeric"]').forEach(el => {
+    el.addEventListener("blur", () => {
+      const parsed = parseDanishInt(el.value);
+      if (el.id === "springEyeLC" || el.id === "loopEyeLC" || el.id === "directEyeLC") {
+        el.value = String(parsed || 2000);
+      } else if (el.id === "palPayload") {
+        el.value = String(parsed || 24000);
+      } else {
+        el.value = String(parsed);
+      }
+    });
+  });
+
+  document.querySelectorAll('input[inputmode="decimal"]').forEach(el => {
+    if (el.readOnly) return;
+    el.addEventListener("blur", () => {
+      const raw = String(el.value ?? "").trim();
+      if (!raw) {
+        el.value = el.id === "palMu" ? "0,30" : "0";
+        return;
+      }
+      const parsed = parseDanishDecimal(raw);
+      el.value = formatDanishDecimalInput(parsed);
+    });
+  });
 
   const loopCheckEl = document.getElementById("loopCheck");
   if (loopCheckEl) {
@@ -8656,8 +8749,8 @@ function calculateAndRender() {
 }
 
 function calculatePallets() {
-  const palPayload = parseFloat(document.getElementById("palPayload")?.value) || 24000;
-  const palMu = parseFloat(document.getElementById("palMu")?.value) || 0.3;
+  const palPayload = parseDanishInt(document.getElementById("palPayload")?.value) || 24000;
+  const palMu = parseDanishDecimal(document.getElementById("palMu")?.value) || 0.3;
   const palCode = document.getElementById("palCode")?.value || "XL";
 
   try {
@@ -8931,8 +9024,8 @@ function initGrimeModal() {
   const btnApplyBeta = document.getElementById("btnApplyTapeBeta");
 
   function updateTapeBeta() {
-    const B = Math.max(0, parseFloat(tapeBetaB?.value) || 0);
-    const L = Math.max(1, parseFloat(tapeBetaL?.value) || 125);
+    const B = Math.max(0, parseDanishInt(tapeBetaB?.value));
+    const L = Math.max(1, parseDanishInt(tapeBetaL?.value) || 125);
     const betaRad = Math.atan2(B, L);
     const betaDeg = Math.round((betaRad * 180) / Math.PI);
 
@@ -8957,8 +9050,8 @@ function initGrimeModal() {
 
   if (btnApplyBeta) {
     btnApplyBeta.addEventListener("click", () => {
-      const B = Math.max(0, parseFloat(tapeBetaB?.value) || 0);
-      const L = Math.max(1, parseFloat(tapeBetaL?.value) || 125);
+      const B = Math.max(0, parseDanishInt(tapeBetaB?.value));
+      const L = Math.max(1, parseDanishInt(tapeBetaL?.value) || 125);
       const betaDeg = Math.min(45, Math.round((Math.atan2(B, L) * 180) / Math.PI));
 
       currentConfig.springBeta = betaDeg;
@@ -9035,8 +9128,8 @@ function initDirectModal() {
   const btnApplyDirectBeta = document.getElementById("btnApplyDirectBeta");
 
   function updateDirectTapeBeta() {
-    const B = Math.max(1, parseFloat(tapeDirectBetaB?.value) || 90);
-    const L = Math.max(1, parseFloat(tapeDirectBetaL?.value) || 155);
+    const B = Math.max(1, parseDanishInt(tapeDirectBetaB?.value) || 90);
+    const L = Math.max(1, parseDanishInt(tapeDirectBetaL?.value) || 155);
     const betaRad = Math.atan2(B, L);
     const betaDeg = Math.round((betaRad * 180) / Math.PI);
 
@@ -9060,8 +9153,8 @@ function initDirectModal() {
 
   if (btnApplyDirectBeta) {
     btnApplyDirectBeta.addEventListener("click", () => {
-      const B = Math.max(1, parseFloat(tapeDirectBetaB?.value) || 90);
-      const L = Math.max(1, parseFloat(tapeDirectBetaL?.value) || 155);
+      const B = Math.max(1, parseDanishInt(tapeDirectBetaB?.value) || 90);
+      const L = Math.max(1, parseDanishInt(tapeDirectBetaL?.value) || 155);
       const betaDeg = Math.round((Math.atan2(B, L) * 180) / Math.PI);
 
       currentConfig.directBeta = Math.min(75, Math.max(10, betaDeg));
@@ -9826,7 +9919,7 @@ function initInclinometer() {
     const inputEl = document.getElementById(activeTargetInputId);
     let initAngle = 75;
     if (inputEl && inputEl.value) {
-      initAngle = parseInt(inputEl.value, 10) || 75;
+      initAngle = parseDanishInt(inputEl.value) || 75;
     }
 
     if (subtitleEl) {

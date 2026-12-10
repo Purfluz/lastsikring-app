@@ -947,7 +947,6 @@ input[inputmode="decimal"].form-input {
    SURRINGSMETODE BOKSE (SEKTION 4, 5, 6)
    ========================================================================== */
 .method-box,
-#springSectionBox,
 #loopSectionBox,
 #directSectionBox {
   background: #F8FAFC;
@@ -2536,7 +2535,6 @@ footer {
   }
 
   .method-box,
-  #springSectionBox,
   #loopSectionBox,
   #directSectionBox {
     padding: 0.95rem 0.9rem;
@@ -3229,7 +3227,7 @@ footer {
 
             <div class="form-group">
               <label class="form-label">
-                <span>Lastens masse (kg)</span>
+                <span>Lastens vægt (kg)</span>
                 <span id="weightTonDisplay" class="metric-pill">10,00 ton</span>
               </label>
               <div class="stepper">
@@ -3287,8 +3285,9 @@ footer {
           <div class="card" id="overTopSectionBox">
             <div class="card-header method-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
+                <span class="step-num-badge">3</span>
                 <input type="checkbox" id="overTopCheck" checked>
-                <span class="step-num-badge">3</span><span>Overfaldssurring (Surring over toppen)</span>
+                <span>Overfaldssurring (Surring over toppen)</span>
               </label>
               <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary" data-lashing-guide-open="overtop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af overfaldssurring">
@@ -3331,12 +3330,92 @@ footer {
             </div>
           </div>
 
-          <!-- BLOKERING IHT. EN 12642 -->
+          <!-- 4. GRIMESURRING (SEPARAT HOVEDPUNKT LIGE UNDER OVERFALDSSURRING) -->
+          <div class="card" id="springSectionBox">
+            <div class="card-header method-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
+              <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
+                <span class="step-num-badge">4</span>
+                <input type="checkbox" id="springCheck">
+                <span>Grimesurring</span>
+              </label>
+              <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="btnOpenAngleGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
+                  📐 Vinkel β (Vis guide)
+                </button>
+                <button type="button" class="btn btn-secondary" data-lashing-guide-open="spring" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af grimesurring">
+                  🖼️ Eksempel
+                </button>
+                <span id="springStatusBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
+              </div>
+            </div>
+
+            <div id="springFieldsContainer">
+              <div class="input-row">
+                <div class="form-group">
+                  <label class="form-label" for="springCount">Antal grimer</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-target="springCount" data-step="-1" title="Træk 1 fra">−</button>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springCount" class="stepper-val" value="0">
+                    <button type="button" class="stepper-btn" data-target="springCount" data-step="1" title="Læg 1 til">+</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="springAlpha">Vinkel α (lad °)</label>
+                  <div class="angle-input-wrap">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springAlpha" class="form-input" value="39">
+                    <button type="button" class="angle-level-btn btn-open-inclinometer" id="btnOpenInclinometerSpring" data-incline-target="springAlpha" title="Mål vinkel α med telefonens vaterpas / vinkelmåler" aria-label="Mål vinkel α med telefonens vaterpas">🧭</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="springBeta">Vinkel β (længde °)</label>
+                  <div class="angle-input-wrap">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springBeta" class="form-input" value="35">
+                    <button type="button" class="angle-level-btn" data-angle-target="beta" title="Se hvordan vinkel β måles" aria-label="Se hvordan vinkel β måles">📐</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="springLC">Bånd LC lige træk (daN)</label>
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
+                </div>
+              </div>
+
+              <!-- Trailerens surringsøjer for Grimesurring -->
+              <div class="input-row" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px dashed var(--border-color); align-items:flex-end;">
+                <div class="form-group" style="flex:2;">
+                  <label class="form-label" for="springEyeSelect">⚓ Trailerens surringsøjer (EN 12640)</label>
+                  <select id="springEyeSelect" class="form-select">
+                    <option value="2000" selected>Standard trailer / gardin (2.000 daN jf. EN 12640)</option>
+                    <option value="2500">Forstærket trailer (2.500 daN)</option>
+                    <option value="4000">Sværlast / Maskintrailer (4.000 daN)</option>
+                    <option value="5000">Sværlast / Blokvogn (5.000 daN)</option>
+                    <option value="8000">Sværlast / Special (8.000 daN)</option>
+                    <option value="10000">Ekstra sværlast (10.000 daN)</option>
+                    <option value="custom">Brugerdefineret nominel styrke (daN)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex:1;">
+                  <label class="form-label" for="springEyeLC">Maks. LC pr. øje (daN)</label>
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springEyeLC" class="form-input" value="2000">
+                </div>
+              </div>
+
+              <div id="springEyeLimitNotice" style="display:none; margin-top:var(--space-2); padding:6px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
+                ⚠️ Begrænset af surringsøjet: Båndet har LC <span id="springStrapLCDisp">4.000</span> daN, men hver part er låst til <span id="springEffectiveLCDisp">2.000</span> daN pga. surringsøjets loft jf. EN 12640.
+              </div>
+              <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
+                ⚓ <strong>2 øjer i brug:</strong> 1 grime fastgøres i 2 surringsøjer (ét i venstre side og ét i højre side). Hvert øje belastes af sin part med op til øjets LC.<br>
+                💡 <strong>Blåt mærkeskilt:</strong> Aflæs altid LC for <em>lige træk</em> (direkte) – tast <u>ikke</u> U-form/omkreds ind, da appen selv regner med de 2 parter. Lodret vinkel α må ikke overstige 45° (EN 12195-1 Ligning 35).
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. BLOKERING IHT. EN 12642 -->
           <div class="card" id="blockingCard">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
+                <span class="step-num-badge">5</span>
                 <input type="checkbox" id="blockMasterCheck">
-                <span class="step-num-badge">4</span><span>EN 12642 L &amp; XL Trailer</span>
+                <span>EN 12642 L &amp; XL Trailer</span>
               </label>
               <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary" id="btnOpenEn12642Guide" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se Figur 6 (Side 15 i Best Practice): Styrkekrav til EN 12642 L og XL">
@@ -3438,12 +3517,13 @@ footer {
             </div>
           </div>
 
-          <!-- 4. KÆPSTOKKE (BLOKERING & DYNAMISK BØJNINGSBEREGNER) -->
+          <!-- 6. KÆPSTOKKE (BLOKERING & DYNAMISK BØJNINGSBEREGNER) -->
           <div class="card" id="kaepstokkeCard">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
+                <span class="step-num-badge">6</span>
                 <input type="checkbox" id="kaepstokkeCheck">
-                <span class="step-num-badge">5</span><span>Kæpstokke (Blokering &amp; Bøjningsberegner)</span>
+                <span>Kæpstokke (Blokering &amp; Bøjningsberegner)</span>
               </label>
               <span id="kaepstokkeBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
             </div>
@@ -3590,94 +3670,16 @@ footer {
             </div>
           </div>
 
-          <!-- SURRINGSUDSTYR -->
+          <!-- 7. LOOPSURRING OG DIREKTE SURRING -->
           <div class="card">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <div class="card-title">
-                <span class="step-num-badge">6</span><span>Grimesurring, loopsurring og direkte surring</span>
+                <span class="step-num-badge">7</span><span>Loopsurring og direkte surring</span>
               </div>
               <div style="display:flex; align-items:center; gap:var(--space-2);">
                 <a href="#resultSectionBox" class="btn btn-secondary" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600; color:var(--text-muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;" title="Hop direkte ned til det samlede resultat">
                   ↓ Til resultat
                 </a>
-              </div>
-            </div>
-
-            <!-- Fjederbelastet surring fremad (Grime) -->
-            <div id="springSectionBox" class="method-box">
-              <div class="method-header">
-                <label class="method-toggle">
-                  <input type="checkbox" id="springCheck">
-                  <span>Fjederbelastet surring fremad (Grime)</span>
-                </label>
-                <div style="display:flex; align-items:center; gap:var(--space-2);">
-                  <button type="button" class="btn btn-secondary" id="btnOpenAngleGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
-                    📐 Vinkel β (Vis guide)
-                  </button>
-                  <button type="button" class="btn btn-secondary" data-lashing-guide-open="spring" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af grimesurring">
-                    🖼️ Eksempel
-                  </button>
-                  <span id="springStatusBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim);">Inaktiv (0 stk)</span>
-                </div>
-              </div>
-
-              <div id="springFieldsContainer">
-                <div class="input-row">
-                  <div class="form-group">
-                    <label class="form-label" for="springCount">Antal grimer</label>
-                    <div class="stepper">
-                      <button type="button" class="stepper-btn" data-target="springCount" data-step="-1" title="Træk 1 fra">−</button>
-                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springCount" class="stepper-val" value="0">
-                      <button type="button" class="stepper-btn" data-target="springCount" data-step="1" title="Læg 1 til">+</button>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="springAlpha">Vinkel α (lad °)</label>
-                    <div class="angle-input-wrap">
-                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springAlpha" class="form-input" value="39">
-                      <button type="button" class="angle-level-btn btn-open-inclinometer" id="btnOpenInclinometerSpring" data-incline-target="springAlpha" title="Mål vinkel α med telefonens vaterpas / vinkelmåler" aria-label="Mål vinkel α med telefonens vaterpas">🧭</button>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="springBeta">Vinkel β (længde °)</label>
-                    <div class="angle-input-wrap">
-                      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springBeta" class="form-input" value="35">
-                      <button type="button" class="angle-level-btn" data-angle-target="beta" title="Se hvordan vinkel β måles" aria-label="Se hvordan vinkel β måles">📐</button>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="springLC">Bånd LC lige træk (daN)</label>
-                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
-                  </div>
-                </div>
-
-                <!-- Trailerens surringsøjer for Grimesurring -->
-                <div class="input-row" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px dashed var(--border-color); align-items:flex-end;">
-                  <div class="form-group" style="flex:2;">
-                    <label class="form-label" for="springEyeSelect">⚓ Trailerens surringsøjer (EN 12640)</label>
-                    <select id="springEyeSelect" class="form-select">
-                      <option value="2000" selected>Standard trailer / gardin (2.000 daN jf. EN 12640)</option>
-                      <option value="2500">Forstærket trailer (2.500 daN)</option>
-                      <option value="4000">Sværlast / Maskintrailer (4.000 daN)</option>
-                      <option value="5000">Sværlast / Blokvogn (5.000 daN)</option>
-                      <option value="8000">Sværlast / Special (8.000 daN)</option>
-                      <option value="10000">Ekstra sværlast (10.000 daN)</option>
-                      <option value="custom">Brugerdefineret nominel styrke (daN)</option>
-                    </select>
-                  </div>
-                  <div class="form-group" style="flex:1;">
-                    <label class="form-label" for="springEyeLC">Maks. LC pr. øje (daN)</label>
-                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springEyeLC" class="form-input" value="2000">
-                  </div>
-                </div>
-
-                <div id="springEyeLimitNotice" style="display:none; margin-top:var(--space-2); padding:6px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
-                  ⚠️ Begrænset af surringsøjet: Båndet har LC <span id="springStrapLCDisp">4.000</span> daN, men hver part er låst til <span id="springEffectiveLCDisp">2.000</span> daN pga. surringsøjets loft jf. EN 12640.
-                </div>
-                <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
-                  ⚓ <strong>2 øjer i brug:</strong> 1 grime fastgøres i 2 surringsøjer (ét i venstre side og ét i højre side). Hvert øje belastes af sin part med op til øjets LC.<br>
-                  💡 <strong>Blåt mærkeskilt:</strong> Aflæs altid LC for <em>lige træk</em> (direkte) – tast <u>ikke</u> U-form/omkreds ind, da appen selv regner med de 2 parter. Lodret vinkel α må ikke overstige 45° (EN 12195-1 Ligning 35).
-                </div>
               </div>
             </div>
 
@@ -3835,11 +3837,11 @@ footer {
             </div>
           </div>
 
-        <!-- 6. SAMLET RESULTAT, GODKENDELSE & VURDERING -->
+        <!-- 8. SAMLET RESULTAT, GODKENDELSE & VURDERING -->
         <div id="resultSectionBox" class="result-section">
           <div class="card-header" style="padding:0 0 var(--space-2) 0; margin-bottom:var(--space-2); border-bottom:none;">
             <div class="card-title" style="font-size:1.1rem;">
-              <span class="step-num-badge">7</span><span>Samlet Resultat &amp; Vurdering</span>
+              <span class="step-num-badge">8</span><span>Samlet Resultat &amp; Vurdering</span>
             </div>
           </div>
 
@@ -8323,9 +8325,9 @@ function calculateAndRender() {
       springBadge.style.color = "";
       springBadge.style.borderColor = "";
       if (springBox) {
-        springBox.style.border = "1px solid rgba(0, 122, 255, 0.25)";
-        springBox.style.background = "#FFFFFF";
-        springBox.style.boxShadow = "0 2px 8px rgba(0, 122, 255, 0.05)";
+        springBox.style.border = "";
+        springBox.style.background = "";
+        springBox.style.boxShadow = "";
       }
     } else {
       springBadge.textContent = "Inaktiv (0 stk)";
@@ -8334,9 +8336,9 @@ function calculateAndRender() {
       springBadge.style.color = "var(--text-dim)";
       springBadge.style.borderColor = "transparent";
       if (springBox) {
-        springBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
-        springBox.style.background = "#F8FAFC";
-        springBox.style.boxShadow = "none";
+        springBox.style.border = "";
+        springBox.style.background = "";
+        springBox.style.boxShadow = "";
       }
     }
   }

@@ -1448,6 +1448,338 @@ input[inputmode="decimal"].form-input {
 }
 
 /* ==========================================================================
+   PALLEGODS FANE (STRAMT & OVERSKUELIGT iOS PRO LAYOUT)
+   ========================================================================== */
+.pal-card {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.pal-intro {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0 0 1rem 0;
+}
+
+.pal-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 1.15rem;
+}
+
+.pal-form-grid .pal-full {
+  grid-column: 1 / -1;
+}
+
+.pal-form-grid .form-group {
+  margin-bottom: 0;
+}
+
+.pal-form-grid .form-label {
+  white-space: nowrap;
+}
+
+.pal-results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.15rem;
+}
+
+.pal-result-card {
+  background: #F8FAFC;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pal-result-card.is-full {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.pal-result-card.is-limited {
+  background: rgba(245, 158, 11, 0.07);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.pal-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pal-result-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.pal-result-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin: 2px 0;
+}
+
+.pal-result-card.is-full .pal-result-val {
+  color: var(--success-text, #047857);
+}
+
+.pal-result-card.is-limited .pal-result-val {
+  color: #b45309;
+}
+
+.pal-result-note {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.pal-result-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.pal-rules-box {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.pal-rules-title {
+  font-weight: 800;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+
+.pal-rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pal-rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.pal-rules-list li::before {
+  content: "✓";
+  color: var(--primary);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .pal-results-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pal-result-card {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .pal-result-val {
+    font-size: 1.85rem;
+  }
+}
+
+/* ==========================================================================
+   KÆPSTOKKE SEKTION (STRAMT & OVERSKUELIGT iOS PRO LAYOUT)
+   ========================================================================== */
+.kaep-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.kaep-form-grid .kaep-full {
+  grid-column: 1 / -1;
+}
+
+.kaep-form-grid .form-group {
+  margin-bottom: 0;
+}
+
+.kaep-height-flex {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.kaep-height-flex > .form-group {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.kaep-summary-card {
+  background: rgba(0, 122, 255, 0.06);
+  border: 1.5px solid rgba(0, 122, 255, 0.2);
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem;
+  margin-top: 14px;
+}
+
+.kaep-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kaep-bc-val {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kaep-cap-pill {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--success-text, #047857);
+  background: rgba(16, 185, 129, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.kaep-summary-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   ENSARTET STRAMT FORMULAR-GITTER PÅ TVÆRS AF HELE APPEN (SEKTION 2–7 & RAPPORT)
+   ========================================================================== */
+.clean-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.clean-form-grid > .form-group {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.clean-form-grid > .span-full {
+  grid-column: 1 / -1;
+}
+
+.clean-form-grid .eye-divider {
+  grid-column: 1 / -1;
+  border-top: 1px dashed var(--border-color);
+  margin: 4px 0 0 0;
+  padding-top: 10px;
+}
+
+.check-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.check-stack label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.check-stack input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wall-subcard {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.wall-subcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.wall-subcard-head .method-toggle {
+  font-size: 0.94rem !important;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.wall-subcard-head .metric-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.report-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.report-meta-grid > .form-group {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .report-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #tab-tables .breakdown-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================================
    KNAPPER (iOS APPLE LARGE TOUCH TARGETS & ACTIVE EFFECTS)
    ========================================================================== */
 .btn {
@@ -3261,22 +3593,19 @@ footer {
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">Materialekombination</label>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="frictionSelect">Materialekombination</label>
               <select id="frictionSelect" class="form-select"></select>
             </div>
 
-            <div class="form-group">
-              <label style="display:flex; align-items:center; gap:var(--space-2); cursor:pointer; font-size:0.875rem;">
-                <input type="checkbox" id="cleanCheck" checked style="width:20px; height:20px; accent-color:var(--primary); cursor:pointer;">
+            <div class="check-stack">
+              <label>
+                <input type="checkbox" id="cleanCheck" checked>
                 <span>Ren/tør kontaktflade (µ ≤ 0,2 ved is/olie)</span>
               </label>
-            </div>
-
-            <div class="form-group">
-              <label style="display:flex; align-items:center; gap:var(--space-2); cursor:pointer; font-size:0.875rem;">
-                <input type="checkbox" id="rubberCheck" style="width:20px; height:20px; accent-color:var(--primary); cursor:pointer;">
-                <span>Godkendt gummimåtte (f_µ = 1,0 ved direkte/fjeder)</span>
+              <label>
+                <input type="checkbox" id="rubberCheck">
+                <span>Godkendt gummimåtte (f_µ = 1,0 ved direkte/grime/loop)</span>
               </label>
             </div>
           </div>
@@ -3286,24 +3615,24 @@ footer {
             <div class="card-header method-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
               <label class="method-toggle" style="font-size:1.05rem; font-weight:700; margin-bottom:0;">
                 <span class="step-num-badge">3</span>
-                <input type="checkbox" id="overTopCheck" checked>
+                <input type="checkbox" id="overTopCheck">
                 <span>Overfaldssurring (Surring over toppen)</span>
               </label>
               <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary" data-lashing-guide-open="overtop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af overfaldssurring">
                   🖼️ Eksempel
                 </button>
-                <span id="overTopStatusBadge" class="badge badge-minor" style="font-weight:700;">Aktiv (2 stk)</span>
+                <span id="overTopStatusBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
               </div>
             </div>
 
             <div id="overTopFieldsContainer">
-              <div class="input-row">
-                <div class="form-group">
+              <div class="clean-form-grid">
+                <div class="form-group span-full">
                   <label class="form-label" for="overTopCount">Antal surringer</label>
                   <div class="stepper">
                     <button type="button" class="stepper-btn" data-target="overTopCount" data-step="-1" title="Træk 1 fra">−</button>
-                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="overTopCount" class="stepper-val" value="2">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="overTopCount" class="stepper-val" value="0">
                     <button type="button" class="stepper-btn" data-target="overTopCount" data-step="1" title="Læg 1 til">+</button>
                   </div>
                 </div>
@@ -3319,8 +3648,8 @@ footer {
                   <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="overTopSTF" class="form-input" value="400">
                 </div>
               </div>
-              <div class="help-text">
-                Vinkel α under 30° afvises. 30°-75° reducerer kapaciteten jf. Tillæg 2.
+              <div class="help-text" style="margin-top:10px;">
+                Vinkel α under 30° afvises. 30°–75° reducerer kapaciteten jf. Tillæg 2.
               </div>
 
               <!-- 4-tons anbefaling mod vibrationer -->
@@ -3350,8 +3679,8 @@ footer {
             </div>
 
             <div id="springFieldsContainer">
-              <div class="input-row">
-                <div class="form-group">
+              <div class="clean-form-grid">
+                <div class="form-group span-full">
                   <label class="form-label" for="springCount">Antal grimer</label>
                   <div class="stepper">
                     <button type="button" class="stepper-btn" data-target="springCount" data-step="-1" title="Træk 1 fra">−</button>
@@ -3373,15 +3702,9 @@ footer {
                     <button type="button" class="angle-level-btn" data-angle-target="beta" title="Se hvordan vinkel β måles" aria-label="Se hvordan vinkel β måles">📐</button>
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="springLC">Bånd LC lige træk (daN)</label>
-                  <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
-                </div>
-              </div>
 
-              <!-- Trailerens surringsøjer for Grimesurring -->
-              <div class="input-row" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px dashed var(--border-color); align-items:flex-end;">
-                <div class="form-group" style="flex:2;">
+                <!-- Trailerens surringsøjer + LC side om side -->
+                <div class="form-group span-full eye-divider">
                   <label class="form-label" for="springEyeSelect">⚓ Trailerens surringsøjer (EN 12640)</label>
                   <select id="springEyeSelect" class="form-select">
                     <option value="2000" selected>Standard trailer / gardin (2.000 daN jf. EN 12640)</option>
@@ -3393,18 +3716,22 @@ footer {
                     <option value="custom">Brugerdefineret nominel styrke (daN)</option>
                   </select>
                 </div>
-                <div class="form-group" style="flex:1;">
-                  <label class="form-label" for="springEyeLC">Maks. LC pr. øje (daN)</label>
+                <div class="form-group">
+                  <label class="form-label" for="springLC">Bånd LC (daN)</label>
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="springEyeLC">Øje LC (daN)</label>
                   <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="springEyeLC" class="form-input" value="2000">
                 </div>
               </div>
 
-              <div id="springEyeLimitNotice" style="display:none; margin-top:var(--space-2); padding:6px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
+              <div id="springEyeLimitNotice" style="display:none; margin-top:10px; padding:8px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
                 ⚠️ Begrænset af surringsøjet: Båndet har LC <span id="springStrapLCDisp">4.000</span> daN, men hver part er låst til <span id="springEffectiveLCDisp">2.000</span> daN pga. surringsøjets loft jf. EN 12640.
               </div>
-              <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
-                ⚓ <strong>2 øjer i brug:</strong> 1 grime fastgøres i 2 surringsøjer (ét i venstre side og ét i højre side). Hvert øje belastes af sin part med op til øjets LC.<br>
-                💡 <strong>Blåt mærkeskilt:</strong> Aflæs altid LC for <em>lige træk</em> (direkte) – tast <u>ikke</u> U-form/omkreds ind, da appen selv regner med de 2 parter. Lodret vinkel α må ikke overstige 45° (EN 12195-1 Ligning 35).
+              <div class="help-text" style="margin-top:10px; font-size:0.78rem;">
+                ⚓ <strong>2 øjer i brug:</strong> 1 grime fastgøres i 2 surringsøjer (ét i venstre og ét i højre side).<br>
+                💡 <strong>Blåt mærkeskilt:</strong> Aflæs altid LC for <em>lige træk</em> (ikke U-form). Lodret vinkel α må ikke overstige 45° (EN 12195-1 Ligning 35).
               </div>
             </div>
           </div>
@@ -3426,40 +3753,40 @@ footer {
             </div>
 
             <div id="blockFieldsContainer">
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom:12px;">
                 <label class="form-label" for="payloadInput">Trailerens Nyttelast P (kg)</label>
                 <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="payloadInput" class="form-input" value="24000">
                 <div class="help-text">
-                  Bruges til beregning af procentuel vægstyrke jf. EN 12642 (side 15-18).
+                  Bruges til beregning af procentuel vægstyrke jf. EN 12642 (side 15–18).
                 </div>
               </div>
 
               <!-- Forsmæk -->
-              <div class="form-group" style="background:var(--surface-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); margin-bottom:var(--space-2);">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <label class="method-toggle" style="font-size:0.9rem; font-weight:600; margin-bottom:0;">
+              <div class="wall-subcard">
+                <div class="wall-subcard-head">
+                  <label class="method-toggle">
                     <input type="checkbox" id="frontWallCheck">
-                    <span>Forsmæk (Fremadgående blokering)</span>
+                    <span>Forsmæk (Fremad)</span>
                   </label>
                   <span id="frontBlockCapacityBadge" class="metric-pill">0,0 t</span>
                 </div>
-                <div id="frontWallSelectContainer" style="margin-top:var(--space-2);">
+                <div id="frontWallSelectContainer" style="margin-top:10px;">
                   <select id="frontWallType" class="form-select">
                     <option value="none">Ingen blokering / forsmæk uden styrke (0 daN)</option>
-                    <option value="L" selected>EN 12642 L (40 % af P, maks 5.000 daN jf. Tabel 1)</option>
-                    <option value="XL">EN 12642 XL (50 % af P - forstærket forsmæk)</option>
+                    <option value="L" selected>EN 12642 L (40 % af P, maks 5.000 daN)</option>
+                    <option value="XL">EN 12642 XL (50 % af P – forstærket forsmæk)</option>
                     <option value="custom">Brugerdefineret certifikatstyrke (daN)</option>
                   </select>
-                  <div id="frontCustomGroup" style="display:none; margin-top:var(--space-2);">
+                  <div id="frontCustomGroup" style="display:none; margin-top:8px;">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="frontCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="5000">
                   </div>
                   <!-- 15 cm Hulrum Checkbox & Advarsel for Forsmæk -->
-                  <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
-                    <label class="checkbox-label" style="font-size: 0.84rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none;">
-                      <input type="checkbox" id="frontWallGapCheck" checked style="margin-top: 2px;">
+                  <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-color);">
+                    <label class="checkbox-label" style="font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;">
+                      <input type="checkbox" id="frontWallGapCheck" checked>
                       <span>Hulrum mindre end 15 cm</span>
                     </label>
-                    <div id="frontWallGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
+                    <div id="frontWallGapWarning" style="display:none; margin-top:6px; padding:8px 10px; background:rgba(239, 68, 68, 0.1); border:1px solid rgba(239, 68, 68, 0.3); border-radius:8px; color:#dc2626; font-size:0.78rem; font-weight:600; line-height:1.4;">
                       ⚠️ Afstand overstiger 15 cm: Forsmækken må jf. DS/EN 12195-1 IKKE medregnes som blokering (lasten kan få fart på ved opbremsning). Forsmækkens kapacitet er sat til 0 t.
                     </div>
                   </div>
@@ -3467,51 +3794,51 @@ footer {
               </div>
 
               <!-- Sidevægge -->
-              <div class="form-group" style="background:var(--surface-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); margin-bottom:var(--space-2);">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <label class="method-toggle" style="font-size:0.9rem; font-weight:600; margin-bottom:0;">
+              <div class="wall-subcard">
+                <div class="wall-subcard-head">
+                  <label class="method-toggle">
                     <input type="checkbox" id="sideWallCheck">
-                    <span>Sidevægge (Sidelæns blokering)</span>
+                    <span>Sidevægge (Til siden)</span>
                   </label>
                   <span id="sideBlockCapacityBadge" class="metric-pill">0,0 t</span>
                 </div>
-                <div id="sideWallSelectContainer" style="margin-top:var(--space-2);">
+                <div id="sideWallSelectContainer" style="margin-top:10px;">
                   <select id="sideWallType" class="form-select">
                     <option value="none">Ingen blokering / åbent lad (0 daN)</option>
-                    <option value="L_curtain">EN 12642 L Gardinside (0 % styrke - kun vejrbeskyttelse)</option>
+                    <option value="L_curtain">EN 12642 L Gardinside (0 % – kun vejrbeskyttelse)</option>
                     <option value="L_box">EN 12642 L Fast kasse (30 % af P)</option>
                     <option value="XL" selected>EN 12642 XL Gardinside / Kasse (40 % af P)</option>
                     <option value="custom">Brugerdefineret certifikatstyrke (daN)</option>
                   </select>
-                  <div id="sideCustomGroup" style="display:none; margin-top:var(--space-2);">
+                  <div id="sideCustomGroup" style="display:none; margin-top:8px;">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="sideCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="3000">
                   </div>
                 </div>
               </div>
 
               <!-- Bageste væg -->
-              <div class="form-group" style="background:var(--surface-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); margin-bottom:var(--space-2);">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <label class="method-toggle" style="font-size:0.9rem; font-weight:600; margin-bottom:0;">
+              <div class="wall-subcard">
+                <div class="wall-subcard-head">
+                  <label class="method-toggle">
                     <input type="checkbox" id="rearWallCheck">
-                    <span>Bageste væg / døre (Bagudgående blokering)</span>
+                    <span>Bagvæg / døre (Bagud)</span>
                   </label>
                   <span id="rearBlockCapacityBadge" class="metric-pill">0,0 t</span>
                 </div>
-                <div id="rearWallSelectContainer" style="margin-top:var(--space-2);">
+                <div id="rearWallSelectContainer" style="margin-top:10px;">
                   <select id="rearWallType" class="form-select">
                     <option value="none">Ingen blokering bagud (0 daN)</option>
-                    <option value="L" selected>EN 12642 L (25 % af P, maks 3.100 daN jf. Tabel 2)</option>
+                    <option value="L" selected>EN 12642 L (25 % af P, maks 3.100 daN)</option>
                     <option value="XL">EN 12642 XL (30 % af P)</option>
                     <option value="custom">Brugerdefineret certifikatstyrke (daN)</option>
                   </select>
-                  <div id="rearCustomGroup" style="display:none; margin-top:var(--space-2);">
+                  <div id="rearCustomGroup" style="display:none; margin-top:8px;">
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="rearCustomDaN" class="form-input" placeholder="Indtast certifikatstyrke i daN" value="3100">
                   </div>
                 </div>
               </div>
 
-              <div class="help-text">
+              <div class="help-text" style="margin-top:10px;">
                 ⚠️ Forudsætter at samlet hulrum ikke overstiger 15 cm jf. kapitel 6.3 (side 49).
               </div>
             </div>
@@ -3528,14 +3855,14 @@ footer {
               <span id="kaepstokkeBadge" class="badge" style="background:rgba(100,116,139,0.2); color:var(--text-dim); font-weight:700;">Inaktiv (0 stk)</span>
             </div>
 
-            <div id="kaepstokkeSectionBox" class="method-box" style="margin-bottom: 0;">
+            <div id="kaepstokkeSectionBox">
               <!-- 15 cm Hulrum Checkbox & Advarsel for Kæpstokke (øverst) -->
-              <div style="margin-bottom: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px dashed var(--border-color);">
-                <label class="checkbox-label" style="font-size: 0.88rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none;">
-                  <input type="checkbox" id="kaepstokkeGapCheck" checked style="margin-top: 2px;">
+              <div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-color);">
+                <label class="checkbox-label" style="font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+                  <input type="checkbox" id="kaepstokkeGapCheck" checked>
                   <span>Hulrum mindre end 15 cm</span>
                 </label>
-                <div id="kaepstokkeGapWarning" style="display: none; margin-top: 6px; padding: 6px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.78rem; font-weight: 600; line-height: 1.4;">
+                <div id="kaepstokkeGapWarning" style="display: none; margin-top: 6px; padding: 8px 10px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; color: #dc2626; font-size: 0.8rem; font-weight: 600; line-height: 1.4;">
                   ⚠️ Afstand overstiger 15 cm: Kæpstokkene må jf. DS/EN 12195-1 IKKE medregnes som blokering, medmindre der anvendes træudfyldning. Kæpstokkenes kapacitet er sat til 0 t.
                 </div>
                 <div id="kaepFrontOverlapWarning" style="display: none; margin-top: 8px; padding: 8px 10px; background: var(--warning-bg); border: 1px solid var(--warning-border); border-left: 3px solid var(--warning); border-radius: 8px; color: var(--warning-text); font-size: 0.8rem; font-weight: 600; line-height: 1.45;">
@@ -3546,25 +3873,26 @@ footer {
                 </div>
               </div>
 
-              <!-- Profil & Styrkeklasse Dropdown -->
-              <div class="form-group">
-                <label class="form-label" for="kaepstokkeProfile">Profil & Nominel Styrkeklasse (RBC)</label>
-                <select id="kaepstokkeProfile" class="form-select">
-                  <option value="none" selected>Ingen kæpstokke anvendt (0 daN)</option>
-                  <option value="80x50_3mm" data-rbc="500">80 × 50 mm (3 mm gods) – Let profil (500 daN ved 1 m)</option>
-                  <option value="80x50_5mm" data-rbc="1200">80 × 50 mm (5 mm gods) – Standard trailer (1.200 daN ved 1 m)</option>
-                  <option value="80x80_4mm" data-rbc="1000">80 × 80 mm (4 mm gods) – Standard firkant (1.000 daN ved 1 m)</option>
-                  <option value="80x80_5mm" data-rbc="1500">80 × 80 mm (5 mm gods) – Kraftig trailer (1.500 daN ved 1 m)</option>
-                  <option value="80x80_6mm" data-rbc="2000">80 × 80 mm (6 mm gods) – Forstærket stålstok (2.000 daN ved 1 m)</option>
-                  <option value="100x100_hd" data-rbc="3000">100 × 100 mm (5-6 mm) – Sværlast / Industri (3.000 daN ved 1 m)</option>
-                  <option value="timber_exte" data-rbc="3500">Tømmerstok (ExTe D7 el. lign.) – Skovbrug (3.500 daN ved 1 m)</option>
-                  <option value="custom">Brugerdefineret nominel styrke (indtast selv RBC)</option>
-                </select>
-              </div>
-
-              <!-- Detaljer: Antal, Retning, RBC (ALTID SYNLIGT) -->
+              <!-- Stramt 2-kolonners form-gitter for Kæpstokke -->
               <div id="kaepstokkeFieldsContainer">
-                <div class="input-row" style="margin-top:var(--space-2);">
+                <div class="kaep-form-grid">
+                  <!-- Række 1: Profil (fuld bredde) -->
+                  <div class="form-group kaep-full">
+                    <label class="form-label" for="kaepstokkeProfile">Profil &amp; styrkeklasse (RBC)</label>
+                    <select id="kaepstokkeProfile" class="form-select">
+                      <option value="none" selected>Ingen kæpstokke anvendt (0 daN)</option>
+                      <option value="80x50_3mm" data-rbc="500">80 × 50 mm (3 mm) – Let profil (500 daN)</option>
+                      <option value="80x50_5mm" data-rbc="1200">80 × 50 mm (5 mm) – Standard trailer (1.200 daN)</option>
+                      <option value="80x80_4mm" data-rbc="1000">80 × 80 mm (4 mm) – Standard firkant (1.000 daN)</option>
+                      <option value="80x80_5mm" data-rbc="1500">80 × 80 mm (5 mm) – Kraftig trailer (1.500 daN)</option>
+                      <option value="80x80_6mm" data-rbc="2000">80 × 80 mm (6 mm) – Forstærket stålstok (2.000 daN)</option>
+                      <option value="100x100_hd" data-rbc="3000">100 × 100 mm (5–6 mm) – Sværlast (3.000 daN)</option>
+                      <option value="timber_exte" data-rbc="3500">Tømmerstok (ExTe D7) – Skovbrug (3.500 daN)</option>
+                      <option value="custom">Brugerdefineret RBC (indtast selv)</option>
+                    </select>
+                  </div>
+
+                  <!-- Række 2: Antal stepper + RBC styrke side om side -->
                   <div class="form-group">
                     <label class="form-label" for="kaepstokkeCount">Antal kæpstokke</label>
                     <div class="stepper">
@@ -3574,50 +3902,54 @@ footer {
                     </div>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="kaepstokkeDirection">Blokeringsretning</label>
-                    <select id="kaepstokkeDirection" class="form-select">
-                      <option value="fwd" selected>Fremadrettet blokering (mod opbremsning)</option>
-                      <option value="side">Sidelæns blokering (mod kurvekørsel)</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="kaepstokkeRBC">Nominel styrke RBC (daN ved 1 m)</label>
+                    <label class="form-label" for="kaepstokkeRBC">Styrke RBC (daN)</label>
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="kaepstokkeRBC" class="form-input" value="1200">
                   </div>
-                </div>
 
-                <!-- Dynamisk Højdeberegner (Ark 2) -->
-                <div class="input-row" style="margin-top:var(--space-2);">
-                  <div class="form-group">
+                  <!-- Række 3: Blokeringsretning (fuld bredde) -->
+                  <div class="form-group kaep-full">
+                    <label class="form-label" for="kaepstokkeDirection">Blokeringsretning</label>
+                    <select id="kaepstokkeDirection" class="form-select">
+                      <option value="fwd" selected>Fremadrettet blokering (mod opbremsning 0,8g)</option>
+                      <option value="side">Sidelæns blokering (mod kurvekørsel 0,5g)</option>
+                    </select>
+                  </div>
+
+                  <!-- Række 4: Belastningsmåde (fuld bredde) -->
+                  <div class="form-group kaep-full">
                     <label class="form-label" for="kaepstokkeLoadType">Belastningsmåde (Bøjningsmoment)</label>
                     <select id="kaepstokkeLoadType" class="form-select">
-                      <option value="uniform" selected>Jævnt fordelt last (automatisk halv godshøjde H/2)</option>
+                      <option value="uniform" selected>Jævnt fordelt last (automatisk arm = H / 2)</option>
                       <option value="point">Punktbelastning / specifikt trykpunkt</option>
                     </select>
                   </div>
-                  <div id="kaepstokkeHeightGroup" class="form-group" style="display:none;">
-                    <label class="form-label" for="kaepstokkeHeight">Trykpunkt højde over ladbund (m)</label>
-                    <input type="text" inputmode="decimal" autocomplete="off" id="kaepstokkeHeight" class="form-input" value="0,5">
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="kaepstokkeTestHeight">Testhøjde (TÜV standard)</label>
-                    <input type="text" inputmode="decimal" autocomplete="off" id="kaepstokkeTestHeight" class="form-input" value="1,0" readonly style="background:var(--bg-input-disabled, #f1f5f9); color:var(--text-muted);">
+
+                  <!-- Række 5: Trykpunkt højde (kun ved punktlast) + Testhøjde (dynamisk flex uden tomme huller) -->
+                  <div class="kaep-height-flex">
+                    <div id="kaepstokkeHeightGroup" class="form-group" style="display:none;">
+                      <label class="form-label" for="kaepstokkeHeight">Trykpunkt højde (m)</label>
+                      <input type="text" inputmode="decimal" autocomplete="off" id="kaepstokkeHeight" class="form-input" value="0,5">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="kaepstokkeTestHeight">Testhøjde TÜV (m)</label>
+                      <input type="text" inputmode="decimal" autocomplete="off" id="kaepstokkeTestHeight" class="form-input" value="1,0" readonly style="background:var(--bg-input-disabled, #f1f5f9); color:var(--text-muted);">
+                    </div>
                   </div>
                 </div>
 
-                <!-- Dynamisk Info Display jf. Ark 2 -->
-                <div id="kaepstokkeDynamicInfo" style="background:rgba(0,122,255,0.06); border:1px solid rgba(0,122,255,0.18); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); margin-top:var(--space-3); font-size:0.875rem;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
+                <!-- Dynamisk Resultatkort jf. Ark 2 -->
+                <div id="kaepstokkeDynamicInfo" class="kaep-summary-card">
+                  <div class="kaep-summary-top">
                     <div>
-                      <strong>Beregnet blokeringskraft (BC):</strong> <span id="kaepstokkeBCDisplay" style="font-weight:700; color:var(--primary);">0 daN</span>
-                      <span style="color:var(--text-muted); font-size:0.8rem; margin-left:var(--space-2);">(Effektiv arm: <span id="kaepstokkeArmDisplay">0,50</span> m)</span>
+                      <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Beregnet blokeringskraft (BC)</div>
+                      <span id="kaepstokkeBCDisplay" class="kaep-bc-val">0 daN</span>
                     </div>
-                    <div id="kaepstokkeCapacitySummary" style="font-weight:700; color:var(--success);">
+                    <div id="kaepstokkeCapacitySummary" class="kaep-cap-pill">
                       +0,0 t sikret
                     </div>
                   </div>
-                  <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-                    Formel jf. Ark 2 & bøjningsmoment: <code>BC = (RBC × Testhøjde × Antal) / (Arm × 2)</code>. Omregningsfaktor: <span id="kaepstokkeFactorDisplay" style="font-weight:600;">0,0</span> (svarende til miniguiden side 5).
+                  <div class="kaep-summary-meta">
+                    Kraftarm: <strong><span id="kaepstokkeArmDisplay">0,50</span> m</strong> · Faktor: <strong><span id="kaepstokkeFactorDisplay">0,0</span></strong> · Formel (Ark 2): <code>(RBC × Testhøjde × Antal) / (Arm × 2)</code>
                   </div>
 
                   <!-- Fuld integreret opslagstabel fra Miniguiden Side 5 -->
@@ -3692,7 +4024,7 @@ footer {
               <div class="method-header">
                 <label class="method-toggle">
                   <input type="checkbox" id="loopCheck">
-                  <span>Loopsurring (Sidelæns i par)</span>
+                  <span>Loopsurring (Sidelæns i par – 1 i hver side)</span>
                 </label>
                 <div style="display:flex; align-items:center; gap:var(--space-2);">
                   <button type="button" class="btn btn-secondary" data-lashing-guide-open="loop" style="min-height:36px; padding:0.32rem 0.65rem; font-size:0.85rem; border-color:var(--border-color); color:var(--text-main); font-weight:600; display:inline-flex; align-items:center; gap:0.3rem;" title="Se pædagogisk illustration af loopsurring">
@@ -3703,9 +4035,9 @@ footer {
               </div>
 
               <div id="loopFieldsContainer">
-                <div class="input-row">
-                  <div class="form-group">
-                    <label class="form-label" for="loopPairs">Antal par (1 par = 2 bånd)</label>
+                <div class="clean-form-grid">
+                  <div class="form-group span-full">
+                    <label class="form-label" for="loopPairs">Antal par (1 par = 1 bånd i hver side)</label>
                     <div class="stepper">
                       <button type="button" class="stepper-btn" data-target="loopPairs" data-step="-1" title="Træk 1 par fra">−</button>
                       <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopPairs" class="stepper-val" value="0">
@@ -3720,21 +4052,19 @@ footer {
                     </div>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="loopLC">Bånd LC lige træk (daN)</label>
+                    <label class="form-label" for="loopLC">Bånd LC (daN)</label>
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopLC" class="form-input" value="2000" title="Aflæs LC for lige træk på det blå mærke (ikke U-form)">
                   </div>
-                  <div class="form-group">
+                  <div class="form-group span-full">
                     <label class="form-label" for="loopEyeMode">Fastgørelse pr. loop</label>
                     <select id="loopEyeMode" class="form-select">
                       <option value="2eyes" selected>2 separate øjer (Anbefalet – fuld kraft)</option>
                       <option value="1eye">1 fælles øje (Begrænset til 1× øjets LC)</option>
                     </select>
                   </div>
-                </div>
 
-                <!-- Trailerens surringsøjer for Loopsurring -->
-                <div class="input-row" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px dashed var(--border-color); align-items:flex-end;">
-                  <div class="form-group" style="flex:2;">
+                  <!-- Trailerens surringsøjer for Loopsurring -->
+                  <div class="form-group span-full eye-divider">
                     <label class="form-label" for="loopEyeSelect">⚓ Trailerens surringsøjer (EN 12640)</label>
                     <select id="loopEyeSelect" class="form-select">
                       <option value="2000" selected>Standard trailer / gardin (2.000 daN jf. EN 12640)</option>
@@ -3746,18 +4076,18 @@ footer {
                       <option value="custom">Brugerdefineret nominel styrke (daN)</option>
                     </select>
                   </div>
-                  <div class="form-group" style="flex:1;">
+                  <div class="form-group span-full">
                     <label class="form-label" for="loopEyeLC">Maks. LC pr. øje (daN)</label>
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="loopEyeLC" class="form-input" value="2000">
                   </div>
                 </div>
 
-                <div id="loopEyeLimitNotice" style="display:none; margin-top:var(--space-2); padding:6px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
+                <div id="loopEyeLimitNotice" style="display:none; margin-top:10px; padding:8px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
                   ⚠️ Begrænset af surringsøjet: <span id="loopEyeLimitText"></span>
                 </div>
-                <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
-                  🔄 <strong>Parvis sidelæns sikring (0,5g):</strong> Et loop-par består af 2 bånd – ét fra højre side rundt om godset og ét fra venstre side. Sikrer effektivt mod både <strong>sideglidning og tipning</strong> (men <u>ikke</u> fremad eller bagud).<br>
-                  ⚓ <strong>Fastgørelse:</strong> Sæt de to kroge fra samme loop i <strong>2 separate øjer</strong> på samme kantprofil for fuld styrke (2 × LC). Bruges samme øje til begge ender, må øjet maksimalt bære sin egen LC (typisk 2.000 daN).
+                <div class="help-text" style="margin-top:10px; font-size:0.78rem;">
+                  🔄 <strong>Parvis sidelæns sikring (0,5g):</strong> Et loop-par består af 2 bånd – ét fra højre og ét fra venstre side. Sikrer mod <strong>sideglidning og tipning</strong> (<u>ikke</u> fremad/bagud).<br>
+                  ⚓ <strong>Fastgørelse:</strong> Sæt krogene i <strong>2 separate øjer</strong> for fuld styrke (2 × LC). Ved 1 fælles øje er loftet 1× øjets LC.
                 </div>
               </div>
             </div>
@@ -3769,7 +4099,7 @@ footer {
                   <input type="checkbox" id="directCheck">
                   <span>Direkte surring / Diagonalsurring</span>
                 </label>
-                <div style="display:flex; align-items:center; gap:var(--space-2);">
+                <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap;">
                   <button type="button" class="btn btn-secondary" id="btnOpenDirectGuide" style="min-height:36px; padding:0.32rem 0.75rem; font-size:0.88rem; border-color:var(--border-focus); color:var(--primary); font-weight:700; display:inline-flex; align-items:center; gap:0.35rem;">
                     📐 Vinkel β (Vis guide)
                   </button>
@@ -3781,18 +4111,14 @@ footer {
               </div>
 
               <div id="directFieldsContainer">
-                <div class="input-row">
-                  <div class="form-group">
+                <div class="clean-form-grid">
+                  <div class="form-group span-full">
                     <label class="form-label" for="directCount">Antal surringer</label>
                     <div class="stepper">
                       <button type="button" class="stepper-btn" data-target="directCount" data-step="-2" title="Træk 2 fra">−</button>
                       <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directCount" class="stepper-val" value="0">
                       <button type="button" class="stepper-btn" data-target="directCount" data-step="2" title="Læg 2 til">+</button>
                     </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="directLC">Bånd/kæde LC lige træk (daN)</label>
-                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directLC" class="form-input" value="4000" title="Aflæs LC for lige træk på det blå mærke">
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="directAlpha">Vinkel α (lad °)</label>
@@ -3808,11 +4134,9 @@ footer {
                       <button type="button" class="angle-level-btn" data-direct-angle-target="beta" title="Se hvordan vinkel β måles" aria-label="Se hvordan vinkel β måles">📐</button>
                     </div>
                   </div>
-                </div>
 
-                <!-- Trailerens surringsøjer for Direkte surring -->
-                <div class="input-row" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:1px dashed var(--border-color); align-items:flex-end;">
-                  <div class="form-group" style="flex:2;">
+                  <!-- Trailerens surringsøjer + LC side om side -->
+                  <div class="form-group span-full eye-divider">
                     <label class="form-label" for="directEyeSelect">⚓ Trailerens surringsøjer (EN 12640)</label>
                     <select id="directEyeSelect" class="form-select">
                       <option value="2000" selected>Standard trailer / gardin (2.000 daN jf. EN 12640)</option>
@@ -3824,18 +4148,22 @@ footer {
                       <option value="custom">Brugerdefineret nominel styrke (daN)</option>
                     </select>
                   </div>
-                  <div class="form-group" style="flex:1;">
-                    <label class="form-label" for="directEyeLC">Maks. LC pr. øje (daN)</label>
+                  <div class="form-group">
+                    <label class="form-label" for="directLC">Kæde/bånd LC (daN)</label>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directLC" class="form-input" value="4000" title="Aflæs LC for lige træk på det blå mærke">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="directEyeLC">Øje LC (daN)</label>
                     <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="directEyeLC" class="form-input" value="2000">
                   </div>
                 </div>
 
-                <div id="directEyeLimitNotice" style="display:none; margin-top:var(--space-2); padding:6px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
+                <div id="directEyeLimitNotice" style="display:none; margin-top:10px; padding:8px 10px; background:rgba(245, 158, 11, 0.12); border-left:3px solid #d97706; border-radius:var(--radius-sm); font-size:0.8rem; color:#b45309; font-weight:600;">
                   ⚠️ Begrænset af surringsøjet: Kæden/båndet har LC <span id="directStrapLCDisp">4.000</span> daN, men beregningen er låst til <span id="directEffectiveLCDisp">2.000</span> daN pga. surringsøjets loft jf. EN 12640.
                 </div>
-                <div class="help-text" style="margin-top:var(--space-2); font-size:0.78rem;">
-                  ⚓ <strong>1 øje pr. surring:</strong> Hver direkte surring forankres i 1 surringsøje på ladet. 4 diagonale surringer anvender 4 separate surringsøjer.<br>
-                  💡 <strong>Blåt mærkeskilt:</strong> Angiv LC for <em>lige træk</em> (direkte) jf. EN 12195-2 / EN 12195-3.
+                <div class="help-text" style="margin-top:10px; font-size:0.78rem;">
+                  ⚓ <strong>1 øje pr. surring:</strong> 4 diagonale surringer anvender 4 separate surringsøjer.<br>
+                  💡 <strong>Blåt mærkeskilt:</strong> Angiv LC for <em>lige træk</em> jf. EN 12195-2 / EN 12195-3.
                 </div>
               </div>
             </div>
@@ -3912,56 +4240,63 @@ footer {
     <!-- TAB 2: PALLEGODS UDEN SURRING (KAP. 6.3) -->
     <!-- ========================================== -->
     <section id="tab-pallets" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Pallegods i kasse- eller gardintrailer uden surring (Kapitel 6.3, s. 49)</div>
+      <div class="card pal-card">
+        <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="card-title">📦 Pallegods uden surring</div>
+          <span class="badge badge-minor" style="font-weight:700;">Kap. 6.3 · EN 12642</span>
         </div>
-        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">
-          Hvis pallegodset pakkes som en homogen blok uden hulrum over 15 cm, kan køretøjets egne vægge (iht. EN 12642 L eller XL) fastholde lasten i kraftbalancen mod ladbunden uden brug af surringer.
+
+        <p class="pal-intro">
+          Når paller pakkes som en homogen blok med samlet hulrum <strong>under 15 cm</strong>, kan trailerens vægge fastholde lasten uden surringer.
         </p>
 
-        <div class="input-row" style="max-width:800px; margin-bottom:1.5rem;">
-          <div class="form-group">
-            <label class="form-label">Køretøjets opbygning</label>
+        <div class="pal-form-grid">
+          <div class="form-group pal-full">
+            <label class="form-label" for="palCode">Køretøjets opbygning</label>
             <select id="palCode" class="form-select">
-              <option value="XL" selected>EN 12642 XL (Forstærket trailer / gardin)</option>
-              <option value="L">EN 12642 L (Standard karosseri)</option>
+              <option value="XL" selected>EN 12642 XL (Forstærket kasse / gardin)</option>
+              <option value="L">EN 12642 L (Fast kasse – maks. 5.000 daN forsmæk)</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Trailerens nyttelast (kg)</label>
+            <label class="form-label" for="palPayload">Nyttelast (kg)</label>
             <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="palPayload" class="form-input" value="24000">
           </div>
           <div class="form-group">
-            <label class="form-label">Friktionsfaktor µ mod ladbund</label>
+            <label class="form-label" for="palMu">Friktion µ</label>
             <input type="text" inputmode="decimal" autocomplete="off" id="palMu" class="form-input" value="0,30">
           </div>
         </div>
 
-        <div class="breakdown-grid" style="max-width:800px;">
-          <div class="breakdown-item">
-            <div class="label">Maksimal samlet pallemasse til siderne</div>
-            <div id="palSideResult" class="value">24,0 ton</div>
-            <div class="sub">Gardinside testkrav: s = 0,4 (XL) / s = 0,25 (L)</div>
+        <div class="pal-results-grid">
+          <div id="palSideCard" class="pal-result-card is-full">
+            <div class="pal-result-top">
+              <span class="pal-result-label">Til siderne (0,5g)</span>
+              <span id="palSideNote" class="pal-result-note">100 % af nyttelasten</span>
+            </div>
+            <div id="palSideResult" class="pal-result-val">24,0 ton</div>
+            <div class="pal-result-sub">XL: 40 % af P · L fast kasse: 30 % af P (L gardin: 0 %)</div>
           </div>
-          <div class="breakdown-item">
-            <div class="label">Maksimal samlet masse fremad</div>
-            <div id="palFwdResult" class="value">24,0 ton</div>
-            <div class="sub">Forsmæk testkrav: s = 0,5 (XL) / s = 0,4 (L)</div>
+
+          <div id="palFwdCard" class="pal-result-card is-full">
+            <div class="pal-result-top">
+              <span class="pal-result-label">Fremad (0,8g)</span>
+              <span id="palFwdNote" class="pal-result-note">100 % af nyttelasten</span>
+            </div>
+            <div id="palFwdResult" class="pal-result-val">24,0 ton</div>
+            <div class="pal-result-sub">XL: 50 % af P · L: 40 % af P (maks. 5.000 daN)</div>
           </div>
         </div>
 
-        <div style="background:var(--bg-surface); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted);">
-          <strong>Krav for at undvære surringer jf. kapitel 6.3:</strong>
-          <ul style="margin:6px 0 0 1.2rem; line-height:1.5;">
-            <li>Hvert pallelæs er en ensartet blok; underfyldte paller skal udfyldes med fyldstoffer.</li>
-            <li>I hele køretøjets bredde/længde må det samlede hulrum ikke overstige 15 cm.</li>
-            <li>Transportpakningen (strækfilm) kan modstå en acceleration på 0,5 g i alle retninger.</li>
+        <div class="pal-rules-box">
+          <div class="pal-rules-title">Krav for at køre uden surringer (Kapitel 6.3):</div>
+          <ul class="pal-rules-list">
+            <li>Ensartet bloklast — underfyldte paller udfyldes med fyldstof.</li>
+            <li>Samlet hulrum må ikke overstige <strong>15 cm</strong> i bredde og længde.</li>
+            <li>Strækfilm / emballage skal kunne modstå <strong>0,5g</strong> i alle retninger.</li>
           </ul>
         </div>
       </div>
-
-
     </section>
 
     <!-- ========================================== -->
@@ -4462,7 +4797,7 @@ footer {
           </div>
         </div>
 
-        <div class="input-row" style="margin-bottom:1rem;">
+        <div class="report-meta-grid">
           <div class="form-group">
             <label class="form-label" for="repVehicleId">Køretøjs- / Trailernummer</label>
             <input type="text" id="repVehicleId" class="form-input" placeholder="Fx AB 12 345 / Tr. 88">
@@ -6399,8 +6734,8 @@ class CargoSecuringEngine {
       rearWallCustomDaN = 3100,
 
       // Overfaldssurring
-      overTopActive = true,
-      overTopCount = 2,
+      overTopActive = false,
+      overTopCount = 0,
       overTopAlpha = 75,
       overTopSTF = 400,
       overTopLC = 2000,
@@ -6972,8 +7307,8 @@ let currentConfig = {
   lashingEyeLC: 2000,
 
   // Overfaldssurring
-  overTopActive: true,
-  overTopCount: 2,
+  overTopActive: false,
+  overTopCount: 0,
   overTopAlpha: 75,
   overTopSTF: 400,
   overTopLC: 2000,
@@ -7101,8 +7436,8 @@ function initResetCalculation() {
       lashingEyeLC: 2000,
 
       // Overfaldssurring
-      overTopActive: true,
-      overTopCount: 2,
+      overTopActive: false,
+      overTopCount: 0,
       overTopAlpha: 75,
       overTopSTF: 400,
       overTopLC: 2000,
@@ -8536,8 +8871,8 @@ function calculateAndRender() {
       kaepBadge.style.borderColor = "";
       setChecked("kaepstokkeCheck", true);
       if (kaepBox) {
-        kaepBox.style.border = "1px solid rgba(0, 122, 255, 0.22)";
-        kaepBox.style.background = "#F8FAFC";
+        kaepBox.style.border = "";
+        kaepBox.style.background = "";
       }
       if (kaepBCDisp) kaepBCDisp.textContent = `${res.breakdown.kaepstokBC_daN.toLocaleString('da-DK')} daN`;
       if (kaepArmDisp) kaepArmDisp.textContent = `${res.breakdown.kaepstokArm.toFixed(2)}`;
@@ -8554,8 +8889,8 @@ function calculateAndRender() {
         setChecked("kaepstokkeCheck", false);
       }
       if (kaepBox) {
-        kaepBox.style.border = "1px solid rgba(15, 23, 42, 0.07)";
-        kaepBox.style.background = "#F8FAFC";
+        kaepBox.style.border = "";
+        kaepBox.style.background = "";
       }
       if (kaepBCDisp) kaepBCDisp.textContent = "0 daN";
       if (kaepArmDisp) kaepArmDisp.textContent = `${((currentConfig.H || 1.0) / 2.0).toFixed(2)}`;
@@ -8831,11 +9166,25 @@ function calculatePallets() {
     const maxMassSide = engine.calcPalletCargoCapacity(palPayload, palMu, palCode, "side");
     const maxMassFwd = engine.calcPalletCargoCapacity(palPayload, palMu, palCode, "fwd");
 
-    const sideTonSafe = engine.floorSafe(maxMassSide / 1000, 1).toFixed(1).replace(".", ",");
-    const fwdTonSafe = engine.floorSafe(maxMassFwd / 1000, 1).toFixed(1).replace(".", ",");
-    const payTonStr = (palPayload / 1000).toFixed(1).replace(".", ",");
-    setText("palSideResult", `${sideTonSafe} ton (Nyttelast: ${payTonStr} t)`);
+    const sideTonVal = engine.floorSafe(maxMassSide / 1000, 1);
+    const fwdTonVal = engine.floorSafe(maxMassFwd / 1000, 1);
+    const payTonVal = engine.floorSafe(palPayload / 1000, 1);
+    const sideTonSafe = sideTonVal.toFixed(1).replace(".", ",");
+    const fwdTonSafe = fwdTonVal.toFixed(1).replace(".", ",");
+    const payTonStr = payTonVal.toFixed(1).replace(".", ",");
+
+    setText("palSideResult", `${sideTonSafe} ton`);
     setText("palFwdResult", `${fwdTonSafe} ton`);
+
+    const sideFull = maxMassSide >= palPayload - 1;
+    const fwdFull = maxMassFwd >= palPayload - 1;
+    setText("palSideNote", sideFull ? `100 % af nyttelasten (${payTonStr} t)` : `Begrænset af sidevæg/friktion`);
+    setText("palFwdNote", fwdFull ? `100 % af nyttelasten (${payTonStr} t)` : `Begrænset af forsmæk/friktion`);
+
+    const sideCard = document.getElementById("palSideCard");
+    const fwdCard = document.getElementById("palFwdCard");
+    if (sideCard) sideCard.className = `pal-result-card ${sideFull ? "is-full" : "is-limited"}`;
+    if (fwdCard) fwdCard.className = `pal-result-card ${fwdFull ? "is-full" : "is-limited"}`;
   } catch (e) {
     // håndter fejl
   }

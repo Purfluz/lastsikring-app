@@ -5973,6 +5973,16 @@ class CargoSecuringEngine {
   }
 
   /**
+   * Afrunder altid nedad i den sikre retning (færre tilladte ton pr. surring)
+   */
+  floorSafe(val, decimals = 2) {
+    if (!isFinite(val)) return 999;
+    if (val <= 0) return 0;
+    const factor = Math.pow(10, decimals);
+    return Math.floor((val + 1e-9) * factor) / factor;
+  }
+
+  /**
    * Kontrol af tipningsstabilitet (Kapitel 6.1.5 og Ligning 3, s. 45 & 48)
    * Kriterium for stabilitet: b_xy > (c_xy / c_z) * d
    */
@@ -6083,8 +6093,8 @@ class CargoSecuringEngine {
    * Overfaldssurring mod glidning (Ligning 10, Kapitel 6.1.2, s. 44)
    */
   calcOverTopSlidingCapacity(mu, alphaDeg, STF_daN, n = 1, direction = "fwd") {
-    if (alphaDeg < this.ANGLES.OVER_TOP_MIN) {
-      throw new Error(`kan ikke beregnes: vinkel under ${this.ANGLES.OVER_TOP_MIN}° for overfaldssurring`);
+    if (alphaDeg < this.ANGLES.OVER_TOP_MIN || alphaDeg > 90) {
+      throw new Error(`kan ikke beregnes: vinkel α skal ligge mellem ${this.ANGLES.OVER_TOP_MIN}° og 90° for overfaldssurring`);
     }
     if (mu <= 0) {
       throw new Error("kan ikke beregnes: friktionsfaktor µ skal være større end 0");
@@ -6116,8 +6126,8 @@ class CargoSecuringEngine {
    * Overfaldssurring mod tipning til siden (Ligning 16, Kapitel 6.2.6, s. 48)
    */
   calcOverTopTippingSideCapacity(H, B, alphaDeg, STF_daN, LC_daN, n = 1) {
-    if (alphaDeg < this.ANGLES.OVER_TOP_MIN) {
-      throw new Error(`kan ikke beregnes: vinkel under ${this.ANGLES.OVER_TOP_MIN}° for overfaldssurring`);
+    if (alphaDeg < this.ANGLES.OVER_TOP_MIN || alphaDeg > 90) {
+      throw new Error(`kan ikke beregnes: vinkel α skal ligge mellem ${this.ANGLES.OVER_TOP_MIN}° og 90° for overfaldssurring`);
     }
     if (H <= 0 || B <= 0) {
       throw new Error("Højde og bredde skal være større end 0");
@@ -6162,11 +6172,11 @@ class CargoSecuringEngine {
    * Fjederbelastet surring fremad / Grimesurring (Ligning 35, Kapitel 6.1.3, s. 44)
    */
   calcSpringLashingCapacity(mu, isRubber, alphaDeg, betaDeg, LC_daN, n = 1) {
-    if (alphaDeg > this.ANGLES.SPRING_VERTICAL_MAX) {
-      throw new Error(`kan ikke beregnes: vertikal vinkel overstiger ${this.ANGLES.SPRING_VERTICAL_MAX}° (Tillæg 2 A.2.7)`);
+    if (alphaDeg < 0 || alphaDeg > this.ANGLES.SPRING_VERTICAL_MAX) {
+      throw new Error(`kan ikke beregnes: vertikal vinkel α skal ligge mellem 0° og ${this.ANGLES.SPRING_VERTICAL_MAX}° (Tillæg 2 A.2.7)`);
     }
-    if (betaDeg > this.ANGLES.SPRING_BETA_MAX) {
-      throw new Error(`kan ikke beregnes: horisontal vinkel overstiger ${this.ANGLES.SPRING_BETA_MAX}° (Tillæg 2 A.2.7)`);
+    if (betaDeg < 0 || betaDeg > this.ANGLES.SPRING_BETA_MAX) {
+      throw new Error(`kan ikke beregnes: horisontal vinkel β skal ligge mellem 0° og ${this.ANGLES.SPRING_BETA_MAX}° (Tillæg 2 A.2.7)`);
     }
     if (LC_daN <= 0 || n <= 0) {
       return 0;
@@ -6199,6 +6209,12 @@ class CargoSecuringEngine {
   calcDirectLashingCapacity(mu, isRubber, alphaDeg, betaDeg, LC_daN, numStraps = 4) {
     if (numStraps <= 0 || LC_daN <= 0) {
       return { fwd: 0, side: 0, back: 0 };
+    }
+    if (alphaDeg < 10 || alphaDeg > 65) {
+      throw new Error("kan ikke beregnes: vertikal vinkel α for direkte surring skal ligge mellem 10° og 65° (Tillæg 2 A.2.10)");
+    }
+    if (betaDeg < 10 || betaDeg > 75) {
+      throw new Error("kan ikke beregnes: horisontal vinkel β for direkte surring skal ligge mellem 10° og 75° (Tillæg 2 A.2.10)");
     }
 
     const f_mu = isRubber ? this.FRIC.DYNAMIC_FACTOR_RUBBER : this.FRIC.DYNAMIC_FACTOR_STANDARD;
@@ -6319,9 +6335,9 @@ class CargoSecuringEngine {
 
     return {
       arm: Number(arm.toFixed(2)),
-      BC_daN: Math.round(BC_daN),
-      factor: Number(factor.toFixed(2)),
-      capacityTon: capacityTon === Infinity ? 999 : Number(capacityTon.toFixed(2))
+      BC_daN: Math.floor(BC_daN + 1e-9),
+      factor: this.floorSafe(factor, 2),
+      capacityTon: capacityTon === Infinity ? 999 : this.floorSafe(capacityTon, 2)
     };
   }
 
@@ -6332,15 +6348,7 @@ class CargoSecuringEngine {
     if (payloadKg <= 0) {
       throw new Error("Nyttelast P skal være større end 0");
     }
-    let s = 0.4;
-    let accCoef = direction === "fwd" ? this.ACC.FORWARD : this.ACC.SIDE;
-
-    if (codeType === "XL") {
-      s = direction === "fwd" ? 0.5 : (direction === "side" ? 0.4 : 0.3);
-    } else {
-      s = direction === "fwd" ? 0.4 : (direction === "side" ? 0.25 : 0.25);
-    }
-
+    const accCoef = direction === "fwd" ? this.ACC.FORWARD : this.ACC.SIDE;
     const a = accCoef * this.G;
     const frictionDecel = mu * this.G;
 
@@ -6348,10 +6356,24 @@ class CargoSecuringEngine {
       return payloadKg;
     }
 
-    const nominator = s * payloadKg * this.G;
-    const denominator = a - frictionDecel;
+    // Blokeringskraft i Newton jf. EN 12642 (Kapitel 2, Tabel 1 & 2, s. 15-18)
+    let wallForceN = 0;
+    if (codeType === "XL") {
+      const s = direction === "fwd" ? 0.50 : (direction === "side" ? 0.40 : 0.30);
+      wallForceN = s * payloadKg * this.G;
+    } else {
+      // EN 12642 Code L (fast kasse): forsmæk maks 5.000 daN (50.000 N), side 30% af P, bagvæg maks 3.100 daN (31.000 N)
+      if (direction === "fwd") {
+        wallForceN = Math.min(0.40 * payloadKg * this.G, 50000);
+      } else if (direction === "side") {
+        wallForceN = 0.30 * payloadKg * this.G;
+      } else {
+        wallForceN = Math.min(0.25 * payloadKg * this.G, 31000);
+      }
+    }
 
-    return Math.min(payloadKg, nominator / denominator);
+    const denominator = a - frictionDecel;
+    return Math.min(payloadKg, wallForceN / denominator);
   }
 
   /**
@@ -6423,6 +6445,22 @@ class CargoSecuringEngine {
     const actualWeightTon = weightKg / 1000.0;
     const warnings = [];
 
+    // Afvis manglende eller ugyldige grunddata (vis aldrig "OK" på tomt lad eller 0-mål)
+    if (!isFinite(weightKg) || weightKg <= 0) {
+      return {
+        valid: false,
+        error: "kan ikke beregnes: Indtast lastens vægt (skal være større end 0 kg).",
+        warnings
+      };
+    }
+    if (!isFinite(L) || !isFinite(B) || !isFinite(H) || L <= 0 || B <= 0 || H <= 0) {
+      return {
+        valid: false,
+        error: "kan ikke beregnes: Lastens dimensioner (L, B, H) skal alle være større end 0 m.",
+        warnings
+      };
+    }
+
     let effectiveMu = mu;
     if (!isClean && effectiveMu > this.FRIC.MAX_DIRTY_SURFACE) {
       effectiveMu = this.FRIC.MAX_DIRTY_SURFACE;
@@ -6442,11 +6480,12 @@ class CargoSecuringEngine {
     const capBlockSide = this.calcBlockingCapacity(payloadKg, effectiveMu, sideWallType, sideWallCustomDaN, "side");
     const capBlockBack = this.calcBlockingCapacity(payloadKg, effectiveMu, rearWallType, rearWallCustomDaN, "back");
 
-    // 3. Surringer mod glidning
+    // 3. Surringer mod glidning og tipning
     let capFwdOverTop = 0;
     let capSideOverTop = 0;
     let capBackOverTop = 0;
-    let capTipSideOverTop = Infinity;
+    // Hvis lasten er ustabil mod tipning til siden uden sideblokering, må overfald ikke give uendelig tipningskapacitet ved 0 bånd
+    let capTipSideOverTop = (!stability.stableSide && capBlockSide < actualWeightTon) ? 0 : Infinity;
 
     if (overTopCount > 0 && overTopActive) {
       try {
@@ -6605,54 +6644,55 @@ class CargoSecuringEngine {
     }
 
     // 4-tons reglen er en "bør/anbefaling" og må ikke afvise en ellers styrkemæssigt godkendt last
-    const isApproved = actualWeightTon <= maxAllowedCargoTon;
+    const safeMaxAllowed = maxAllowedCargoTon === Infinity ? Infinity : this.floorSafe(maxAllowedCargoTon, 2);
+    const isApproved = actualWeightTon <= safeMaxAllowed;
 
     return {
       valid: true,
       actualWeightTon,
-      maxAllowedCargoTon: Number(maxAllowedCargoTon.toFixed(2)),
+      maxAllowedCargoTon: safeMaxAllowed === Infinity ? 999 : safeMaxAllowed,
       isApproved,
       has4TonWarning,
       limitingFactor,
       stability,
       breakdown: {
-        capBlockFwd: Number(capBlockFwd === Infinity ? 999 : capBlockFwd.toFixed(2)),
-        capBlockSide: Number(capBlockSide === Infinity ? 999 : capBlockSide.toFixed(2)),
-        capBlockBack: Number(capBlockBack === Infinity ? 999 : capBlockBack.toFixed(2)),
-        capKaepstokFwd: Number(capKaepstokFwd === Infinity ? 999 : capKaepstokFwd.toFixed(2)),
-        capKaepstokSide: Number(capKaepstokSide === Infinity ? 999 : capKaepstokSide.toFixed(2)),
+        capBlockFwd: this.floorSafe(capBlockFwd, 2),
+        capBlockSide: this.floorSafe(capBlockSide, 2),
+        capBlockBack: this.floorSafe(capBlockBack, 2),
+        capKaepstokFwd: this.floorSafe(capKaepstokFwd, 2),
+        capKaepstokSide: this.floorSafe(capKaepstokSide, 2),
         frontWallGapUnder15,
         kaepstokkeGapUnder15,
         effectiveMu,
         kaepstokBC_daN,
         kaepstokFactor,
         kaepstokArm,
-        capFwdOverTop: Number(capFwdOverTop.toFixed(2)),
-        capSpringFwd: Number(capSpringFwd.toFixed(2)),
+        capFwdOverTop: this.floorSafe(capFwdOverTop, 2),
+        capSpringFwd: this.floorSafe(capSpringFwd, 2),
         springLC_input: springLC,
         springLC_effective: effectiveSpringLC,
         springLimitedByEye,
-        capLoopSide: Number(capLoopSide === Infinity ? 999 : capLoopSide.toFixed(2)),
+        capLoopSide: this.floorSafe(capLoopSide, 2),
         loopLC_input: loopLC,
         loopEffectiveForce_daN: effectiveLoopForce_daN,
         loopEyeMode,
         loopEyeLC: loopEyeLimit,
         loopLimitedByEye,
-        capDirectFwd: Number(capDirectFwd === Infinity ? 999 : capDirectFwd.toFixed(2)),
-        capDirectSide: Number(capDirectSide === Infinity ? 999 : capDirectSide.toFixed(2)),
-        capDirectBack: Number(capDirectBack === Infinity ? 999 : capDirectBack.toFixed(2)),
+        capDirectFwd: this.floorSafe(capDirectFwd, 2),
+        capDirectSide: this.floorSafe(capDirectSide, 2),
+        capDirectBack: this.floorSafe(capDirectBack, 2),
         directLC_input: directLC,
         directLC_effective: effectiveDirectLC,
         directLimitedByEye,
         springEyeLC: springEyeLimit,
         directEyeLC: directEyeLimit,
         lashingEyeLC: Math.min(springEyeLimit, loopEyeLimit, directEyeLimit),
-        totalSecuredFwd: Number(totalSecuredFwd === Infinity ? 999 : totalSecuredFwd.toFixed(2)),
-        capSideOverTop: Number(capSideOverTop.toFixed(2)),
-        capTipSideOverTop: Number(capTipSideOverTop === Infinity ? 999 : capTipSideOverTop.toFixed(2)),
-        totalSecuredSide: Number(totalSecuredSide === Infinity ? 999 : totalSecuredSide.toFixed(2)),
-        capBackOverTop: Number(capBackOverTop.toFixed(2)),
-        totalSecuredBack: Number(totalSecuredBack === Infinity ? 999 : totalSecuredBack.toFixed(2))
+        totalSecuredFwd: this.floorSafe(totalSecuredFwd, 2),
+        capSideOverTop: this.floorSafe(capSideOverTop, 2),
+        capTipSideOverTop: this.floorSafe(capTipSideOverTop, 2),
+        totalSecuredSide: this.floorSafe(totalSecuredSide, 2),
+        capBackOverTop: this.floorSafe(capBackOverTop, 2),
+        totalSecuredBack: this.floorSafe(totalSecuredBack, 2)
       },
       minOverTopRequiredBy4TonRule,
       warnings
@@ -6706,7 +6746,7 @@ function generateReportHTML(config, evalResult, metadata = {}) {
         </div>
         <div style="font-size: 13px; color: #334155; margin-top: 4px;">
           <strong>Begrænsende faktor:</strong> ${evalResult.limitingFactor} | 
-          <strong>Maksimal tilladt lastmasse:</strong> ${evalResult.maxAllowedCargoTon} ton (Aktuel last: ${evalResult.actualWeightTon.toFixed(2)} ton)
+          <strong>Maksimal tilladt lastmasse:</strong> ${evalResult.maxAllowedCargoTon === 999 ? 'Fuld (∞)' : evalResult.maxAllowedCargoTon + ' ton'} (Aktuel last: ${evalResult.actualWeightTon.toFixed(2)} ton)
         </div>
       </div>
 
@@ -6795,9 +6835,9 @@ function generateReportHTML(config, evalResult, metadata = {}) {
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">
               Blokering (${blockFwdStr}): ${evalResult.breakdown.capBlockFwd === 999 ? 'Fuld' : evalResult.breakdown.capBlockFwd + ' t'}<br>
               ${evalResult.breakdown.capKaepstokFwd > 0 ? `Kæpstokke (${evalResult.breakdown.kaepstokBC_daN} daN): ${evalResult.breakdown.capKaepstokFwd} t<br>` : ''}
-              ${(config.overTopActive || config.overTopCount > 0) ? `Overfald (Lig. 10): ${evalResult.breakdown.capFwdOverTop} t<br>` : ''}
-              ${(config.springActive || config.springCount > 0) ? `Fjeder/Grime (Lig. 35): ${evalResult.breakdown.capSpringFwd} t<br>` : ''}
-              ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectFwd} t` : ''}
+              ${(config.overTopActive || config.overTopCount > 0) ? `Overfald (Lig. 10): ${evalResult.breakdown.capFwdOverTop === 999 ? 'Fuld' : evalResult.breakdown.capFwdOverTop + ' t'}<br>` : ''}
+              ${(config.springActive || config.springCount > 0) ? `Fjeder/Grime (Lig. 35): ${evalResult.breakdown.capSpringFwd === 999 ? 'Fuld' : evalResult.breakdown.capSpringFwd + ' t'}<br>` : ''}
+              ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectFwd === 999 ? 'Fuld' : evalResult.breakdown.capDirectFwd + ' t'}` : ''}
             </td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 700; color: #1e40af;">${evalResult.breakdown.totalSecuredFwd === 999 ? '∞' : evalResult.breakdown.totalSecuredFwd + ' ton'}</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">${evalResult.actualWeightTon.toFixed(2)} ton</td>
@@ -6810,10 +6850,10 @@ function generateReportHTML(config, evalResult, metadata = {}) {
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">
               Blokering (${blockSideStr}): ${evalResult.breakdown.capBlockSide === 999 ? 'Fuld' : evalResult.breakdown.capBlockSide + ' t'}<br>
               ${evalResult.breakdown.capKaepstokSide > 0 ? `Kæpstokke (${evalResult.breakdown.kaepstokBC_daN} daN): ${evalResult.breakdown.capKaepstokSide} t<br>` : ''}
-              ${(config.overTopActive || config.overTopCount > 0) ? `Glidning overfald (Lig. 10): ${evalResult.breakdown.capSideOverTop} t<br>` : ''}
+              ${(config.overTopActive || config.overTopCount > 0) ? `Glidning overfald (Lig. 10): ${evalResult.breakdown.capSideOverTop === 999 ? 'Fuld' : evalResult.breakdown.capSideOverTop + ' t'}<br>` : ''}
               ${(config.overTopActive || config.overTopCount > 0) ? `Tipning (Lig. 16): ${evalResult.breakdown.capTipSideOverTop === 999 ? 'OK' : `${evalResult.breakdown.capTipSideOverTop} t`}<br>` : ''}
               ${(config.loopActive && config.loopPairs > 0) ? `Loopsurring (${config.loopPairs} par, Kap. 5.5.3): ${evalResult.breakdown.capLoopSide === 999 ? 'Fuld' : evalResult.breakdown.capLoopSide + ' t'}<br>` : ''}
-              ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectSide} t` : ''}
+              ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectSide === 999 ? 'Fuld' : evalResult.breakdown.capDirectSide + ' t'}` : ''}
             </td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 700; color: #1e40af;">${evalResult.breakdown.totalSecuredSide === 999 ? '∞' : evalResult.breakdown.totalSecuredSide + ' ton'}</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">${evalResult.actualWeightTon.toFixed(2)} ton</td>
@@ -6825,8 +6865,8 @@ function generateReportHTML(config, evalResult, metadata = {}) {
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 600;">Bagud (0,5g)</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">
               Blokering (${blockBackStr}): ${evalResult.breakdown.capBlockBack === 999 ? 'Fuld' : evalResult.breakdown.capBlockBack + ' t'}<br>
-              ${(config.overTopActive || config.overTopCount > 0) ? `Overfald (Lig. 10): ${evalResult.breakdown.capBackOverTop} t<br>` : ''}
-              ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectBack} t` : ''}
+              ${(config.overTopActive || config.overTopCount > 0) ? `Overfald (Lig. 10): ${evalResult.breakdown.capBackOverTop === 999 ? 'Fuld' : evalResult.breakdown.capBackOverTop + ' t'}<br>` : ''}
+              ${(config.directActive || config.directCount > 0) ? `Direkte/Diagonal (s. 82): ${evalResult.breakdown.capDirectBack === 999 ? 'Fuld' : evalResult.breakdown.capDirectBack + ' t'}` : ''}
             </td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0; font-weight: 700; color: #1e40af;">${evalResult.breakdown.totalSecuredBack === 999 ? '∞' : evalResult.breakdown.totalSecuredBack + ' ton'}</td>
             <td style="padding: 6px 8px; border: 1px solid #e2e8f0;">${evalResult.actualWeightTon.toFixed(2)} ton</td>
@@ -8132,6 +8172,7 @@ function initInputs() {
 
 // Beregn og tegn
 function calculateAndRender() {
+  setText("weightTonDisplay", `${((currentConfig.weightKg || 0) / 1000).toFixed(2).replace(".", ",")} ton`);
   const res = engine.evaluateCargoSetup(currentConfig);
   const statusBox = document.getElementById("statusBox");
   if (!statusBox) return;
@@ -8167,7 +8208,7 @@ function calculateAndRender() {
     <div class="status-title">${statusTitle}</div>
     <div class="status-desc">
       <div style="display:flex; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-2);">
-        <span><strong>Maksimal tilladt lastvægt mod glidning:</strong> <span class="metric-pill" style="font-size:0.9rem;">${res.maxAllowedCargoTon} ton</span></span>
+        <span><strong>Maksimal tilladt lastvægt mod glidning:</strong> <span class="metric-pill" style="font-size:0.9rem;">${res.maxAllowedCargoTon === 999 ? 'Fuld (∞)' : res.maxAllowedCargoTon + ' ton'}</span></span>
         <span>| <strong>Aktuel last:</strong> ${res.actualWeightTon.toFixed(2)} ton</span>
       </div>
       <div><strong>Begrænsende retning/faktor:</strong> ${res.limitingFactor}</div>
@@ -8193,10 +8234,10 @@ function calculateAndRender() {
         <div class="status-metric-sub">
           ${[
             res.breakdown.capBlockFwd > 0 ? (res.breakdown.capBlockFwd === 999 ? 'Forsmæk (fuld)' : `Forsmæk ${res.breakdown.capBlockFwd} t`) : null,
-            res.breakdown.capKaepstokFwd > 0 ? `Kæpstokke ${res.breakdown.capKaepstokFwd} t` : null,
-            res.breakdown.capFwdOverTop > 0 ? `Overfald ${res.breakdown.capFwdOverTop} t` : null,
-            res.breakdown.capSpringFwd > 0 ? `Grime ${res.breakdown.capSpringFwd} t` : null,
-            res.breakdown.capDirectFwd > 0 ? `Direkte ${res.breakdown.capDirectFwd} t` : null
+            res.breakdown.capKaepstokFwd > 0 ? (res.breakdown.capKaepstokFwd === 999 ? 'Kæpstokke (fuld)' : `Kæpstokke ${res.breakdown.capKaepstokFwd} t`) : null,
+            res.breakdown.capFwdOverTop > 0 ? (res.breakdown.capFwdOverTop === 999 ? 'Overfald (fuld)' : `Overfald ${res.breakdown.capFwdOverTop} t`) : null,
+            res.breakdown.capSpringFwd > 0 ? (res.breakdown.capSpringFwd === 999 ? 'Grime (fuld)' : `Grime ${res.breakdown.capSpringFwd} t`) : null,
+            res.breakdown.capDirectFwd > 0 ? (res.breakdown.capDirectFwd === 999 ? 'Direkte (fuld)' : `Direkte ${res.breakdown.capDirectFwd} t`) : null
           ].filter(Boolean).join(' + ') || 'Ingen sikring'}
         </div>
       </div>
@@ -8209,10 +8250,10 @@ function calculateAndRender() {
         <div class="status-metric-sub">
           ${[
             res.breakdown.capBlockSide > 0 ? (res.breakdown.capBlockSide === 999 ? 'Sidevægge (fuld)' : `Sidevæg ${res.breakdown.capBlockSide} t`) : null,
-            res.breakdown.capKaepstokSide > 0 ? `Kæpstokke ${res.breakdown.capKaepstokSide} t` : null,
-            res.breakdown.capSideOverTop > 0 ? `Overfald ${res.breakdown.capSideOverTop} t` : null,
+            res.breakdown.capKaepstokSide > 0 ? (res.breakdown.capKaepstokSide === 999 ? 'Kæpstokke (fuld)' : `Kæpstokke ${res.breakdown.capKaepstokSide} t`) : null,
+            res.breakdown.capSideOverTop > 0 ? (res.breakdown.capSideOverTop === 999 ? 'Overfald (fuld)' : `Overfald ${res.breakdown.capSideOverTop} t`) : null,
             res.breakdown.capLoopSide > 0 ? (res.breakdown.capLoopSide === 999 ? 'Loop (fuld)' : `Loop ${res.breakdown.capLoopSide} t`) : null,
-            res.breakdown.capDirectSide > 0 ? `Direkte ${res.breakdown.capDirectSide} t` : null
+            res.breakdown.capDirectSide > 0 ? (res.breakdown.capDirectSide === 999 ? 'Direkte (fuld)' : `Direkte ${res.breakdown.capDirectSide} t`) : null
           ].filter(Boolean).join(' + ') || 'Ingen sidesikring'}
         </div>
       </div>
@@ -8225,8 +8266,8 @@ function calculateAndRender() {
         <div class="status-metric-sub">
           ${[
             res.breakdown.capBlockBack > 0 ? (res.breakdown.capBlockBack === 999 ? 'Bagvæg (fuld)' : `Bagvæg ${res.breakdown.capBlockBack} t`) : null,
-            res.breakdown.capBackOverTop > 0 ? `Overfald ${res.breakdown.capBackOverTop} t` : null,
-            res.breakdown.capDirectBack > 0 ? `Direkte ${res.breakdown.capDirectBack} t` : null
+            res.breakdown.capBackOverTop > 0 ? (res.breakdown.capBackOverTop === 999 ? 'Overfald (fuld)' : `Overfald ${res.breakdown.capBackOverTop} t`) : null,
+            res.breakdown.capDirectBack > 0 ? (res.breakdown.capDirectBack === 999 ? 'Direkte (fuld)' : `Direkte ${res.breakdown.capDirectBack} t`) : null
           ].filter(Boolean).join(' + ') || 'Ingen bagudsikring'}
         </div>
       </div>
@@ -8574,7 +8615,7 @@ function calculateAndRender() {
     if (netDecel <= 0) {
       base1000Str = "∞ (100% friktion)";
     } else {
-      base1000Str = (10.0 / netDecel).toFixed(2).replace(".", ",") + " t";
+      base1000Str = engine.floorSafe(10.0 / netDecel, 2).toFixed(2).replace(".", ",") + " t";
     }
 
     if (currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0 && bcDaN > 0) {
@@ -8617,10 +8658,12 @@ function calculateAndRender() {
     fwdParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectFwd} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
   }
 
-  const fwdTotStr = res.breakdown.totalSecuredFwd === 999 ? 'Fuld' : `${res.breakdown.totalSecuredFwd} t`;
+  const fwdTotStr = res.breakdown.totalSecuredFwd === 999 ? 'Fuld (∞)' : `${res.breakdown.totalSecuredFwd} t`;
   const fwdDiff = res.breakdown.totalSecuredFwd - res.actualWeightTon;
-  const fwdDiffHtml = fwdDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${fwdDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
-                                     `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(fwdDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`;
+  const fwdDiffHtml = res.breakdown.totalSecuredFwd === 999
+    ? `<span style="color:var(--success); font-weight:700;">Fuld sikring (Godkendt ✓)</span>`
+    : (fwdDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${fwdDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
+                      `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(fwdDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`);
 
   const sideParts = [];
   if (res.breakdown.capBlockSide > 0) {
@@ -8629,14 +8672,14 @@ function calculateAndRender() {
   }
   if (res.breakdown.capKaepstokSide > 0 && currentConfig.kaepstokkeActive && currentConfig.kaepstokkeCount > 0) {
     const kCount = currentConfig.kaepstokkeCount || 2;
-    sideParts.push(`<span style="color:#6366f1; font-weight:700;">+${res.breakdown.capKaepstokSide} t (${kCount} kæpstokke, BC: ${res.breakdown.kaepstokBC_daN} daN)</span>`);
+    sideParts.push(`<span style="color:#6366f1; font-weight:700;">+${res.breakdown.capKaepstokSide === 999 ? 'Fuld' : res.breakdown.capKaepstokSide + ' t'} (${kCount} kæpstokke, BC: ${res.breakdown.kaepstokBC_daN} daN)</span>`);
   }
   if (currentConfig.overTopActive && currentConfig.overTopCount > 0) {
     const isTippingGoverning = res.breakdown.capTipSideOverTop < res.breakdown.capSideOverTop;
     if (isTippingGoverning) {
       sideParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capTipSideOverTop} t (${currentConfig.overTopCount} overfald mod tipning)</span>`);
     } else if (res.breakdown.capSideOverTop > 0) {
-      sideParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capSideOverTop} t (${currentConfig.overTopCount} overfald mod glidning)</span>`);
+      sideParts.push(`<span style="color:var(--primary); font-weight:700;">${res.breakdown.capSideOverTop === 999 ? 'Fuld' : '+' + res.breakdown.capSideOverTop + ' t'} (${currentConfig.overTopCount} overfald mod glidning)</span>`);
     }
   }
   if (res.breakdown.capLoopSide > 0 && currentConfig.loopActive && currentConfig.loopPairs > 0) {
@@ -8647,12 +8690,14 @@ function calculateAndRender() {
   }
   if (res.breakdown.capDirectSide > 0 && currentConfig.directActive && currentConfig.directCount > 0) {
     const eyeNote = res.breakdown.directLimitedByEye ? ` (låst til ${res.breakdown.directLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
-    sideParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectSide} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
+    sideParts.push(`<span style="color:#10b981; font-weight:700;">${res.breakdown.capDirectSide === 999 ? 'Fuld' : '+' + res.breakdown.capDirectSide + ' t'} (${currentConfig.directCount} direkte${eyeNote})</span>`);
   }
-  const sideTotStr = res.breakdown.totalSecuredSide === 999 ? 'Fuld' : `${res.breakdown.totalSecuredSide} t`;
+  const sideTotStr = res.breakdown.totalSecuredSide === 999 ? 'Fuld (∞)' : `${res.breakdown.totalSecuredSide} t`;
   const sideDiff = res.breakdown.totalSecuredSide - res.actualWeightTon;
-  const sideDiffHtml = sideDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${sideDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
-                                       `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(sideDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`;
+  const sideDiffHtml = res.breakdown.totalSecuredSide === 999
+    ? `<span style="color:var(--success); font-weight:700;">Fuld sikring (Godkendt ✓)</span>`
+    : (sideDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${sideDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
+                       `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(sideDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`);
 
   const backParts = [];
   if (res.breakdown.capBlockBack > 0) {
@@ -8660,16 +8705,18 @@ function calculateAndRender() {
     backParts.push(`<strong>${res.breakdown.capBlockBack === 999 ? 'Fuld' : res.breakdown.capBlockBack + ' t'}</strong> (${name})`);
   }
   if (res.breakdown.capBackOverTop > 0 && currentConfig.overTopActive && currentConfig.overTopCount > 0) {
-    backParts.push(`<span style="color:var(--primary); font-weight:700;">+${res.breakdown.capBackOverTop} t (${currentConfig.overTopCount} overfald)</span>`);
+    backParts.push(`<span style="color:var(--primary); font-weight:700;">${res.breakdown.capBackOverTop === 999 ? 'Fuld' : '+' + res.breakdown.capBackOverTop + ' t'} (${currentConfig.overTopCount} overfald)</span>`);
   }
   if (res.breakdown.capDirectBack > 0 && currentConfig.directActive && currentConfig.directCount > 0) {
     const eyeNote = res.breakdown.directLimitedByEye ? ` (låst til ${res.breakdown.directLC_effective.toLocaleString('da-DK')} daN af øje)` : '';
-    backParts.push(`<span style="color:#10b981; font-weight:700;">+${res.breakdown.capDirectBack} t (${currentConfig.directCount} direkte${eyeNote})</span>`);
+    backParts.push(`<span style="color:#10b981; font-weight:700;">${res.breakdown.capDirectBack === 999 ? 'Fuld' : '+' + res.breakdown.capDirectBack + ' t'} (${currentConfig.directCount} direkte${eyeNote})</span>`);
   }
-  const backTotStr = res.breakdown.totalSecuredBack === 999 ? 'Fuld' : `${res.breakdown.totalSecuredBack} t`;
+  const backTotStr = res.breakdown.totalSecuredBack === 999 ? 'Fuld (∞)' : `${res.breakdown.totalSecuredBack} t`;
   const backDiff = res.breakdown.totalSecuredBack - res.actualWeightTon;
-  const backDiffHtml = backDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${backDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
-                                       `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(backDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`;
+  const backDiffHtml = res.breakdown.totalSecuredBack === 999
+    ? `<span style="color:var(--success); font-weight:700;">Fuld sikring (Godkendt ✓)</span>`
+    : (backDiff >= 0 ? `<span style="color:var(--success); font-weight:700;">+${backDiff.toFixed(2)} t overskud (Godkendt ✓)</span>` :
+                       `<span style="color:var(--danger); font-weight:700;">mangler ${Math.abs(backDiff).toFixed(2)} t (Utilstrækkelig ✗)</span>`);
 
   const eqText = `
     <div style="margin-bottom:0.75rem;">
@@ -8696,11 +8743,11 @@ function calculateAndRender() {
     <div style="margin-bottom:0.25rem;">
       <div style="font-weight:700; color:var(--text-main); margin-bottom:2px;">4. Samlet konklusion:</div>
       <div style="font-size:0.8rem; color:var(--text-dim); line-height:1.4;">
-        Køretøjets samlede tilladte last er <strong>${res.maxAllowedCargoTon} ton</strong>, fastlagt af den mest kritiske retning (${res.limitingFactor.toLowerCase()}).
-        ${currentConfig.kaepstokkeActive && (res.breakdown.capKaepstokFwd > 0 || res.breakdown.capKaepstokSide > 0) ? `<br><span style="color:#6366f1; font-weight:700;">🪵 Kæpstokke yder mekanisk blokering (+${res.breakdown.capKaepstokFwd > 0 ? res.breakdown.capKaepstokFwd + ' t fremad' : res.breakdown.capKaepstokSide + ' t til siden'} med ${currentConfig.kaepstokkeCount} stk, BC: ${res.breakdown.kaepstokBC_daN} daN).</span>` : ''}
-        ${currentConfig.overTopCount > 0 ? `<br><span style="color:var(--primary); font-weight:700;">ℹ️ Overfaldssurring yder friktionsklemning (${res.breakdown.capFwdOverTop} t frem / ${res.breakdown.capSideOverTop} t side / ${res.breakdown.capBackOverTop} t bag).</span>` : ''}
+        Køretøjets samlede tilladte last er <strong>${res.maxAllowedCargoTon === 999 ? 'Fuld (∞)' : res.maxAllowedCargoTon + ' ton'}</strong>, fastlagt af den mest kritiske retning (${res.limitingFactor.toLowerCase()}).
+        ${currentConfig.kaepstokkeActive && (res.breakdown.capKaepstokFwd > 0 || res.breakdown.capKaepstokSide > 0) ? `<br><span style="color:#6366f1; font-weight:700;">🪵 Kæpstokke yder mekanisk blokering (${res.breakdown.capKaepstokFwd > 0 ? (res.breakdown.capKaepstokFwd === 999 ? 'Fuld fremad' : '+' + res.breakdown.capKaepstokFwd + ' t fremad') : (res.breakdown.capKaepstokSide === 999 ? 'Fuld til siden' : '+' + res.breakdown.capKaepstokSide + ' t til siden')} med ${currentConfig.kaepstokkeCount} stk, BC: ${res.breakdown.kaepstokBC_daN} daN).</span>` : ''}
+        ${currentConfig.overTopCount > 0 ? `<br><span style="color:var(--primary); font-weight:700;">ℹ️ Overfaldssurring yder friktionsklemning (${res.breakdown.capFwdOverTop === 999 ? 'Fuld' : res.breakdown.capFwdOverTop + ' t'} frem / ${res.breakdown.capSideOverTop === 999 ? 'Fuld' : res.breakdown.capSideOverTop + ' t'} side / ${res.breakdown.capBackOverTop === 999 ? 'Fuld' : res.breakdown.capBackOverTop + ' t'} bag).</span>` : ''}
         ${currentConfig.loopActive && currentConfig.loopPairs > 0 ? `<br><span style="color:#0284c7; font-weight:700;">🔄 Loopsurring (${currentConfig.loopPairs} par = ${currentConfig.loopPairs * 2} bånd) sikrer udelukkende sidelæns mod glidning og tipning (${res.breakdown.capLoopSide === 999 ? 'fuld friktion' : '+' + res.breakdown.capLoopSide + ' t'}).</span>` : ''}
-        ${currentConfig.directCount > 0 ? `<br><span style="color:#10b981; font-weight:700;">✓ Direkte diagonalsurring yder aktiv fastholdelse i alle 3 retninger</span> (${res.breakdown.capDirectFwd} t frem / ${res.breakdown.capDirectSide} t side / ${res.breakdown.capDirectBack} t bag).` : ''}
+        ${currentConfig.directCount > 0 ? `<br><span style="color:#10b981; font-weight:700;">✓ Direkte diagonalsurring yder aktiv fastholdelse i alle 3 retninger</span> (${res.breakdown.capDirectFwd === 999 ? 'Fuld' : res.breakdown.capDirectFwd + ' t'} frem / ${res.breakdown.capDirectSide === 999 ? 'Fuld' : res.breakdown.capDirectSide + ' t'} side / ${res.breakdown.capDirectBack === 999 ? 'Fuld' : res.breakdown.capDirectBack + ' t'} bag).` : ''}
         ${currentConfig.springCount > 0 ? `<br><span style="color:var(--primary-light);">ℹ️ Grimesurring foran bidrager fremad (+${res.breakdown.capSpringFwd} t).</span>` : ''}
       </div>
     </div>
@@ -8745,10 +8792,10 @@ function calculateAndRender() {
       sSide.textContent = "✓ Blokeret (sidevæg)";
       sSide.style.color = "var(--success-text)";
     } else if (isSecuredByLashing) {
-      sSide.textContent = `✓ Sikret (${tipCap.toFixed(1)} t)`;
+      sSide.textContent = isFinite(tipCap) ? `✓ Sikret (${engine.floorSafe(tipCap, 1).toFixed(1)} t)` : `✓ Sikret (Fuld)`;
       sSide.style.color = "var(--success-text)";
     } else {
-      const tipCapStr = tipCap > 0 ? `${tipCap.toFixed(1)} t` : "0 t";
+      const tipCapStr = tipCap > 0 ? `${engine.floorSafe(tipCap, 1).toFixed(1)} t` : "0 t";
       sSide.textContent = `⚠️ Ustabil (${tipCapStr} af ${res.actualWeightTon.toFixed(1)} t)`;
       sSide.style.color = "var(--danger-text)";
     }
@@ -8784,8 +8831,11 @@ function calculatePallets() {
     const maxMassSide = engine.calcPalletCargoCapacity(palPayload, palMu, palCode, "side");
     const maxMassFwd = engine.calcPalletCargoCapacity(palPayload, palMu, palCode, "fwd");
 
-    setText("palSideResult", `${(maxMassSide / 1000).toFixed(1)} ton (Nyttelast: ${(palPayload/1000).toFixed(1)} t)`);
-    setText("palFwdResult", `${(maxMassFwd / 1000).toFixed(1)} ton`);
+    const sideTonSafe = engine.floorSafe(maxMassSide / 1000, 1).toFixed(1).replace(".", ",");
+    const fwdTonSafe = engine.floorSafe(maxMassFwd / 1000, 1).toFixed(1).replace(".", ",");
+    const payTonStr = (palPayload / 1000).toFixed(1).replace(".", ",");
+    setText("palSideResult", `${sideTonSafe} ton (Nyttelast: ${payTonStr} t)`);
+    setText("palFwdResult", `${fwdTonSafe} ton`);
   } catch (e) {
     // håndter fejl
   }
